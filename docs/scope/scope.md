@@ -11,26 +11,26 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 
 ## At a glance
 
-| #   | Feature                                                         | Phase    | Status   |
-| --- | --------------------------------------------------------------- | -------- | -------- |
-| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing |
-| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing |
-| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing |
-| D   | Storybook docs and PR previews                                  | Existing | existing |
-| E   | Next.js sample app                                              | Existing | existing |
-| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing |
-| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing |
-| H   | AI review gate (Pullfrog)                                       | Existing | existing |
-| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done     |
-| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done     |
-| 3   | Next components                                                 | Slice 2  | done     |
-| 4   | Textarea                                                        | Slice 2  | done     |
-| 5   | Radio Group                                                     | Slice 2  | done     |
-| 6   | Badge                                                           | Slice 2  | done     |
-| 7   | Alert                                                           | Slice 2  | done     |
-| 8   | Tooltip                                                         | Slice 2  | done     |
-| 9   | Popover                                                         | Slice 3  | done     |
-| 10  | Menu                                                            | Slice 3  | planned  |
+| #   | Feature                                                         | Phase    | Status      |
+| --- | --------------------------------------------------------------- | -------- | ----------- |
+| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing    |
+| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing    |
+| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing    |
+| D   | Storybook docs and PR previews                                  | Existing | existing    |
+| E   | Next.js sample app                                              | Existing | existing    |
+| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing    |
+| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing    |
+| H   | AI review gate (Pullfrog)                                       | Existing | existing    |
+| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done        |
+| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done        |
+| 3   | Next components                                                 | Slice 2  | done        |
+| 4   | Textarea                                                        | Slice 2  | done        |
+| 5   | Radio Group                                                     | Slice 2  | done        |
+| 6   | Badge                                                           | Slice 2  | done        |
+| 7   | Alert                                                           | Slice 2  | done        |
+| 8   | Tooltip                                                         | Slice 2  | done        |
+| 9   | Popover                                                         | Slice 3  | done        |
+| 10  | Menu                                                            | Slice 3  | in-progress |
 
 ## Already built
 
@@ -205,12 +205,20 @@ A floating panel opened by a trigger click that holds interactive content (text,
 
 Spec [0008](../specs/0008-popover/index.md) · code in `packages/react/src/components/popover/`
 
-### 10. Menu · needs a decision
+### 10. Menu · in-progress
 
 A list of actions opened from a button, on Ark's Menu: items, separators, groups and disabled items, with full keyboard navigation and typeahead from Ark.
 **Done when:** the trigger opens the menu, arrow keys move between items, Enter runs an item and closes the menu, disabled items are skipped, and it works in light and dark with axe passing.
 
-- [ ] Design it (spec): `/architect Menu`
+- [x] Design it (spec): `/architect Menu`
+- [ ] Build it: `/develop Menu`
+  - [ ] Paper run: baseline with JSX and PNG hashes, Button measurement, write plan approval, pilot light, then dark (AC-1 to AC-4)
+  - [ ] Design review of both artboards, scope audit, close and ledger summary (AC-5)
+  - [ ] Code PR: component, stories, tests, baselines, parity and changeset (AC-6 to AC-14)
+- [ ] Verify it: `/check verify Menu`
+- [ ] Test it: `/test Menu`
+
+Spec [0009](../specs/0009-menu/index.md)
 
 ## Deferred
 
@@ -225,6 +233,7 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Interactive or removable tag** (from spec 0005): its own component with a focus ring and a remove button · needs a decision
 - **Dismissible alert and actions area** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern, and `Alert.Actions` for one or two buttons · needs a decision
 - **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with `motion-safe:` and the `motion.*` tokens, and a z index token scale when two overlay layers conflict · needs a decision
+- **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger, a destructive item tone (`status.negative` text and its contrast pair on `bg.subtle`); the trigger chevron, item icons and shortcut text wait for the icon set above · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 
 ## Legend
