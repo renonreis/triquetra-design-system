@@ -54,3 +54,18 @@ Option 1 does the scope's job with what Ark, Popover and Select already prove. P
 - **Paper**: the trigger measured from Button's stories; the list sizes from the draft; shadow literals as spec 0002.
 
 No Ask first item came up: no dependency, no token naming or hierarchy change, no public API change of an existing component, no CI change.
+
+## Cross check (2026-12-04)
+
+A read only review by another model (Gemini 4 Hydrogen on Antigravity; the engineer picked it because neither Gemini 3.8 Flash nor GPT OSS 120B was available there) found 6 decision gaps and 4 soundness points. Following the engineer's instruction to take the recommended picks, the fixes were applied:
+
+- **Paper item**: `minHeight` bound to `space.8`, centered, the list's children stretched so the highlight fills the row, the regular weight written out (and `font-regular` added to the `item` slot).
+- **Separator**: the `-4 px` margin is an allowed literal; the pilot stops if Paper drops it.
+- **Dimension fallbacks**: 96, 320 and 32 px allowed only if Paper drops the token binding, as specs 0002 and 0007.
+- **Parity formulas**: start edge offset is `list.left − trigger.left`; separator space is measured to its siblings; lines are counted on the text, not the padded item.
+- **Tests**: `Keyboard` asserts Tab and Shift+Tab; `Groups` values named.
+- **Trigger parity**: the columns of spec 0008's trigger rows.
+- **Tab with a link item** (checked in `@zag-js/dom-query` 1.47: `isValidTabEvent` lets Tab through when the list holds a tabbable element, and Ark sets no `tabIndex` on items): `Item` sets `tabIndex={-1}`, so a link item behaves like a `div` item. Runner up: a JSDoc note asking callers to do it, easy to forget.
+- **Disabled link** (checked in `@zag-js/menu` 1.47: the item click handler returns without `preventDefault`): `Item` prevents the click's default when `disabled`. Runner up: a JSDoc note.
+- **`Narrow`**: checks placement, gap, width and viewport edges, not the start edge that Floating UI's shift moves.
+- **`aria-controls`**: required only while the list is mounted.
