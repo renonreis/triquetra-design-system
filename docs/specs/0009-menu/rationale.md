@@ -1,0 +1,56 @@
+# 0009. Rationale
+
+## Context
+
+Slice 3 adds the two overlays the catalog misses most (scope, feature 10). Popover (spec 0008) shipped first and settled focus, close behavior, sizing and the `min-w-0!` positioner fix for interactive overlays. Menu is the second: a list of actions opened from a button, with items, separators, groups and disabled items, full keyboard navigation and typeahead. Spec 0007 fixed portal, mounting, positioning, layering, surface and stories for every overlay.
+
+Ark UI ships a Menu (`@zag-js/menu` 1.47, `@ark-ui/react` 5.40). It gives the trigger `aria-haspopup="menu"`, moves focus to the list (`role="menu"`) and points at the highlighted item with `aria-activedescendant`, handles arrows, Home, End and typeahead, closes on select, Escape and an outside press, and also offers checkbox and radio items, submenus, a context menu trigger, an indicator and an arrow.
+
+A local draft (not merged) was run in Storybook's Chromium before writing this, with Select's item style and Popover's surface. It found:
+
+- A click opens with no item highlighted; Enter, Space and ArrowDown open on the first item, ArrowUp on the last. Arrows skip a disabled item and stop at the ends (no wrap). Home, End and typeahead work. Enter runs the item, closes and returns focus to the trigger. A click on a disabled item does nothing.
+- Tab inside the open menu is held by Ark (`preventDefault` when the event is not a valid Tab out); the menu stays open and focus stays on the list.
+- `defaultHighlightedValue` with `open` from the first render shows the highlight, so the highlighted state can be screenshotted.
+- The positioner carries the same inline `min-width: max-content` as Popover's; with `min-w-0!` a list with a long label measured 304 px at a 320 px viewport, no sideways page scroll.
+- Nested in a Dialog, Escape closed only the menu and focus returned to its trigger.
+- An `asChild` anchor item kept its `href` and took `role="menuitem"`. Whether Enter follows it in Storybook was not settled by the draft (the test iframe must not navigate); the code PR proves the link item in jsdom.
+
+## Options considered
+
+### Option 1: Compound `Menu` with seven parts, Popover's surface, Select's item, hugging width with wrapped labels
+
+**Pros**: covers the scope's items, separators, groups and disabled items; behavior and ARIA from Ark; no token change; reflows at 320 px; no label hidden.
+**Cons**: the width moves with the content; no toggles or submenus yet.
+
+### Option 2: Also ship checkbox and radio items, submenus and the context menu trigger now
+
+**Pros**: the full Ark anatomy in one go; fewer later PRs.
+**Cons**: needs an item indicator icon and states nobody asked for; four more parts to draw, test and keep at parity; no product needs them yet.
+
+### Option 3: Width equal to the trigger (`sameWidth`), as Select
+
+**Pros**: one fixed relation to the trigger, no jumps.
+**Cons**: a short "Actions" button makes a cramped list; a wide trigger makes a wide one. Select matches because the value lives in the trigger; a menu does not.
+
+### Option 4: Truncate long labels on one line, as Select
+
+**Pros**: every row is the same height.
+**Cons**: hides part of an action's name, which needs a tooltip to read; wrapping keeps the full label at every width.
+
+## Rationale
+
+Option 1 does the scope's job with what Ark, Popover and Select already prove. Picks taken as recommended (the engineer asked for that on 2026-12-04), each with its runner up:
+
+- **Parts**: Ark's names for the seven parts the scope lists. Runner up: Option 2.
+- **Surface**: Popover's (Select's surface, `rounded-surface`, `shadow.md`) with Select's 4 px inset and 4 px row gap, so the list reads like Select's. No runner up (_Overlay pattern_ item 5).
+- **Item**: Select's `md` item (32 px, 14 px text, `bg.subtle` highlight, `fg.disabled`), with `leading-normal` written out so Paper binds it. Runner up: Popover's 16 px padding, too loose for a list.
+- **Placement `bottom-start`**, Ark's menu default and the usual place for a list read from its start edge. Popover uses `bottom` because a 320 px panel centers better. Runner up: `bottom`.
+- **Width**: hug the widest item between 96 px (`space.24`, the largest spacing token under the container sizes) and 320 px (`size.container.xs`, Popover's width and Tooltip's maximum), shrinking with the viewport. Runner up: Option 3.
+- **Long labels wrap**. Runner up: Option 4.
+- **Keyboard**: Ark's defaults (`loopFocus` `false`, typeahead on, `closeOnSelect` on, Tab held). The project rule is to not reimplement Ark's keyboard handling, and Escape and selection are always a way out, so there is no keyboard trap. Runner up: close on Tab with an own key handler, closer to the WAI-ARIA menu button pattern but against `AGENTS.md`.
+- **List focus ring**: Select's `focus-visible` outline on the list, the highlight on the item. Runner up: no ring on the list, which would leave no strong focus cue.
+- **No trigger chevron, icons, shortcut text, destructive tone, arrow or motion**: follow ups that need the icon set, a tone pair or the shared overlay work.
+- **Stories**: 4 visual (`Default`, `Highlighted`, `Groups`, `LongLabel`), 8 interaction. Runner up: a `Top` story, already proven by Tooltip and Popover.
+- **Paper**: the trigger measured from Button's stories; the list sizes from the draft; shadow literals as spec 0002.
+
+No Ask first item came up: no dependency, no token naming or hierarchy change, no public API change of an existing component, no CI change.
