@@ -22,7 +22,7 @@ const modeOf = (globals: Record<string, unknown>): Mode =>
 const meta = {
   title: 'Brand/Logo',
   parameters: { layout: 'padded' },
-  tags: ['!autodocs', 'visual'],
+  tags: ['!autodocs'],
 } satisfies Meta;
 
 export default meta;
@@ -30,6 +30,7 @@ type Story = StoryObj<typeof meta>;
 
 /** The main version. Graphite on light surfaces, white on dark ones. */
 export const OneColor: Story = {
+  tags: ['visual'],
   render: (_, { globals }) => (
     <div className="flex flex-wrap items-center gap-12">
       <img
@@ -49,6 +50,7 @@ export const OneColor: Story = {
 
 /** For large pieces, such as covers and social images, and for the favicon. */
 export const ThreeColors: Story = {
+  tags: ['visual'],
   render: (_, { globals }) => (
     <div className="flex flex-wrap items-center gap-12">
       <img
@@ -68,6 +70,7 @@ export const ThreeColors: Story = {
 
 /** Below 40px, use the `-small` files: wider gaps and closed tips. */
 export const SmallSizes: Story = {
+  tags: ['visual'],
   render: (_, { globals }) => (
     <ul className="flex flex-wrap items-end gap-10 font-body text-sm text-fg-muted">
       {[32, 24, 16].map((size) => (

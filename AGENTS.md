@@ -245,6 +245,7 @@ Agents may create **new** component artboards in Paper ([spec 0002](docs/specs/0
 - Visual snapshots are OS- and architecture-sensitive. Generate and update them **only in the Playwright Docker image** (`linux/amd64`, the same as CI):
   - `pnpm test:visual:docker` compares against the committed baselines in `apps/storybook/tests/visual/__screenshots__/`.
   - `pnpm test:visual:update` rewrites them. Review every changed PNG before committing.
+  - Both accept a filter on the story title: `pnpm test:visual:docker -g Button`. The image is emulated on Apple Silicon and is heavy there, so agents don't start Docker on the maintainer's Mac without asking: CI runs the full suite on every PR in about 2 minutes.
   - Never commit snapshots generated on macOS. Docker (OrbStack) must be running.
   - When you bump `@playwright/test`, also bump the image tag in `.github/workflows/ci.yml`.
 - Run one test file: `pnpm --filter @renonreis/triquetra exec vitest run src/components/button`.
