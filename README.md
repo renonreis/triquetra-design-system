@@ -1,6 +1,9 @@
-<img src="assets/icon.svg" width="64" height="64" alt="Triquetra logo">
-
-# Triquetra Design System
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-color-dark.svg">
+    <img src="assets/brand/logo-color.svg" width="300" alt="Triquetra Design System">
+  </picture>
+</h1>
 
 Design tokens and accessible React components, built on [Ark UI](https://ark-ui.com) and Tailwind CSS v4.
 The triquetra is three interlaced arcs: **design**, **technology** and **product**, in one continuous loop.

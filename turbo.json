@@ -19,6 +19,7 @@
     },
     "build-storybook": {
       "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/assets/**"],
       "outputs": ["storybook-static/**"],
       "env": ["STORYBOOK_*"]
     },
