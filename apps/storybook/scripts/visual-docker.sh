@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the visual regression suite inside the Playwright Docker image (linux/amd64), the same environment as CI.
-# Usage: scripts/visual-docker.sh [extra playwright args, e.g. --update-snapshots]
+# Usage: scripts/visual-docker.sh [extra playwright args, e.g. -g Button, --update-snapshots=changed]
 set -euo pipefail
 APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 ROOT="$(cd "$APP_DIR/../.." && pwd)"

@@ -1,0 +1,61 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Logo from './logo.stories';
+
+<Meta title="Brand/Guide" />
+
+# Brand
+
+The triquetra is three equal half circles: **design**, **technology** and **product**. Each one passes over one neighbor, under the other, and meets both at the tips, in one continuous loop.
+
+The full name is **Triquetra Design System**. The short one is **Triquetra DS**.
+
+## Logo
+
+One color is the main version: graphite on light surfaces, white on dark ones.
+
+<Canvas of={Logo.OneColor} sourceState="none" />
+
+Three colors are for large pieces, such as covers and social images, and for the favicon.
+
+<Canvas of={Logo.ThreeColors} sourceState="none" />
+
+## Size
+
+There are two drawings. Use the regular one from 40px tall. Below that, use the `-small` files, which have wider gaps and closed tips. The minimum is 16px for the symbol and 20px for the short logo.
+
+<Canvas of={Logo.SmallSizes} sourceState="none" />
+
+## Clear space
+
+Keep a quarter of the symbol's width free on every side. The favicon is the exception: there, the symbol fills the frame.
+
+<Canvas of={Logo.ClearSpace} sourceState="none" />
+
+## Colors
+
+They come from the palette primitives. Each one has a step for light surfaces and another for dark ones.
+
+<Canvas of={Logo.Colors} sourceState="none" />
+
+## Construction
+
+The base is an equilateral triangle. Each circle is centered on the middle of a side, and each arc is half of a circle, so every crossing falls on the center of a circle.
+
+<Canvas of={Logo.Construction} sourceState="none" />
+
+## Avoid
+
+<Canvas of={Logo.Avoid} sourceState="none" />
+
+## Files
+
+The artwork lives in [`assets/brand/`](https://github.com/renonreis/triquetra-design-system/tree/main/assets/brand). The name is converted to outlines, so the files don't need the Geist font.
+
+- `logo.svg`: full name, from 40px tall
+- `logo-short.svg`: short name, from 40px tall
+- `logo-short-small.svg`: short name, from 20px to 39px tall
+- `symbol.svg`: symbol, from 40px
+- `symbol-small.svg`: symbol, from 16px to 39px
+- `social-preview.png`: social image of the repository, 1280 × 640
+
+Every SVG has four versions: no suffix (graphite), `-white`, `-color` (light surfaces) and `-color-dark` (dark surfaces).

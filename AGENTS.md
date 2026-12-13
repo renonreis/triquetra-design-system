@@ -25,7 +25,14 @@ Triquetra is a React design system: design tokens, accessible components, and th
 ## Design sources
 
 - **Tokens:** `packages/react/tokens/` (DTCG JSON) is the source of truth. Paper consumes them; it never defines them. A separate token manager product (not in this repo) will later distribute these tokens to Paper and to each DS or brand.
-- **Component design:** the [Paper file](https://app.paper.design/file/01M7R4TP595GEKCEE8SHQCTJMX/p-2-0) is the source for layout, anatomy and states. Read exact values with the Paper MCP (`get_computed_styles`, `get_jsx`), never from screenshots. Agents never write to the Paper file, with two exceptions, each after approval: the token sync below (tokens only) and the Paper artboards run below (new component artboards only).
+- **Component design:** the [Paper file](https://app.paper.design/file/01M7R4TP595GEKCEE8SHQCTJMX/p-2-0) is the source for layout, anatomy and states. Read exact values with the Paper MCP (`get_computed_styles`, `get_jsx`), never from screenshots. Agents never write to the Paper file, with three exceptions, each after approval: the token sync below (tokens only), the Paper artboards run below (new component artboards only) and the Brand page (see _Brand_).
+
+## Brand
+
+- Names: **Triquetra Design System** (full) and **Triquetra DS** (short).
+- `assets/brand/` is the source of truth for the logo files; `assets/icon.svg` is the favicon and repository icon. The rules (versions, sizes, clear space, colors) live in the Storybook guide, `apps/storybook/src/brand/guide.mdx`. Don't redraw, recolor or distort the logo.
+- The logo uses palette primitives as fixed hex values. A palette change doesn't change the logo: that is a separate maintainer decision.
+- Paper mirrors the brand on the **Brand** page of the design file. Agents write there, or swap the logo on the Cover, only when the maintainer asks for it; tokens and other artboards stay off limits.
 
 ## Workflow (Zero Dawn)
 
@@ -109,6 +116,7 @@ packages/
 apps/
   storybook/                      # docs + dev environment (private)
     .storybook/                   # config; loads stories from packages/react/src
+    src/brand/                    # brand guide and logo stories
     src/foundations/              # token documentation stories
     src/introduction.mdx
     tests/visual/                 # Playwright specs + committed snapshots
@@ -116,6 +124,7 @@ apps/
   sample/                         # Next.js App Router app consuming the package (private)
     src/app/                      # Server Component page + 'use client' islands
     tests/                        # Playwright smoke tests (run on `next start`)
+assets/brand/, assets/icon.svg    # logo files, social image and favicon
 tests/package/                    # standalone Vite and Next.js fixtures for `pnpm test:package`
 .changeset/                       # Changesets (repo-wide)
 turbo.json, pnpm-workspace.yaml, tsconfig.base.json, eslint.config.js (shared)
@@ -186,7 +195,7 @@ Paper mirrors the tokens of the default brand and theme ([spec 0001](docs/specs/
   4. Pilot batch first (an alias, a color, a font family, a line height), export again and check the diff treats them as equal.
   5. Export again; if Paper changed since approval, start over. Then apply: renames (`set_tokens` `newName`, which keeps artboard bindings), creates (`create_tokens`, payload order), updates (`set_tokens`), approved deletes last. Stop on any error.
   6. Export again: the diff must exit 0. A stopped run restarts from step 1 with a new approval.
-- **Never** call a Paper tool that edits nodes or artboards during a token sync (only an approved Paper artboards run, below, may), and never replay an old plan.
+- **Never** call a Paper tool that edits nodes or artboards during a token sync (only an approved Paper artboards run, below, or requested Brand page work may), and never replay an old plan.
 
 ## Paper artboards
 
@@ -236,6 +245,7 @@ Agents may create **new** component artboards in Paper ([spec 0002](docs/specs/0
 - Visual snapshots are OS- and architecture-sensitive. Generate and update them **only in the Playwright Docker image** (`linux/amd64`, the same as CI):
   - `pnpm test:visual:docker` compares against the committed baselines in `apps/storybook/tests/visual/__screenshots__/`.
   - `pnpm test:visual:update` rewrites them. Review every changed PNG before committing.
+  - Both accept a filter on the story title: `pnpm test:visual:docker -g Button`. The image is emulated on Apple Silicon and is heavy there, so agents don't start Docker on the maintainer's Mac without asking: CI runs the full suite on every PR in about 2 minutes.
   - Never commit snapshots generated on macOS. Docker (OrbStack) must be running.
   - When you bump `@playwright/test`, also bump the image tag in `.github/workflows/ci.yml`.
 - Run one test file: `pnpm --filter @renonreis/triquetra exec vitest run src/components/button`.
@@ -257,4 +267,4 @@ Agents may create **new** component artboards in Paper ([spec 0002](docs/specs/0
 
 - **Always:** use semantic tokens, add stories and tests with components, keep light and dark in parity, and run the verification commands.
 - **Ask first:** adding a runtime dependency, changing the token naming scheme or hierarchy, changing the public API of an existing component, or changing CI or release workflows.
-- **Never:** edit `packages/react/src/styles/generated/` or any `dist/`, commit secrets or `.env` files, publish manually (`npm publish`) outside the Changesets workflow, update visual snapshots to hide an unexplained diff, disable a11y rules, or write to the Paper file outside the token sync and an approved Paper artboards run.
+- **Never:** edit `packages/react/src/styles/generated/` or any `dist/`, commit secrets or `.env` files, publish manually (`npm publish`) outside the Changesets workflow, update visual snapshots to hide an unexplained diff, disable a11y rules, or write to the Paper file outside the token sync, an approved Paper artboards run and requested Brand page work.
