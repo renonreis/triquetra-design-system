@@ -13,3 +13,5 @@ apps/storybook/tests/visual/__screenshots__
 **/next-env.d.ts
 # Generated parity tables (spec 0002), kept compact
 docs/specs/*/parity
+# Frozen design studies, kept as reviewed
+docs/studies

@@ -20,6 +20,8 @@ export default tseslint.config(
       '**/next-env.d.ts',
       // Standalone fixtures, installed and built outside the workspace by tests/package/run.sh.
       'tests/package',
+      // Frozen design studies (scripts and data kept as reviewed), see docs/studies/.
+      'docs/studies',
       '!**/.storybook',
     ],
   },
