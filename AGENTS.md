@@ -34,10 +34,11 @@ Triquetra is a React design system: design tokens, accessible components, and th
 - The logo uses palette primitives as fixed hex values. A palette change doesn't change the logo: that is a separate maintainer decision.
 - Paper mirrors the brand on the **Brand** page of the design file. Agents write there, or swap the logo on the Cover, only when the maintainer asks for it; tokens and other artboards stay off limits.
 
-## Workflow (Zero Dawn)
+## Workflow
 
-- Scope: `docs/scope/scope.md`. Specs: `docs/specs/NNNN-title.md` (owned by `/architect`). Read both before building a feature.
-- Default tier: **Beta** (after `/develop`: `/check verify`, then `/test`).
+- Scope: `docs/scope/scope.md`. Specs: `docs/specs/NNNN-title.md`. Read both before building a feature.
+- A feature with a real decision gets a spec first, confirmed by the maintainer. A feature you already know how to build can skip it.
+- A feature is `done` when its spec's acceptance criteria are checked (the spec's `verify.md`), its tests cover the durable ones and CI is green.
 
 ## Git
 
