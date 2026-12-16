@@ -54,7 +54,7 @@
         "$description": "Disabled text (exempt from contrast rules)."
       },
       "link": {
-        "$value": "{brand.color.secondary.600}",
+        "$value": "{brand.color.primary.600}",
         "$description": "Links."
       }
     },
@@ -68,7 +68,7 @@
         "$description": "Control borders (3:1 non-text contrast)."
       },
       "focus": {
-        "$value": "{brand.color.secondary.500}",
+        "$value": "{brand.color.primary.500}",
         "$description": "Focus rings."
       },
       "negative": {
@@ -79,13 +79,13 @@
     "action": {
       "primary": {
         "bg": {
-          "$value": "{brand.color.primary.900}"
+          "$value": "{brand.color.primary.600}"
         },
         "bg-hover": {
-          "$value": "{brand.color.primary.800}"
+          "$value": "{brand.color.primary.700}"
         },
         "bg-active": {
-          "$value": "{brand.color.primary.700}"
+          "$value": "{brand.color.primary.800}"
         },
         "fg": {
           "$value": "{brand.color.neutral.0}"

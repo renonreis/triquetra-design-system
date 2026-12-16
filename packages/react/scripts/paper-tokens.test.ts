@@ -54,9 +54,9 @@ describe('Paper payload (spec 0001)', () => {
     expect(value('--tq-color-bg-surface')).toBe('var(--tq-brand-color-neutral-0)');
     expect(value('--tq-color-bg-surface-dark')).toBe('var(--tq-brand-color-neutral-800)');
     expect(value('--tq-color-bg-overlay')).toBe('oklch(23% 0.009 260 / 50%)');
-    expect(value('--tq-color-action-primary-bg')).toBe('var(--tq-brand-color-primary-900)');
+    expect(value('--tq-color-action-primary-bg')).toBe('var(--tq-brand-color-primary-600)');
     expect(value('--tq-color-action-primary-fg')).toBe('var(--tq-brand-color-neutral-0)');
-    expect(value('--tq-color-action-primary-bg-dark')).toBe('var(--tq-brand-color-primary-0)');
+    expect(value('--tq-color-action-primary-bg-dark')).toBe('var(--tq-brand-color-primary-400)');
     expect(value('--tq-font-family-heading')).toBe('var(--tq-brand-font-family-sans)');
     expect(value('--tq-brand-font-family-sans')).toBe('"Geist"');
     expect(value('--tq-radius-control')).toBe('var(--tq-brand-radius-control)');
@@ -113,7 +113,7 @@ describe('Paper payload (spec 0001)', () => {
 
       expect(changed.map((t) => t.name)).toContain('--tq-brand-color-neutral-800');
       expect(changed.find((t) => t.name === '--tq-brand-color-neutral-800')?.value).toBe(
-        'oklch(40% 0.013 260)',
+        'oklch(40% 0.012 258.37)',
       );
       // Only brand role literals move; semantics keep aliasing the role.
       for (const t of changed) expect(t.name).toMatch(/^--tq-brand-color-/);
