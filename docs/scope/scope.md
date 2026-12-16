@@ -31,6 +31,7 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 | 8   | Tooltip                                                         | Slice 2  | done        |
 | 9   | Popover                                                         | Slice 3  | done        |
 | 10  | Menu                                                            | Slice 3  | in-progress |
+| 11  | Brand palette (Estudo C)                                        | Slice 4  | in-progress |
 
 ## Already built
 
@@ -220,6 +221,22 @@ A list of actions opened from a button, on Ark's Menu: items, separators, groups
 
 Spec [0009](../specs/0009-menu/index.md)
 
+## Slice 4: Brand
+
+### 11. Brand palette (Estudo C) · in-progress
+
+Move the color primitives to the Estudo C palette, built on the brand's own colors, and map `primary` to blue and `secondary` to orange, so components, Storybook and Paper show the brand.
+**Done when:** the primitives, brand roles and light and dark mappings match spec 0010, every contrast pair passes, the visual baselines are regenerated and reviewed, a `minor` changeset is in, and Paper is synced to `main`.
+
+- [x] Design it (spec)
+- [ ] Build it
+  - [ ] Tokens PR: primitives, roles, mappings, round trip test, baselines and changeset (AC-1 to AC-10)
+  - [ ] Token sync after the merge, diff clean (AC-11)
+- [ ] Verify it
+- [ ] Test it
+
+Spec [0010](../specs/0010-brand-palette/index.md) · study in `docs/studies/palette-brand-ref/`
+
 ## Deferred
 
 Out of scope for the current build pass, kept so the plan stays honest.
@@ -234,6 +251,7 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Dismissible alert and actions area** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern, and `Alert.Actions` for one or two buttons · needs a decision
 - **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with `motion-safe:` and the `motion.*` tokens, and a z index token scale when two overlay layers conflict · needs a decision
 - **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger, a destructive item tone (`status.negative` text and its contrast pair on `bg.subtle`); the trigger chevron, item icons and shortcut text wait for the icon set above · needs a decision
+- **`notice` and `highlight` roles** (from spec 0010): orange and purple roles for announcements and highlights, added to every brand when a component needs them · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 
 ## Legend
