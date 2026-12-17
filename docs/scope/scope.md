@@ -31,7 +31,7 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 | 8   | Tooltip                                                         | Slice 2  | done        |
 | 9   | Popover                                                         | Slice 3  | done        |
 | 10  | Menu                                                            | Slice 3  | in-progress |
-| 11  | Brand palette (Estudo C)                                        | Slice 4  | in-progress |
+| 11  | Brand palette (Estudo C)                                        | Slice 4  | done        |
 
 ## Already built
 
@@ -223,19 +223,19 @@ Spec [0009](../specs/0009-menu/index.md)
 
 ## Slice 4: Brand
 
-### 11. Brand palette (Estudo C) · in-progress
+### 11. Brand palette (Estudo C) · done
 
 Move the color primitives to the Estudo C palette, built on the brand's own colors, and map `primary` to blue and `secondary` to orange, so components, Storybook and Paper show the brand.
 **Done when:** the primitives, brand roles and light and dark mappings match spec 0010, every contrast pair passes, the visual baselines are regenerated and reviewed, a `minor` changeset is in, and Paper is synced to `main`.
 
 - [x] Design it (spec)
-- [ ] Build it
-  - [ ] Tokens PR: primitives, roles, mappings, round trip test, baselines and changeset (AC-1 to AC-10)
-  - [ ] Token sync after the merge, diff clean (AC-11)
-- [ ] Verify it
-- [ ] Test it
+- [x] Build it
+  - [x] Tokens PR: primitives, roles, mappings, round trip test, baselines and changeset (AC-1 to AC-10)
+  - [x] Token sync after the merge, diff clean (AC-11): `main` 0e37ef1 synced 2026-12-16
+- [x] Verify it
+- [x] Test it
 
-Spec [0010](../specs/0010-brand-palette/index.md) · study in `docs/studies/palette-brand-ref/`
+Spec [0010](../specs/0010-brand-palette/index.md) · study in `docs/studies/palette-brand-ref/` · code in `packages/react/tokens/`
 
 ## Deferred
 

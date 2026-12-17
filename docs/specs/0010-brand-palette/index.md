@@ -1,7 +1,7 @@
 # 0010. Brand palette (Estudo C)
 
 **Date**: 2026-12-16
-**Status**: Proposed
+**Status**: Accepted
 
 ## Summary
 
@@ -128,7 +128,7 @@ The tightest pairs after the change: light `fg.muted` / `bg.subtle` 5.25 and `fg
 
 - `notice` and `highlight` roles: the study defines them (notice = orange, highlight = purple). Add them when a component needs them · needs a decision.
 - Secondary action color: review after using orange in real screens.
-- The two proposal artboards on Paper's Foundations page ("Color · Proposta Estudo C"): keep as history, retitle as the accepted palette, or delete, after the token sync. This is the maintainer's call.
+- The two proposal artboards on Paper's Foundations page: retitled as the accepted palette ("Color · Paleta da marca") on 2026-12-16, by the maintainer's decision. Their swatches show the study ladder; the header notes that the tokens use the brand's dark variants at step 400 of blue, orange and green.
 
 ## Rationale
 
