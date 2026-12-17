@@ -14,3 +14,4 @@ export * from './components/badge/index.js';
 export * from './components/alert/index.js';
 export * from './components/tooltip/index.js';
 export * from './components/popover/index.js';
+export * from './components/menu/index.js';
