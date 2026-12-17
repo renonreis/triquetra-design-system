@@ -197,6 +197,7 @@ describe('Menu', () => {
     await frames();
     await user.keyboard('{Escape}');
     await closed();
+    await waitFor(() => expect(content()).not.toBeInTheDocument());
     await waitFor(() => expect(trigger()).toHaveFocus());
 
     await user.click(trigger());
