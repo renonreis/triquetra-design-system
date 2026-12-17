@@ -1,7 +1,7 @@
 # 0009. Menu
 
 **Date**: 2026-12-04
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
@@ -118,7 +118,7 @@ Meta: `title: 'Components/Menu'`, `component: Menu.Root`, `tags: ['autodocs', 'v
 | `Overflow`     | `!visual` | none                                          | 40 items: the list stays inside the viewport and scrolls; End highlights the last item and it is scrolled into view                                                                                                                                                             |
 | `Narrow`       | `!visual` | `open`, viewport global 320 by 568            | `LongLabel`'s content: `data-placement="bottom-start"`, 7 to 9 px below the trigger, 304 px wide, 8 px from both viewport sides (Floating UI's shift moves it off the trigger's start edge, so that check is skipped), and the page does not scroll sideways                    |
 
-Each visual `play` (only these four) waits until the element with `role="menu"` has `data-placement="bottom-start"`, sits 7 to 9 px below the trigger and its start edge is within 1 px of the trigger's (_Overlay pattern_ item 7). With `open` controlled from the first render, Ark does not move focus, so no ring shows in the screenshots.
+Each visual `play` (only these four) waits until the element with `role="menu"` has `data-placement="bottom-start"`, sits 7 to 9 px below the trigger and its start edge is within 1 px of the trigger's (_Overlay pattern_ item 7). Ark focuses the list on open, even when `open` is set from the first render, and with no pointer event before it Chromium shows the list's keyboard ring; so each visual `play` then waits for that focus and blurs the list, which stays open (`open` is controlled) with its highlight. The screenshots show the menu as a pointer opens it, as Paper draws it.
 
 ### State inventory (artboard cells and parity)
 

@@ -70,6 +70,10 @@ A read only review by another model (Gemini 4 Hydrogen on Antigravity; the engin
 - **`Narrow`**: checks placement, gap, width and viewport edges, not the start edge that Floating UI's shift moves.
 - **`aria-controls`**: required only while the list is mounted.
 
+## Parity
+
+Measured on the code PR (AC-13): [`parity/menu.md`](parity/menu.md).
+
 ## Run ledger summary
 
 | Item                          | Value                                                                                                                                                                                                                                                                                                                                                                                                                            |

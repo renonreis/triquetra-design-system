@@ -1,0 +1,30 @@
+# Verify: Menu · spec 0009 · updated 2026-12-17 · verified on `0ed21e9` (PR Storybook preview and CI; later commits are baselines and docs)
+
+_Steps derived from spec 0009 acceptance criteria._
+
+## UI (real Chromium, light and dark, the stories as tests)
+
+- [x] Closed → no list in the DOM; the trigger has `aria-haspopup="menu"` and `aria-expanded="false"` → AC-6, AC-7, AC-8
+- [x] `Keyboard` → Enter opens on "Edit"; ArrowDown skips "Archive" and stops at "Delete"; Home, End, "d" to "Duplicate"; Tab and Shift+Tab keep focus on the list; Enter runs `onSelect` with `duplicate`, closes, focus on the trigger → AC-7
+- [x] `ArrowOpen` → ArrowDown opens on "Edit", ArrowUp on "Delete", Space on "Edit"; Escape returns focus → AC-7
+- [x] `Pointer` → a click opens with no highlight; "Archive" does nothing; "Duplicate" runs, closes, focus returns → AC-7
+- [x] `KeepOpen`, `OutsideClick` → `closeOnSelect={false}` keeps it open; a press outside closes it → AC-7
+- [x] `Nested` → in a Dialog, Escape closes only the menu, focus returns to its trigger, a second Escape closes the dialog → AC-7
+- [x] `Overflow` → 40 items stay inside the viewport and scroll; End scrolls "Project 40" into view → AC-9
+- [x] `Narrow` at 320 × 568 → `bottom-start`, 304 px wide, 8 px from both sides, no sideways page scroll → AC-9
+- [x] Visual stories → `bottom-start`, 7 to 9 px below the trigger, start edges within 1 px; shown as a pointer opens the menu (no list focus ring) → AC-11
+- [x] Maintainer approved both Paper artboards on 2026-12-17, before the run closed → AC-5
+
+## Commands
+
+- [x] `pnpm --filter @renonreis/triquetra exec vitest run src/components/menu` → 24 tests pass. Nine mutations of `menu.tsx` (`tabIndex`, disabled link guard, caller `onClick`, `lazyMount`, `unmountOnExit`, `fitViewport`, positioning merge order, portal, default placement): each makes a test fail except the default placement, which equals Ark's own default (`bottom-start`) → AC-6 to AC-9, AC-11
+- [x] Menu stories (`vitest run` in `apps/storybook`) → 24 pass (12 stories × light and dark), 3 runs in a row → AC-11
+- [x] CI `Visual regression` (Playwright Docker image) → 298 pass, the 8 Menu baselines taken from its `visual-report` and reviewed, no other baseline changed → AC-10, AC-12
+- [x] `git diff origin/main -- packages/react/tokens` → empty → AC-10
+- [x] `docs/specs/0009-menu/parity/menu.md` → 650 of 652 rows `match`, negative control DIFF in both modes; 2 rows pending the maintainer's decision → AC-13
+- [x] `.changeset/menu.md` → a `minor` entry → AC-14
+
+## Acceptance criteria coverage
+
+- AC-1 to AC-5: Paper run, recorded in `rationale.md` (run ledger summary).
+- AC-6 to AC-14: the steps above. AC-13 waits on the 2 `groups` start edge rows.
