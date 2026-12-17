@@ -1,7 +1,7 @@
 # 0009. Menu
 
 **Date**: 2026-12-04
-**Status**: Proposed
+**Status**: In Progress
 
 ## Summary
 
@@ -97,7 +97,7 @@ The JSDoc of `Root` says: a menu is for actions; to pick a value use `Select`, f
 
 Geometry, border box, measured on the local draft (Chromium, 1200 px wide): 1 px border, 4 px padding, 4 px between rows. Items 32 px high (14 px text on a 21 px line, 4 px vertical and 8 px side padding), 50 px with a label on two lines; group labels 26 px (12 px text on an 18 px line); separator 1 px with 4 px above and below. `Default` and `Highlighted` 96 by 155 px (the 96 px minimum wins), `Groups` 108 by 215 px (hugs "Invite people"), `LongLabel` 320 by 173 px (first label on two lines). Gap to the trigger: Ark's `gutter` (8 px); the list's start edge is aligned with the trigger's start edge. `radius.surface` and `radius.control` from the tokens.
 
-**Allowed literals added to spec 0002's list**: layout widths in _Artboard content and placement_ (608 px cells, the 448 by 312 px stage; 312 is the tallest content, 40 + 8 + 215, plus 24 px padding on each side, rounded up to 4); the 1 px separator height (the same value as the 1 px border width already allowed); the separator's `-4 px` horizontal margin (`-mx-1`, `space.1` negated, which Paper cannot bind); and, only if Paper drops the binding of a dimension token on `minWidth`, `maxWidth` or `minHeight` (as spec 0002 and 0007 allow), the px values 96 (`space.24`), 320 (`size.container.xs`) and 32 (`space.8`), each recorded in the ledger; the 190 px Props name column (as spec 0008). `shadow.md` per mode is already in spec 0002's list (Select).
+**Allowed literals added to spec 0002's list**: layout widths in _Artboard content and placement_ (608 px cells, the 448 by 312 px stage; 312 is the tallest content, 40 + 8 + 215, plus 24 px padding on each side, rounded up to 4); the 1 px separator height (the same value as the 1 px border width already allowed); the separator's `-4 px` horizontal margin (`-mx-1`, `space.1` negated, which Paper cannot bind); and, only if Paper drops the binding of a dimension token on `minWidth`, `maxWidth` or `minHeight` (as spec 0002 and 0007 allow), the px values 96 (`space.24`), 320 (`size.container.xs`) and 32 (`space.8`), each recorded in the ledger; the 190 px Props name column (as spec 0008); the 360 px Props default column (the template's 340 px wraps `{ placement: 'bottom-start', fitViewport: true }` onto two lines). `shadow.md` per mode is already in spec 0002's list (Select).
 
 ### Stories
 
@@ -126,7 +126,7 @@ Each visual `play` (only these four) waits until the element with `role="menu"` 
 
 ### Artboard content and placement
 
-- **Chrome**: as spec 0007 (`40N-0`, Tooltip, is the template read with `get_jsx` at the baseline; its chrome is `3UA-0`'s), with the Props name column at 190 px (spec 0008).
+- **Chrome**: as spec 0007 (`40N-0`, Tooltip, is the template read with `get_jsx` at the baseline; its chrome is `3UA-0`'s), with the Props name column at 190 px (spec 0008) and the default column at 360 px.
 - **Header**: eyebrow `Components / 16`, title `Menu`, description "A list of actions that opens from a button. Arrow keys move, typing jumps, Enter runs.", snippet `import { Menu } from '@renonreis/triquetra';`.
 - **Sections**: `States` (one row: `Default`, `Highlighted`), `Content` (one row: `Groups`, `LongLabel`), `Props`.
 - **Cells**: 608 px wide, height `fit-content`; a stage (448 by 312 px, `space.6` padding, no fill, width bound to `--tq-size-container-md`) and the story name as caption, as spec 0007. The stage centers one column (trigger, then the list, `space.2` apart); inside the column both are start aligned.

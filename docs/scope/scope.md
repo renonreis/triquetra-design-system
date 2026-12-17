@@ -213,7 +213,7 @@ A list of actions opened from a button, on Ark's Menu: items, separators, groups
 
 - [x] Design it (spec)
 - [ ] Build it
-  - [ ] Paper run: baseline with JSX and PNG hashes, Button measurement, write plan approval, pilot light, then dark (AC-1 to AC-4)
+  - [x] Paper run: baseline with JSX and PNG hashes, Button measurement, write plan approval, pilot light, then dark (AC-1 to AC-4)
   - [ ] Design review of both artboards, scope audit, close and ledger summary (AC-5)
   - [ ] Code PR: component, stories, tests, baselines, parity and changeset (AC-6 to AC-14)
 - [ ] Verify it
