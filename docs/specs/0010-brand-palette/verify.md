@@ -1,19 +1,19 @@
 # Verify: Brand palette · spec 0010 · updated 2026-12-16
 
-_Steps derived from the acceptance criteria of spec 0010. Tick each one on the tokens PR, then after the token sync._
+_Steps derived from the acceptance criteria of spec 0010. Tick each one on the tokens PR, then after the token sync. Commands checked on PR #95 (2026-12-16)._
 
 ## Commands
 
-- [ ] `node docs/studies/palette-brand-ref/contrast.mjs --selftest` and `--validate` → both pass, 36 of 36 five step pairs → AC-1, AC-2 (the source scale)
-- [ ] `pnpm --filter @renonreis/triquetra tokens:build` → the build passes (light and dark define the same paths, every brand defines the same roles, no semantic points at a primitive) → AC-4, AC-5, AC-6
-- [ ] In `src/styles/generated/tokens.json`: brand `primary` 500 resolves to `#2C84FF`, `secondary` 500 to `#D26600`, and `primary`, `secondary` and `positive` 400 to `#6EA8FF`, `#FD801A` and `#45C473` → AC-1, AC-4
-- [ ] The primitive round trip test → every primitive's OKLCH components convert back to its `hex` → AC-3
-- [ ] `pnpm --filter @renonreis/triquetra exec vitest run tokens/contrast.test.ts` → every pair passes in light and dark; light `action.primary.fg` / `action.primary.bg` is about 5.37 and dark about 7.01; dark `fg.muted` / `bg.subtle` is about 5.90 → AC-7
-- [ ] `git diff main -- packages/react/tokens/contrast.test.ts` → no pair removed and no threshold changed → AC-7
-- [ ] `git diff main -- assets/ apps/storybook/src/brand/` → empty → AC-8
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build-storybook` → green
+- [x] `node docs/studies/palette-brand-ref/contrast.mjs --selftest` and `--validate` → both pass, 36 of 36 five step pairs → AC-1, AC-2 (the source scale)
+- [x] `pnpm --filter @renonreis/triquetra tokens:build` → the build passes (light and dark define the same paths, every brand defines the same roles, no semantic points at a primitive) → AC-4, AC-5, AC-6
+- [x] In `src/styles/generated/tokens.json` (semantic tokens, resolved): light `action.primary.bg` and `fg.link` are `#0966d9`, `border.focus` `#2c84ff`, `action.secondary.bg` `#a85000`; dark `action.primary.bg` and `border.focus` are `#6ea8ff`, `action.secondary.bg` `#fd801a`, `fg.muted` `#d0d4db` → AC-1, AC-4, AC-5, AC-6
+- [x] The primitive round trip test → every primitive's OKLCH components convert back to its `hex` → AC-3
+- [x] `pnpm --filter @renonreis/triquetra exec vitest run tokens/contrast.test.ts` → every pair passes in light and dark; light `action.primary.fg` / `action.primary.bg` is about 5.37 and dark about 7.01; dark `fg.muted` / `bg.subtle` is about 5.90 → AC-7
+- [x] `git diff main -- packages/react/tokens/contrast.test.ts` → no pair removed and no threshold changed → AC-7
+- [x] `git diff main -- assets/ apps/storybook/src/brand/` → empty → AC-8
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build-storybook` → green
 - [ ] CI `Visual regression` → green on the regenerated baselines; each changed PNG reviewed, only colors changed → AC-9
-- [ ] `.changeset/*.md` → `minor` for `@renonreis/triquetra`, describing the primary, link, focus and secondary color change → AC-10
+- [x] `.changeset/*.md` → `minor` for `@renonreis/triquetra`, describing the primary, link, focus and secondary color change → AC-10
 
 ## Token sync (after the merge to `main`, with approval)
 
