@@ -62,6 +62,21 @@ const waitForPlacement =
     });
   };
 
+/**
+ * Visual stories show the menu as a pointer opens it. Ark focuses the list on open, even when
+ * `open` is set from the first render, and with no pointer event before it Chromium shows the
+ * list's keyboard focus ring. So, once placed, wait for that focus and blur the list: `open` is
+ * controlled, so the menu stays open and keeps its highlight.
+ */
+const pointerOpened = async () => {
+  await waitForPlacement()();
+  const list = screen.getByRole('menu');
+  await waitFor(() => expect(list).toHaveFocus());
+  list.blur();
+  await expect(list).not.toHaveFocus();
+  await expect(list).toBeVisible();
+};
+
 const meta = {
   title: 'Components/Menu',
   component: Menu.Root,
@@ -80,12 +95,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { args: { open: true }, play: waitForPlacement() };
+export const Default: Story = { args: { open: true }, play: pointerOpened };
 
 /** Pointer hover and the keyboard highlight look the same. */
 export const Highlighted: Story = {
   args: { open: true, defaultHighlightedValue: 'duplicate' },
-  play: waitForPlacement(),
+  play: pointerOpened,
 };
 
 const GroupsExample = (props: MenuRootProps) => (
@@ -112,14 +127,14 @@ const GroupsExample = (props: MenuRootProps) => (
 export const Groups: Story = {
   args: { open: true },
   render: (args) => <GroupsExample {...args} />,
-  play: waitForPlacement(),
+  play: pointerOpened,
 };
 
 /** The list hugs its items up to 320 px; a longer label wraps, never truncated. */
 export const LongLabel: Story = {
   args: { open: true },
   render: (args) => <LongExample {...args} />,
-  play: waitForPlacement(),
+  play: pointerOpened,
 };
 
 const closed = () => waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
