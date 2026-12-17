@@ -1,6 +1,6 @@
 # Verify: Brand palette · spec 0010 · updated 2026-12-16
 
-_Steps derived from the acceptance criteria of spec 0010. Tick each one on the tokens PR, then after the token sync. Commands checked on PR #95 (2026-12-16)._
+_Steps derived from the acceptance criteria of spec 0010. Tick each one on the tokens PR, then after the token sync. Commands checked on PR #95 (2026-12-16). Token sync run on 2026-12-16 against `main` 0e37ef1: 72 `set_tokens` updates (pilot of 2, then 70), final diff exit 0._
 
 ## Commands
 
@@ -12,11 +12,11 @@ _Steps derived from the acceptance criteria of spec 0010. Tick each one on the t
 - [x] `git diff main -- packages/react/tokens/contrast.test.ts` → no pair removed and no threshold changed → AC-7
 - [x] `git diff main -- assets/ apps/storybook/src/brand/` → empty → AC-8
 - [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build-storybook` → green
-- [ ] CI `Visual regression` → green on the regenerated baselines; each changed PNG reviewed, only colors changed → AC-9
+- [x] CI `Visual regression` → green on the regenerated baselines; each changed PNG reviewed, only colors changed → AC-9
 - [x] `.changeset/*.md` → `minor` for `@renonreis/triquetra`, describing the primary, link, focus and secondary color change → AC-10
 
 ## Token sync (after the merge to `main`, with approval)
 
-- [ ] Before export saved, `tokens:paper:diff` run, plan shown and approved before any write → AC-11
-- [ ] Final export: the diff exits 0; `--tq-brand-color-primary-500` is the blue and `--tq-color-action-primary-bg` aliases `primary-600` → AC-11
-- [ ] The maintainer's decision on the two proposal artboards is recorded in the spec's _Follow-up_ → AC-11
+- [x] Before export saved (`paper-before-sync.json` beside this file), `tokens:paper:diff` run, plan shown and approved before any write → AC-11
+- [x] Final export: the diff exits 0; `--tq-brand-color-primary-500` is the blue and `--tq-color-action-primary-bg` aliases `primary-600` → AC-11
+- [x] The maintainer's decision on the two proposal artboards is recorded in the spec's _Follow-up_ → AC-11
