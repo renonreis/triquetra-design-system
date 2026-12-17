@@ -1,0 +1,344 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
+import { Button } from '../button/index.js';
+import { Dialog } from '../dialog/index.js';
+import { Menu, type MenuRootProps } from './menu.js';
+
+const ActionsContent = ({ first = 'Edit' }: { first?: string }) => (
+  <Menu.Content>
+    <Menu.Item value="edit">{first}</Menu.Item>
+    <Menu.Item value="duplicate">Duplicate</Menu.Item>
+    <Menu.Item value="archive" disabled>
+      Archive
+    </Menu.Item>
+    <Menu.Separator />
+    <Menu.Item value="delete">Delete</Menu.Item>
+  </Menu.Content>
+);
+
+const Example = (props: MenuRootProps) => (
+  <Menu.Root {...props}>
+    <Menu.Trigger asChild>
+      <Button variant="neutral">Actions</Button>
+    </Menu.Trigger>
+    <ActionsContent />
+  </Menu.Root>
+);
+
+const LONG_LABEL = 'Edit the project settings and every member permission at once';
+
+const LongExample = (props: MenuRootProps) => (
+  <Menu.Root {...props}>
+    <Menu.Trigger asChild>
+      <Button variant="neutral">Actions</Button>
+    </Menu.Trigger>
+    <ActionsContent first={LONG_LABEL} />
+  </Menu.Root>
+);
+
+const menuTrigger = () => {
+  const trigger = document.querySelector('[data-scope="menu"][data-part="trigger"]');
+  if (!trigger) throw new Error('Menu trigger not found');
+  return trigger;
+};
+
+/**
+ * Waits until Ark has positioned the open list, so the screenshot never races it: the placement
+ * attribute is set before Floating UI computes the position, so this also checks the list sits
+ * 8 px (the gutter) below the trigger. `startEdge` also checks it is aligned with the trigger's
+ * start edge (off in `Narrow`, where Floating UI's shift moves it).
+ */
+const waitForPlacement =
+  ({ startEdge = true } = {}) =>
+  async () => {
+    await waitFor(async () => {
+      const list = screen.getByRole('menu');
+      const l = list.getBoundingClientRect();
+      const t = menuTrigger().getBoundingClientRect();
+      await expect(list).toHaveAttribute('data-placement', 'bottom-start');
+      await expect(l.top - t.bottom).toBeGreaterThanOrEqual(7);
+      await expect(l.top - t.bottom).toBeLessThanOrEqual(9);
+      if (startEdge) await expect(Math.abs(l.left - t.left)).toBeLessThanOrEqual(1);
+    });
+  };
+
+const meta = {
+  title: 'Components/Menu',
+  component: Menu.Root,
+  tags: ['autodocs', 'visual'],
+  parameters: { layout: 'fullscreen' },
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-dvh items-center justify-center">
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args) => <Example {...args} />,
+} satisfies Meta<typeof Menu.Root>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = { args: { open: true }, play: waitForPlacement() };
+
+/** Pointer hover and the keyboard highlight look the same. */
+export const Highlighted: Story = {
+  args: { open: true, defaultHighlightedValue: 'duplicate' },
+  play: waitForPlacement(),
+};
+
+const GroupsExample = (props: MenuRootProps) => (
+  <Menu.Root {...props}>
+    <Menu.Trigger asChild>
+      <Button variant="neutral">Project</Button>
+    </Menu.Trigger>
+    <Menu.Content>
+      <Menu.ItemGroup>
+        <Menu.ItemGroupLabel>Project</Menu.ItemGroupLabel>
+        <Menu.Item value="rename">Rename</Menu.Item>
+        <Menu.Item value="duplicate">Duplicate</Menu.Item>
+      </Menu.ItemGroup>
+      <Menu.Separator />
+      <Menu.ItemGroup>
+        <Menu.ItemGroupLabel>Share</Menu.ItemGroupLabel>
+        <Menu.Item value="copy-link">Copy link</Menu.Item>
+        <Menu.Item value="invite">Invite people</Menu.Item>
+      </Menu.ItemGroup>
+    </Menu.Content>
+  </Menu.Root>
+);
+
+export const Groups: Story = {
+  args: { open: true },
+  render: (args) => <GroupsExample {...args} />,
+  play: waitForPlacement(),
+};
+
+/** The list hugs its items up to 320 px; a longer label wraps, never truncated. */
+export const LongLabel: Story = {
+  args: { open: true },
+  render: (args) => <LongExample {...args} />,
+  play: waitForPlacement(),
+};
+
+const closed = () => waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+const highlighted = () => document.querySelector('[data-scope="menu"][data-highlighted]');
+const expectHighlight = (name: string) =>
+  waitFor(() => expect(highlighted()).toBe(screen.getByRole('menuitem', { name })));
+
+/** Enter opens on the first item; arrows skip "Archive" and stop at the ends; Tab stays. */
+export const Keyboard: Story = {
+  tags: ['!visual'],
+  args: { onSelect: fn() },
+  play: async ({ args, canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Actions' });
+    trigger.focus();
+    await userEvent.keyboard('{Enter}');
+    const menu = await screen.findByRole('menu', { name: 'Actions' });
+    await expectHighlight('Edit');
+    await waitFor(() => expect(menu).toHaveFocus());
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+    await expectHighlight('Delete');
+    await userEvent.keyboard('{ArrowDown}');
+    await expectHighlight('Delete');
+    await userEvent.keyboard('{Home}');
+    await expectHighlight('Edit');
+    await userEvent.keyboard('{End}');
+    await expectHighlight('Delete');
+    await userEvent.keyboard('d');
+    await expectHighlight('Duplicate');
+    await userEvent.tab();
+    await expect(menu).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(menu).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onSelect).toHaveBeenCalledWith(
+      expect.objectContaining({ value: 'duplicate' }),
+    );
+    await closed();
+    await waitFor(() => expect(trigger).toHaveFocus());
+  },
+};
+
+/** ArrowDown opens on the first item, ArrowUp on the last, Space on the first. */
+export const ArrowOpen: Story = {
+  tags: ['!visual'],
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Actions' });
+    trigger.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await screen.findByRole('menu');
+    await expectHighlight('Edit');
+    await userEvent.keyboard('{Escape}');
+    await closed();
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard('{ArrowUp}');
+    await screen.findByRole('menu');
+    await expectHighlight('Delete');
+    await userEvent.keyboard('{Escape}');
+    await closed();
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard(' ');
+    await screen.findByRole('menu');
+    await expectHighlight('Edit');
+  },
+};
+
+/** A click opens with no highlight; a disabled item does nothing; an item runs and closes. */
+export const Pointer: Story = {
+  tags: ['!visual'],
+  args: { onSelect: fn() },
+  play: async ({ args, canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Actions' });
+    await userEvent.click(trigger);
+    await screen.findByRole('menu');
+    await expect(highlighted()).toBeNull();
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Archive' }));
+    await expect(args.onSelect).not.toHaveBeenCalled();
+    await expect(screen.getByRole('menu')).toBeVisible();
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
+    await expect(args.onSelect).toHaveBeenCalledWith(
+      expect.objectContaining({ value: 'duplicate' }),
+    );
+    await closed();
+    await waitFor(() => expect(trigger).toHaveFocus());
+  },
+};
+
+/** `closeOnSelect={false}` on one item keeps the menu open after it runs. */
+export const KeepOpen: Story = {
+  tags: ['!visual'],
+  args: { onSelect: fn() },
+  render: (args) => (
+    <Menu.Root {...args}>
+      <Menu.Trigger asChild>
+        <Button variant="neutral">Actions</Button>
+      </Menu.Trigger>
+      <Menu.Content>
+        <Menu.Item value="edit">Edit</Menu.Item>
+        <Menu.Item value="duplicate" closeOnSelect={false}>
+          Duplicate
+        </Menu.Item>
+        <Menu.Item value="delete">Delete</Menu.Item>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Actions' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Duplicate' }));
+    await expect(args.onSelect).toHaveBeenCalledWith(
+      expect.objectContaining({ value: 'duplicate' }),
+    );
+    await expect(screen.getByRole('menu')).toBeVisible();
+  },
+};
+
+/** A press outside closes the menu. */
+export const OutsideClick: Story = {
+  tags: ['!visual'],
+  render: (args) => (
+    <div className="flex gap-4">
+      <Example {...args} />
+      <Button variant="ghost">Elsewhere</Button>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Actions' }));
+    // Ark listens for outside presses once focus has moved into the list.
+    const menu = await screen.findByRole('menu');
+    await waitFor(() => expect(menu).toHaveFocus());
+    await userEvent.click(canvas.getByRole('button', { name: 'Elsewhere' }));
+    await closed();
+  },
+};
+
+/** In a dialog, Escape closes only the menu, then the dialog. */
+export const Nested: Story = {
+  tags: ['!visual'],
+  render: (args) => (
+    <Dialog.Root>
+      <Dialog.Trigger asChild>
+        <Button>Settings</Button>
+      </Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Title>Settings</Dialog.Title>
+        <Example {...args} />
+      </Dialog.Content>
+    </Dialog.Root>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Settings' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Settings' });
+    const trigger = within(dialog).getByRole('button', { name: 'Actions' });
+    await userEvent.click(trigger);
+    await screen.findByRole('menu');
+    await userEvent.keyboard('{Escape}');
+    await closed();
+    await expect(dialog).toBeVisible();
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  },
+};
+
+/** A list taller than the space left stays inside the viewport and scrolls to the highlight. */
+export const Overflow: Story = {
+  tags: ['!visual'],
+  render: (args) => (
+    <Menu.Root {...args}>
+      <Menu.Trigger asChild>
+        <Button variant="neutral">Projects</Button>
+      </Menu.Trigger>
+      <Menu.Content>
+        {Array.from({ length: 40 }, (_, i) => (
+          <Menu.Item key={i} value={`project-${String(i + 1)}`}>
+            Project {i + 1}
+          </Menu.Item>
+        ))}
+      </Menu.Content>
+    </Menu.Root>
+  ),
+  play: async ({ canvasElement }) => {
+    within(canvasElement).getByRole('button', { name: 'Projects' }).focus();
+    await userEvent.keyboard('{Enter}');
+    const menu = await screen.findByRole('menu', { name: 'Projects' });
+    await waitFor(async () => {
+      const box = menu.getBoundingClientRect();
+      await expect(box.top).toBeGreaterThanOrEqual(0);
+      await expect(box.bottom).toBeLessThanOrEqual(window.innerHeight);
+      await expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight);
+    });
+    await userEvent.keyboard('{End}');
+    await expectHighlight('Project 40');
+    await waitFor(async () => {
+      const list = menu.getBoundingClientRect();
+      const last = screen.getByRole('menuitem', { name: 'Project 40' }).getBoundingClientRect();
+      await expect(last.top).toBeGreaterThanOrEqual(list.top);
+      await expect(last.bottom).toBeLessThanOrEqual(list.bottom);
+    });
+  },
+};
+
+/** At 320 px wide (WCAG 1.4.10) the list shrinks and the page does not scroll sideways. */
+export const Narrow: Story = {
+  tags: ['!visual'],
+  args: { open: true },
+  render: (args) => <LongExample {...args} />,
+  parameters: {
+    viewport: {
+      options: { narrow: { name: 'Narrow', styles: { width: '320px', height: '568px' } } },
+    },
+  },
+  globals: { viewport: { value: 'narrow', isRotated: false } },
+  play: async () => {
+    await waitForPlacement({ startEdge: false })();
+    const box = screen.getByRole('menu').getBoundingClientRect();
+    await expect(window.innerWidth).toBe(320);
+    await expect(box.width).toBe(304);
+    await expect(box.left).toBe(8);
+    await expect(window.innerWidth - box.right).toBe(8);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  },
+};
