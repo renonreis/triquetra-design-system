@@ -245,6 +245,7 @@ Tracer Bullet with design first.
 - [ ] Trigger chevron (`Menu.Indicator`), item icons and shortcut text, with the icon set (Deferred: status emphasis and icons)
 - [ ] A destructive item tone (`status.negative` text, its contrast pair on `bg.subtle`)
 - [ ] `Menu.Arrow` and motion with the shared overlay follow ups (spec 0007)
+- [ ] Parity: compare the start edge offset with a 1 px tolerance, like trigger widths, so a sub-pixel snap of the list is not a `DIFF` (the `groups` deviation in [parity/menu.md](parity/menu.md#differences))
 
 ## Rationale
 

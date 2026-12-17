@@ -8,7 +8,7 @@ Normalization follows spec 0005: px rounded to 0.5; OKLCH components rounded hal
 
 Excluded: Paper only chrome and exact text box widths.
 
-**Result: 652 rows, 650 `match`, 2 `DIFF`** (see _Differences_).
+**Result: 652 rows, 650 `match`, 2 `DIFF`, both accepted as a `deviation`** (see _Differences_).
 
 ## Differences
 
@@ -19,7 +19,7 @@ Excluded: Paper only chrome and exact text box widths.
 
 The raw offset is 0.5 px in both modes. The `Project` trigger is 79 px wide, so the story's centered layout puts its start edge on a half pixel (600.5); Ark's positioning (Floating UI) places the list on a whole pixel (601). The other three stories have 81.5 px triggers, whose start edge (599.25) snaps to an offset below 0.25 px, which rounds to 0. Paper places the list and the trigger in one column, so its offset is exactly 0.
 
-**Resolution**: pending the maintainer's decision.
+**Resolution**: `deviation`, approved by the maintainer on 2026-12-17. A measurement artefact of the story layout, not a design difference: no code or Paper change. Follow up in [index.md](../index.md#follow-up): give the start edge offset the same 1 px tolerance as trigger widths at the next overlay parity.
 
 ## Negative control
 

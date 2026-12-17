@@ -11,27 +11,27 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 
 ## At a glance
 
-| #   | Feature                                                         | Phase    | Status      |
-| --- | --------------------------------------------------------------- | -------- | ----------- |
-| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing    |
-| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing    |
-| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing    |
-| D   | Storybook docs and PR previews                                  | Existing | existing    |
-| E   | Next.js sample app                                              | Existing | existing    |
-| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing    |
-| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing    |
-| H   | AI review gate (Pullfrog)                                       | Existing | existing    |
-| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done        |
-| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done        |
-| 3   | Next components                                                 | Slice 2  | done        |
-| 4   | Textarea                                                        | Slice 2  | done        |
-| 5   | Radio Group                                                     | Slice 2  | done        |
-| 6   | Badge                                                           | Slice 2  | done        |
-| 7   | Alert                                                           | Slice 2  | done        |
-| 8   | Tooltip                                                         | Slice 2  | done        |
-| 9   | Popover                                                         | Slice 3  | done        |
-| 10  | Menu                                                            | Slice 3  | in-progress |
-| 11  | Brand palette (Estudo C)                                        | Slice 4  | done        |
+| #   | Feature                                                         | Phase    | Status   |
+| --- | --------------------------------------------------------------- | -------- | -------- |
+| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing |
+| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing |
+| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing |
+| D   | Storybook docs and PR previews                                  | Existing | existing |
+| E   | Next.js sample app                                              | Existing | existing |
+| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing |
+| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing |
+| H   | AI review gate (Pullfrog)                                       | Existing | existing |
+| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done     |
+| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done     |
+| 3   | Next components                                                 | Slice 2  | done     |
+| 4   | Textarea                                                        | Slice 2  | done     |
+| 5   | Radio Group                                                     | Slice 2  | done     |
+| 6   | Badge                                                           | Slice 2  | done     |
+| 7   | Alert                                                           | Slice 2  | done     |
+| 8   | Tooltip                                                         | Slice 2  | done     |
+| 9   | Popover                                                         | Slice 3  | done     |
+| 10  | Menu                                                            | Slice 3  | done     |
+| 11  | Brand palette (Estudo C)                                        | Slice 4  | done     |
 
 ## Already built
 
@@ -206,15 +206,15 @@ A floating panel opened by a trigger click that holds interactive content (text,
 
 Spec [0008](../specs/0008-popover/index.md) · code in `packages/react/src/components/popover/`
 
-### 10. Menu · in-progress
+### 10. Menu · done
 
 A list of actions opened from a button, on Ark's Menu: items, separators, groups and disabled items, with full keyboard navigation and typeahead from Ark.
 **Done when:** the trigger opens the menu, arrow keys move between items, Enter runs an item and closes the menu, disabled items are skipped, and it works in light and dark with axe passing.
 
 - [x] Design it (spec)
-- [ ] Build it
+- [x] Build it
   - [x] Paper run: baseline with JSX and PNG hashes, Button measurement, write plan approval, pilot light, then dark (AC-1 to AC-4)
-  - [ ] Design review of both artboards, scope audit, close and ledger summary (AC-5)
+  - [x] Design review of both artboards, scope audit, close and ledger summary (AC-5)
   - [x] Code PR: component, stories, tests, baselines, parity and changeset (AC-6 to AC-14)
 - [x] Verify it
 - [x] Test it

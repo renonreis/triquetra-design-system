@@ -19,12 +19,12 @@ _Steps derived from spec 0009 acceptance criteria._
 
 - [x] `pnpm --filter @renonreis/triquetra exec vitest run src/components/menu` → 24 tests pass. Nine mutations of `menu.tsx` (`tabIndex`, disabled link guard, caller `onClick`, `lazyMount`, `unmountOnExit`, `fitViewport`, positioning merge order, portal, default placement): each makes a test fail except the default placement, which equals Ark's own default (`bottom-start`) → AC-6 to AC-9, AC-11
 - [x] Menu stories (`vitest run` in `apps/storybook`) → 24 pass (12 stories × light and dark), 3 runs in a row → AC-11
-- [x] CI `Visual regression` (Playwright Docker image) → 298 pass, the 8 Menu baselines taken from its `visual-report` and reviewed, no other baseline changed → AC-10, AC-12
+- [x] CI `Visual regression` (Playwright Docker image) → the 8 Menu baselines taken from its `visual-report` and reviewed, then 306 pass in compare mode, no other baseline changed → AC-10, AC-12
 - [x] `git diff origin/main -- packages/react/tokens` → empty → AC-10
-- [x] `docs/specs/0009-menu/parity/menu.md` → 650 of 652 rows `match`, negative control DIFF in both modes; 2 rows pending the maintainer's decision → AC-13
+- [x] `docs/specs/0009-menu/parity/menu.md` → 650 of 652 rows `match`, negative control DIFF in both modes; the 2 `groups` start edge rows (0.5 px sub-pixel snap) accepted as a `deviation` by the maintainer on 2026-12-17 → AC-13
 - [x] `.changeset/menu.md` → a `minor` entry → AC-14
 
 ## Acceptance criteria coverage
 
 - AC-1 to AC-5: Paper run, recorded in `rationale.md` (run ledger summary).
-- AC-6 to AC-14: the steps above. AC-13 waits on the 2 `groups` start edge rows.
+- AC-6 to AC-14: the steps above.
