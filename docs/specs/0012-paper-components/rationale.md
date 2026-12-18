@@ -62,8 +62,53 @@ Order with other work: the gate is the token diff (Paper equals `main` at the pi
 
 ## API parity
 
-_Filled by the pilot run (AC-9): one table per component, code prop next to Paper prop._
+Read on 2026-12-18 at `8a041d9b`: code from `<name>.variants.ts`, `<name>.tsx` and the stories' meta `args`; Paper from `get_jsx_component`.
+
+**Badge** (`Ca4`):
+
+| Code prop  | Code values and default                                                | Source          | Paper prop | Paper values and default | Equal                               |
+| ---------- | ---------------------------------------------------------------------- | --------------- | ---------- | ------------------------ | ----------------------------------- |
+| `tone`     | `neutral`, `positive`, `warning`, `negative`, `informative`; `neutral` | `tv()` variants | `tone`     | same order; `neutral`    | yes                                 |
+| `size`     | `sm`, `md`; `md`                                                       | `tv()` variants | `size`     | same order; `md`         | yes                                 |
+| `children` | `ReactNode`; meta `args` `Draft`                                       | `BadgeProps`    | `children` | `string`; `Draft`        | yes, as text (see _Pilot findings_) |
+| none       |                                                                        |                 | `mode`     | `light`, `dark`; `light` | design only                         |
+
+Left out: none that changes what is drawn. `className` and the native `span` props only pass through.
+
+**Button** (`Ca5`):
+
+| Code prop   | Code values and default                                           | Source                                | Paper prop  | Paper values and default                           | Equal                               |
+| ----------- | ----------------------------------------------------------------- | ------------------------------------- | ----------- | -------------------------------------------------- | ----------------------------------- |
+| `variant`   | `primary`, `secondary`, `neutral`, `negative`, `ghost`; `primary` | `tv()` variants                       | `variant`   | same order; `primary`                              | yes                                 |
+| `size`      | `sm`, `md`, `lg`; `md`                                            | `tv()` variants                       | `size`      | same order; `md`                                   | yes                                 |
+| `fullWidth` | `true` (unset draws as `false`)                                   | `tv()` variants                       | `fullWidth` | `boolean`; `false`                                 | yes                                 |
+| `loading`   | `boolean`; `false`                                                | `ButtonProps`                         | `loading`   | `boolean`; `false`                                 | yes                                 |
+| `disabled`  | `boolean`; `false`                                                | native `button` (`disabled:` classes) | `disabled`  | `boolean`; `false`                                 | yes                                 |
+| `children`  | `ReactNode`; meta `args` `Button`                                 | `ButtonProps`                         | `children`  | `string`; `Button`                                 | yes, as text (see _Pilot findings_) |
+| none        |                                                                   |                                       | `state`     | `rest`, `hover`, `active`, `focus-visible`; `rest` | design only                         |
+| none        |                                                                   |                                       | `mode`      | `light`, `dark`; `light`                           | design only                         |
+
+Left out (behavior only): `asChild`, `type` (`button` unless `asChild`), `onClick`, `className`. They are listed in the artboard's Props table, which documents the code API.
+
+## Pilot findings
+
+What the run learned about Paper components (public beta, 2026-12-18), and what changed in the rules because of it:
+
+- **Text does not inherit from a frame.** A text node takes neither color nor font from its parent, so a `children` slot filled with plain text drew in black Inter at 16 px. When the code's content is text, `children` is a `string` prop drawn in a styled `Label` span; named parts that are elements stay slots. _Component rules_ and `AGENTS.md` now say so.
+- **Component names come from the function name.** `Doc · Header` cannot be a function name, so the chrome is `DocHeader`, `DocSection` and `DocPropsRow`. _Component rules_ and `AGENTS.md` now use the `Doc<Part>` form.
+- **SVG `strokeOpacity` is dropped**, and so is a `color-mix()` stroke. The spinner track sits in its own `Track` layer at `opacity: 0.25`, which draws the same as code's `strokeOpacity="0.25"`. A comment in the component says why.
+- **CSS `outline` works** (style, width, offset, color), so `focus-visible` draws the code's ring with no box shadow stand-in.
+- **A `%` line height token works** (`var(--tq-font-line-height-normal)`), so Button binds it as code does (`leading-normal` through `--tq-font-*`); Badge keeps spec 0002's allowed `leading-4` and `leading-5` px literals.
+- **`transparent` is omitted** from `get_computed_styles`; the parity script treats a missing background as transparent.
+- **`create_page` adds the page after the active page.** `Library` landed after `Foundations` at creation; it sits after `Overview` now. `arrange_pages` is not a run tool, so the order is the maintainer's to set.
+- **Drift fixed by the pilot**: the drawn `Button` artboard (`IB-0`) used an 18 px line height and a spinner without its 25% track. The component follows the code (150% line height, track at 25%); the drawn artboard stays as it is until the retirement.
 
 ## Run ledger summary
 
-_Filled by the pilot run._
+Run on 2026-12-18, `main` pinned at `8a041d9b`. The maintainer waived the separate write plan approval and the pilot review stops in this session ("pode seguir, não precisa esperar o meu ok"); gates (1) and (2) of AC-2 held.
+
+- **Baseline**: `tokens:paper:diff` on a fresh `get_tokens` export exited 0 (`contentHash.tokens` `894f8e09`, 220 tokens, the strong status tokens of spec 0011 included). `Components` (`p-4-0`): 25 artboards, 5,116 nodes, no components; 1x PNG export of each artboard hashed (sha256). The other pages listed by `get_basic_info`.
+- **Created**, in order: components `Ca1` DocHeader, `Ca2` DocSection, `Ca3` DocPropsRow, `Ca4` Badge (linked); page `Pa9` `Library`; artboard `Badge` (`a5QM`, at 0, 0); `Ca4` rewritten (`children` as text) and its Tones section rebuilt in place; artboard `Badge · Dark` (`a5V3`, 0, 3000); component `Ca5` Button (linked); artboards `Button` (`a5XP`, 1520, 0) and `Button · Dark` (`a63M`, 1520, 3000). `Ca5` was rewritten twice (spinner `Track` layer; line height token), keeping every `$id`.
+- **Audits**: binding audit of `Ca4` and `Ca5` code: every `var()` a known token, no `--tq-brand-*` role, no built name, no color literal, every color with its `-dark` twin; literals only `borderWidth: 1`, `outlineWidth: 2`, `outlineOffset: 2`, `flexShrink: 0`, `inset: 0`, `opacity: 0.25`, the 16 px spinner box and Badge's `leading-4`/`leading-5` px line heights. `get_tree_summary` (depth 8) of the four artboards: no `[override]`. Parity: [badge](parity/badge.md) 308 rows and [button](parity/button.md) 666 rows, all `ok`, negative controls DIFF in both modes.
+- **Close**: the 25 `p-4-0` artboards re-exported at 1x, all 25 hashes equal to the baseline; `contentHash.tokens` still `894f8e09`; the file's components are exactly `Ca1` to `Ca5`. `p-4-0` now also holds `Icons & Emphasis` and `Icons & Emphasis · Dark`, drawn by spec 0011's own approved artboards run in parallel, not by this run. Links read back with `get_jsx_component` equal the registry rows. Sync rehearsal (AC-12): `git diff 8a041d9b origin/main -- packages/react/src/components/{badge,button}/ ':!*.stories.tsx' ':!*.test.tsx'` empty for both. `finish_working_on_nodes` with the four artboard IDs.
+- **Errors**: two export timeouts on the first try, both retried and succeeded; no write failed.

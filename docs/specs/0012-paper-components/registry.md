@@ -4,7 +4,15 @@ The Paper components that mirror DS components, with their links. The _Paper com
 
 File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/triquetra` and `repoUrl` `git@github.com:renonreis/triquetra-design-system.git`.
 
-| Component | Paper ID | `exportName` | `filePath` | `commit` | Synced on | Status |
-| --------- | -------- | ------------ | ---------- | -------- | --------- | ------ |
+| Component | Paper ID | `exportName` | `filePath`                                        | `commit`   | Synced on  | Status |
+| --------- | -------- | ------------ | ------------------------------------------------- | ---------- | ---------- | ------ |
+| Badge     | `Ca4`    | `Badge`      | `packages/react/src/components/badge/badge.tsx`   | `8a041d9b` | 2026-12-18 | linked |
+| Button    | `Ca5`    | `Button`     | `packages/react/src/components/button/button.tsx` | `8a041d9b` | 2026-12-18 | linked |
 
-_Empty until the pilot run. Unlinked documentation components (`Doc · …`) are listed below the table with their IDs, without a link._
+Unlinked documentation components (chrome of the `Library` artboards, never linked):
+
+| Component   | Paper ID | Props                                                       |
+| ----------- | -------- | ----------------------------------------------------------- |
+| DocHeader   | `Ca1`    | `eyebrow`, `title`, `description`, `snippet`, `mode`        |
+| DocSection  | `Ca2`    | `title`, `note`, `children` (slot, `JSX.Element[]`), `mode` |
+| DocPropsRow | `Ca3`    | `name`, `type`, `defaultValue`, `mode`                      |

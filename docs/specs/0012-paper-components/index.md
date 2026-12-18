@@ -1,7 +1,7 @@
 # 0012. Paper components linked to code
 
 **Date**: 2026-12-18
-**Status**: Proposed
+**Status**: Accepted
 
 ## Summary
 
@@ -24,7 +24,7 @@ Paper now has components (public beta, launched 2026-12-15): a definition writte
 - **AC-3**: The file has two Paper components, `Badge` and `Button`, each written with `write_jsx_component` as _Component rules_ says, with the props in _Pilot API_ in that order, and each listed in [registry.md](registry.md) with its ID, link and commit.
 - **AC-4**: Each pilot component is linked with `set_component_link`: `exportName` (`Badge`, `Button`), `filePath` (`packages/react/src/components/<name>/<name>.tsx`), `importSource` `@renonreis/triquetra`, `repoUrl` `git@github.com:renonreis/triquetra-design-system.git` and `commit` (the pinned SHA, 8 characters). No `version`: Paper follows `main`, which may be ahead of the last release. The link is read back with `get_jsx_component` and equals the registry row.
 - **AC-5**: Binding audit on each component's code (the text `get_jsx_component` returns): every color is a semantic `--tq-color-*` token written in full as a string literal (light name for `mode="light"`, the same name plus `-dark` for `mode="dark"`), never a `--tq-brand-*` role, never a built name (`var(--tq-color-${x})`) and never a color literal; radius, padding, gap and type use `--tq-radius-*`, `--tq-space-*` and `--tq-font-*`. Literals are allowed only as spec 0002's _Allowed literals_ (and its additions in specs 0003 to 0009) allow.
-- **AC-6**: A new page `Library` (created by the run) holds four artboards, `Badge`, `Badge · Dark`, `Button` and `Button · Dark`, 1440 px wide with height `fit-content`. Every component cell is an instance whose state comes only from props and slots: `get_tree_summary` of the four artboards shows no `[override]` inside an instance. The documentation chrome (header, section header, props row) is made of three unlinked Paper components, `Doc · Header`, `Doc · Section` and `Doc · Props row`, so later artboards reuse it.
+- **AC-6**: A new page `Library` (created by the run) holds four artboards, `Badge`, `Badge · Dark`, `Button` and `Button · Dark`, 1440 px wide with height `fit-content`. Every component cell is an instance whose state comes only from props and slots: `get_tree_summary` of the four artboards shows no `[override]` inside an instance. The documentation chrome (header, section header, props row) is made of three unlinked Paper components, `DocHeader`, `DocSection` and `DocPropsRow`, so later artboards reuse it (Paper names a component after its function, so the planned `Doc · Header` form cannot be used).
 - **AC-7**: The dark artboards place the same instances with `mode="dark"` on a `--tq-color-bg-canvas-dark` fill; the chrome takes `mode` too. The audit finds no light color token on a dark artboard and no `-dark` token on a light one.
 - **AC-8**: Parity: `parity/badge.md` and `parity/button.md` compare every cell of _State inventory_ in both modes, Paper instance (`get_computed_styles`) against Storybook at the pinned SHA, with spec 0002's rows, normalization and results, plus a read only negative control that must report a DIFF. Every row is `match` or resolved as spec 0002 AC-7 says before the run closes.
 - **AC-9**: API parity: `rationale.md` has a table per pilot component with each code prop (name, values, default, source: the `tv()` variants or the props interface) next to the Paper prop, all equal, plus the two design only props and the code props Paper leaves out (with the reason).
@@ -44,9 +44,9 @@ Paper now has components (public beta, launched 2026-12-15): a definition writte
 
 These hold for every Paper component that mirrors a DS component, in the pilot and after it.
 
-- **Name**: the code export (`Badge`, `Button`). A compound part is named `Card.Root`, `Card.Header`…; whether and how a part is linked is decided in the rollout spec (Paper links one export name, and `Card` is an object of parts). Documentation chrome is named `Doc · <part>` and never linked.
+- **Name**: the code export (`Badge`, `Button`). A compound part is named `Card.Root`, `Card.Header`…; whether and how a part is linked is decided in the rollout spec (Paper links one export name, and `Card` is an object of parts). Documentation chrome is named `Doc<Part>` (`DocHeader`, `DocSection`, `DocPropsRow`: Paper takes the name from the function) and never linked.
 - **Code props**: the props a designer can set in code that change what is drawn, with the same name, the same values in the same order as the `tv()` variants, and the same default (`defaultVariants`, or the component's own default). Booleans stay booleans (`disabled`, `loading`, `fullWidth`). Props that change only behavior (`onClick`, `type`, `asChild`) are left out and listed in the API table.
-- **Content**: `children` is a slot with the copy of the meta's default story (`Draft` for Badge, `Button` for Button), so an instance placed with no props is recognizable. Named parts that a caller composes in code (icons, a field's helper text) are named slots.
+- **Content**: `children` defaults to the copy of the meta's default story (`Draft` for Badge, `Button` for Button), so an instance placed with no props is recognizable. When the code's content is text, `children` is a `string` prop drawn in a styled `Label` span, because Paper text inherits neither color nor font from a frame (pilot finding); otherwise it is a slot. Named parts that a caller composes in code (icons, a field's helper text) are named slots.
 - **Design only props**, always last, in this order, each with a JSDoc that starts with "Design only":
   - `state?: 'rest' | 'hover' | 'active' | 'focus-visible'` (default `rest`) on interactive components: what the pointer or keyboard does in the browser. A state the code ignores keeps doing nothing (Button `disabled` with `state="hover"` draws the disabled look, as `enabled:hover:` does).
   - `mode?: 'light' | 'dark'` (default `light`) on every component: picks the light token or its `-dark` twin. In code the mode comes from `data-mode` and `prefers-color-scheme`.
@@ -62,7 +62,7 @@ These hold for every Paper component that mirrors a DS component, in the pilot a
 | ---------- | --------------------------------------------------------------------- | --------- | --------------- |
 | `tone`     | `'neutral' \| 'positive' \| 'warning' \| 'negative' \| 'informative'` | `neutral` | `tv()` variants |
 | `size`     | `'sm' \| 'md'`                                                        | `md`      | `tv()` variants |
-| `children` | slot                                                                  | `Draft`   | meta `args`     |
+| `children` | `string`                                                              | `Draft`   | meta `args`     |
 | `mode`     | `'light' \| 'dark'`                                                   | `light`   | design only     |
 
 No `state`: Badge is static (no role, not focusable).
@@ -76,7 +76,7 @@ No `state`: Badge is static (no role, not focusable).
 | `fullWidth` | `boolean`                                                        | `false`   | `tv()` variants                       |
 | `loading`   | `boolean`                                                        | `false`   | `ButtonProps`                         |
 | `disabled`  | `boolean`                                                        | `false`   | native `button` (`disabled:` classes) |
-| `children`  | slot                                                             | `Button`  | meta `args`                           |
+| `children`  | `string`                                                         | `Button`  | meta `args`                           |
 | `state`     | `'rest' \| 'hover' \| 'active' \| 'focus-visible'`               | `rest`    | design only                           |
 | `mode`      | `'light' \| 'dark'`                                              | `light`   | design only                           |
 
@@ -91,8 +91,8 @@ The cells of the current `Badge` and `Button` artboards, now as instances, with 
 
 ### Artboard content and placement
 
-- **Page**: `Library`, created by the run, placed after the `Components` page. Its four artboards sit in a row, light at y 0 and dark below, as on the Components page.
-- **Template**: the existing `Badge` and `Button` artboards (header with eyebrow, title, description and import snippet; sections; props table), with the chrome as `Doc · Header`, `Doc · Section` and `Doc · Props row` instances. The eyebrow numbers and copy are those of the current artboards.
+- **Page**: `Library`, created by the run (planned after the `Components` page; `create_page` adds it after the active page, and its order is the maintainer's to set, see the rationale's _Pilot findings_). Its four artboards sit in a row, light at y 0 and dark below, as on the Components page.
+- **Template**: the existing `Badge` and `Button` artboards (header with eyebrow, title, description and import snippet; sections; props table), with the chrome as `DocHeader`, `DocSection` and `DocPropsRow` instances. The eyebrow numbers and copy are those of the current artboards.
 - **Doc components**: each takes `mode` and the text it shows as props or slots; their values come from the current artboards' `get_computed_styles`, bound to tokens.
 
 ### Procedure
@@ -101,7 +101,7 @@ Spec 0002's _How_ steps (as `AGENTS.md` _Paper artboards_ has them) with these c
 
 1. **Baseline**: `main` pinned; `tokens:paper:diff` exits 0; `get_basic_info` of every page, and a `get_jsx` text hash (or 1x PNG hash where the JSX is inline) of every artboard on `p-4-0`; `get_basic_info` shows no components. **Storybook measurement**: Badge and Button stories at the pinned SHA, light and dark.
 2. **Write plan**: the components' code, the links, the page, the artboards, the cells and the expected calls, shown in full before any write.
-3. **Pilot**: `Doc · Header`, `Doc · Section`, `Doc · Props row` and `Badge` (components), the `Library` page, the `Badge` light artboard; binding audit, API table, parity for the light cells; the maintainer's review (AC-10). Recheck the baseline plus exactly the pilot's nodes and components.
+3. **Pilot**: `DocHeader`, `DocSection`, `DocPropsRow` and `Badge` (components), the `Library` page, the `Badge` light artboard; binding audit, API table, parity for the light cells; the maintainer's review (AC-10). Recheck the baseline plus exactly the pilot's nodes and components.
 4. **Rest**: `Badge · Dark`, then `Button` (component, link, both artboards), parity in both modes.
 5. **Close**: the maintainer's review, scope audit (AC-11), the sync rehearsal (AC-12), `finish_working_on_nodes` with the four artboard IDs, then a docs PR with the ledger summary, the parity tables, the API tables and `registry.md`.
 

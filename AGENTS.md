@@ -225,9 +225,9 @@ Agents may create **new** component artboards in Paper ([spec 0002](docs/specs/0
 Paper has components (public beta): a definition written as one JSX function component, instances with props and slots, and a link to the code export ([spec 0012](docs/specs/0012-paper-components/index.md)). Each DS component gets one definition that mirrors the code, linked to its export at a `main` commit and listed in the [registry](docs/specs/0012-paper-components/registry.md). Documentation artboards are built from instances on the `Library` page.
 
 - **Component rules** (spec 0012 _Component rules_):
-  - Name: the code export (`Button`); documentation chrome is `Doc · <part>` and never linked.
+  - Name: the code export (`Button`); documentation chrome is `Doc<Part>` (`DocHeader`) and never linked.
   - Props: the code props that change what is drawn, with the same names, values (in `tv()` order) and defaults. Then two design only props, last: `state` (`rest | hover | active | focus-visible`, interactive components only) and `mode` (`light | dark`). Paper has no pointer state and no modes; code has neither prop.
-  - `children` is a slot with the default story's copy; parts callers compose in code are named slots.
+  - `children` defaults to the default story's copy: a `string` drawn in a styled `Label` span when the code's content is text (Paper text inherits no color or font from a frame), a slot otherwise; parts callers compose in code are named slots.
   - Every token is a full literal name, light and `-dark` (`dark ? 'var(--tq-color-fg-muted-dark)' : 'var(--tq-color-fg-muted)'`); never a built name, a `--tq-brand-*` role or a color literal. Spec 0002's binding rules and allowed literals apply to the component code.
   - Documentation artboards carry no overrides: a cell that props and slots can't draw means a missing prop or slot in the component.
 - **Link** (`set_component_link`): `exportName`, `filePath` (`packages/react/src/components/<name>/<name>.tsx`), `importSource` `@renonreis/triquetra`, `repoUrl` `git@github.com:renonreis/triquetra-design-system.git`, `commit` (8 characters). No `version`: Paper follows `main`. Each update sends the whole link.

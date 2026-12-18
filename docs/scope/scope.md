@@ -33,7 +33,7 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 | 10  | Menu                                                            | Slice 3  | done        |
 | 11  | Brand palette (Estudo C)                                        | Slice 4  | done        |
 | 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | in-progress |
-| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | in-progress |
+| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done        |
 | 14  | Paper components: catalog rollout and retirement                | Slice 6  | planned     |
 | 15  | Paper component API drift check                                 | Slice 6  | planned     |
 
@@ -265,18 +265,18 @@ Spec [0011](../specs/0011-icons-status-emphasis/index.md)
 
 Picked on 2026-12-18, after Paper launched components (public beta): one Paper definition per DS component, props equal to the code's plus design only `state` and `mode`, linked to the export at a `main` commit, documentation rebuilt from instances on a new `Library` page, and a component sync after each merge.
 
-### 13. Paper components linked to code: pilot (Badge, Button) · in-progress
+### 13. Paper components linked to code: pilot (Badge, Button) · done
 
 Set the rules and the sync for Paper components, then make Badge and Button components linked to their exports, with documentation chrome as components and four `Library` artboards built from instances.
 **Done when:** both components are linked and in the registry, their code passes the binding audit, their API and parity tables match in light and dark, the artboards carry no overrides, and the scope audit shows nothing else changed.
 
 - [x] Design it (spec)
-- [ ] Build it
-  - [ ] Docs PR: spec, `AGENTS.md`, spec 0001 invariant, scope (AC-1)
-  - [ ] Paper run: baseline, write plan approval, Badge pilot and review, then Button, both modes (AC-2 to AC-10)
-  - [ ] Review, scope audit, sync rehearsal, close; docs PR with ledger, registry, API and parity tables (AC-10 to AC-12)
-- [ ] Verify it
-- [ ] Test it
+- [x] Build it
+  - [x] Docs PR: spec, `AGENTS.md`, spec 0001 invariant, scope (AC-1)
+  - [x] Paper run: baseline, write plan approval, Badge pilot and review, then Button, both modes (AC-2 to AC-10)
+  - [x] Review, scope audit, sync rehearsal, close; docs PR with ledger, registry, API and parity tables (AC-10 to AC-12)
+- [x] Verify it ([verify.md](../specs/0012-paper-components/verify.md))
+- [x] Test it: no code changes in this feature; the parity tables are the proof, and feature 15 adds the durable API check
 
 Spec [0012](../specs/0012-paper-components/index.md)
 
