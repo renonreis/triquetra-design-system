@@ -252,9 +252,9 @@ Replace the hand drawn icons with Remix Icon line icons (copied from a pinned de
 
 - [x] Design it (spec)
 - [ ] Build it
-  - [ ] Tokens PR and token sync (AC-2, AC-3)
-  - [ ] Code PR A: icon swap, `Foundations/Icons`, credit (AC-4 to AC-6, AC-14)
-  - [ ] Paper run: `Icons & Emphasis` light and dark, design review, close (AC-10)
+  - [x] Tokens PR and token sync (AC-2, AC-3)
+  - [x] Code PR A: icon swap, `Foundations/Icons`, credit (AC-4 to AC-6, AC-14)
+  - [x] Paper run: `Icons & Emphasis` light and dark, design review, close (AC-10)
   - [ ] Code PR B: `emphasis`, `dot`, `Menu.Indicator`, icon sizing, parity (AC-7 to AC-9, AC-12)
 - [ ] Verify it
 - [ ] Test it
