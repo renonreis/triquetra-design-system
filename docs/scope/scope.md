@@ -33,6 +33,9 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 | 10  | Menu                                                            | Slice 3  | done        |
 | 11  | Brand palette (Estudo C)                                        | Slice 4  | done        |
 | 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | in-progress |
+| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | in-progress |
+| 14  | Paper components: catalog rollout and retirement                | Slice 6  | planned     |
+| 15  | Paper component API drift check                                 | Slice 6  | planned     |
 
 ## Already built
 
@@ -258,6 +261,45 @@ Replace the hand drawn icons with Remix Icon line icons (copied from a pinned de
 
 Spec [0011](../specs/0011-icons-status-emphasis/index.md)
 
+## Slice 6: Paper components
+
+Picked on 2026-12-18, after Paper launched components (public beta): one Paper definition per DS component, props equal to the code's plus design only `state` and `mode`, linked to the export at a `main` commit, documentation rebuilt from instances on a new `Library` page, and a component sync after each merge.
+
+### 13. Paper components linked to code: pilot (Badge, Button) · in-progress
+
+Set the rules and the sync for Paper components, then make Badge and Button components linked to their exports, with documentation chrome as components and four `Library` artboards built from instances.
+**Done when:** both components are linked and in the registry, their code passes the binding audit, their API and parity tables match in light and dark, the artboards carry no overrides, and the scope audit shows nothing else changed.
+
+- [x] Design it (spec)
+- [ ] Build it
+  - [ ] Docs PR: spec, `AGENTS.md`, spec 0001 invariant, scope (AC-1)
+  - [ ] Paper run: baseline, write plan approval, Badge pilot and review, then Button, both modes (AC-2 to AC-10)
+  - [ ] Review, scope audit, sync rehearsal, close; docs PR with ledger, registry, API and parity tables (AC-10 to AC-12)
+- [ ] Verify it
+- [ ] Test it
+
+Spec [0012](../specs/0012-paper-components/index.md)
+
+### 14. Paper components: catalog rollout and retirement · planned
+
+Every other DS component as a linked Paper component with `Library` artboards: controls (Input, Textarea, Checkbox, Switch, Radio Group), compositions with slots (Field, Card, Alert, Tabs), then overlays in a fixed open state (Tooltip, Popover, Select, Dialog, Menu). Then the drawn `Components` page is renamed `Archive · Drawn artboards` and moved after a divider; nothing is deleted.
+**Done when:** every exported component is in the registry with matching parity in light and dark, and the drawn page is archived with the maintainer's approval.
+
+- [ ] Design it (spec): compound parts and their links, slot design per composition, overlay states
+- [ ] Build it
+- [ ] Verify it
+- [ ] Test it
+
+### 15. Paper component API drift check · planned
+
+A `components:paper:diff` script, like `tokens:paper:diff`: it compares each registry component's props (from a saved `get_jsx_component` export) with the `tv()` variants and props interface at a SHA, and exits 0 equal, 1 drift, 2 error.
+**Done when:** the script runs in the component sync, has tests with a fixture export, and reports a seeded drift.
+
+- [ ] Design it (spec)
+- [ ] Build it
+- [ ] Verify it
+- [ ] Test it
+
 ## Deferred
 
 Out of scope for the current build pass, kept so the plan stays honest.
@@ -265,7 +307,7 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Second theme** (e.g. `black-friday`, overrides only): proves the theme axis · needs a decision
 - **Second brand**: proves the brand axis and the token manager's multi brand model · needs a decision
 - **Shadow and motion tokens in Paper** (from spec 0001): technical debt, revisit when Paper supports those token types
-- **Retrofit Button, Input & Field, Card & Dialog artboards** (from spec 0002): `· Dark` siblings and token bound radius and spacing; also the Remix icons on the Select, Checkbox, Dialog, Popover and Alert artboards (from spec 0011)
+- **Retrofit Button, Input & Field, Card & Dialog artboards** (from spec 0002; superseded by feature 14, whose `Library` artboards cover these components in both modes): `· Dark` siblings and token bound radius and spacing; also the Remix icons on the Select, Checkbox, Dialog, Popover and Alert artboards (from spec 0011)
 - **Fieldset component** (from spec 0004): Fieldset on Ark Fieldset for `Checkbox.Group` and `RadioGroup` (legend, helper, error, required marker) · needs a decision
 - **Interactive or removable tag** (from spec 0005): its own component with a focus ring and a remove button · needs a decision
 - **Dismissible alert and actions area** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern, and `Alert.Actions` for one or two buttons · needs a decision
