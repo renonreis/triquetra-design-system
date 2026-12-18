@@ -11,27 +11,28 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 
 ## At a glance
 
-| #   | Feature                                                         | Phase    | Status   |
-| --- | --------------------------------------------------------------- | -------- | -------- |
-| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing |
-| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing |
-| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing |
-| D   | Storybook docs and PR previews                                  | Existing | existing |
-| E   | Next.js sample app                                              | Existing | existing |
-| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing |
-| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing |
-| H   | AI review gate (Pullfrog)                                       | Existing | existing |
-| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done     |
-| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done     |
-| 3   | Next components                                                 | Slice 2  | done     |
-| 4   | Textarea                                                        | Slice 2  | done     |
-| 5   | Radio Group                                                     | Slice 2  | done     |
-| 6   | Badge                                                           | Slice 2  | done     |
-| 7   | Alert                                                           | Slice 2  | done     |
-| 8   | Tooltip                                                         | Slice 2  | done     |
-| 9   | Popover                                                         | Slice 3  | done     |
-| 10  | Menu                                                            | Slice 3  | done     |
-| 11  | Brand palette (Estudo C)                                        | Slice 4  | done     |
+| #   | Feature                                                         | Phase    | Status      |
+| --- | --------------------------------------------------------------- | -------- | ----------- |
+| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing    |
+| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing    |
+| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing    |
+| D   | Storybook docs and PR previews                                  | Existing | existing    |
+| E   | Next.js sample app                                              | Existing | existing    |
+| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing    |
+| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing    |
+| H   | AI review gate (Pullfrog)                                       | Existing | existing    |
+| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done        |
+| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done        |
+| 3   | Next components                                                 | Slice 2  | done        |
+| 4   | Textarea                                                        | Slice 2  | done        |
+| 5   | Radio Group                                                     | Slice 2  | done        |
+| 6   | Badge                                                           | Slice 2  | done        |
+| 7   | Alert                                                           | Slice 2  | done        |
+| 8   | Tooltip                                                         | Slice 2  | done        |
+| 9   | Popover                                                         | Slice 3  | done        |
+| 10  | Menu                                                            | Slice 3  | done        |
+| 11  | Brand palette (Estudo C)                                        | Slice 4  | done        |
+| 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | in-progress |
 
 ## Already built
 
@@ -237,6 +238,26 @@ Move the color primitives to the Estudo C palette, built on the brand's own colo
 
 Spec [0010](../specs/0010-brand-palette/index.md) · study in `docs/studies/palette-brand-ref/` · code in `packages/react/tokens/`
 
+## Slice 5: Icons and emphasis
+
+Picked on 2026-12-18: Remix Icon becomes the DS icon set, and status gets a strong look. Closes the icon and solid look follow ups of Badge, Alert and Menu.
+
+### 12. Icons (Remix Icon) and status emphasis · in-progress
+
+Replace the hand drawn icons with Remix Icon line icons (copied from a pinned dev dependency, no runtime dependency), add `status.<tone>.bg-strong` and `fg-on-strong` tokens and an `emphasis` look on Badge and Alert, a dot and icon sizing on Badge, and `Menu.Indicator` with item icon sizing.
+**Done when:** the components draw Remix icons, the strong look passes contrast in light and dark, Paper shows the new look and icons on its own artboards, and parity is measured.
+
+- [x] Design it (spec)
+- [ ] Build it
+  - [ ] Tokens PR and token sync (AC-2, AC-3)
+  - [ ] Code PR A: icon swap, `Foundations/Icons`, credit (AC-4 to AC-6, AC-14)
+  - [ ] Paper run: `Icons & Emphasis` light and dark, design review, close (AC-10)
+  - [ ] Code PR B: `emphasis`, `dot`, `Menu.Indicator`, icon sizing, parity (AC-7 to AC-9, AC-12)
+- [ ] Verify it
+- [ ] Test it
+
+Spec [0011](../specs/0011-icons-status-emphasis/index.md)
+
 ## Deferred
 
 Out of scope for the current build pass, kept so the plan stays honest.
@@ -244,13 +265,12 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Second theme** (e.g. `black-friday`, overrides only): proves the theme axis · needs a decision
 - **Second brand**: proves the brand axis and the token manager's multi brand model · needs a decision
 - **Shadow and motion tokens in Paper** (from spec 0001): technical debt, revisit when Paper supports those token types
-- **Retrofit Button, Input & Field, Card & Dialog artboards** (from spec 0002): `· Dark` siblings and token bound radius and spacing
+- **Retrofit Button, Input & Field, Card & Dialog artboards** (from spec 0002): `· Dark` siblings and token bound radius and spacing; also the Remix icons on the Select, Checkbox, Dialog, Popover and Alert artboards (from spec 0011)
 - **Fieldset component** (from spec 0004): Fieldset on Ark Fieldset for `Checkbox.Group` and `RadioGroup` (legend, helper, error, required marker) · needs a decision
-- **Status emphasis and icons** (from specs 0005, 0006): a solid look for Badge and Alert with new `status.<tone>.bg-strong` and `fg-on-strong` tokens, and an icon set that replaces Alert's inline icons and adds a Badge icon or dot · needs a decision
 - **Interactive or removable tag** (from spec 0005): its own component with a focus ring and a remove button · needs a decision
 - **Dismissible alert and actions area** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern, and `Alert.Actions` for one or two buttons · needs a decision
 - **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with `motion-safe:` and the `motion.*` tokens, and a z index token scale when two overlay layers conflict · needs a decision
-- **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger, a destructive item tone (`status.negative` text and its contrast pair on `bg.subtle`); the trigger chevron, item icons and shortcut text wait for the icon set above · needs a decision
+- **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger, a destructive item tone (`status.negative` text and its contrast pair on `bg.subtle`); shortcut text (the trigger chevron and item icons move to feature 12) · needs a decision
 - **`notice` and `highlight` roles** (from spec 0010): orange and purple roles for announcements and highlights, added to every brand when a component needs them · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 
