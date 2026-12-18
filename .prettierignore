@@ -15,3 +15,5 @@ apps/storybook/tests/visual/__screenshots__
 docs/specs/*/parity
 # Frozen design studies, kept as reviewed
 docs/studies
+# Paper component exports (spec 0012), kept byte for byte as Paper exports them
+docs/specs/*/components

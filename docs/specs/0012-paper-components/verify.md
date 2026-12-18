@@ -27,3 +27,9 @@ _Steps derived from spec 0012 acceptance criteria. The run itself is recorded in
 - AC-3 to AC-7, AC-9 to AC-11: Paper reads above.
 - AC-8: parity tables.
 - AC-12: sync rehearsal command.
+
+## Later decisions (2026-12-18)
+
+- [x] `ls docs/specs/0012-paper-components/components/` → `badge.tsx`, `button.tsx`, `doc-header.tsx`, `doc-section.tsx`, `doc-props-row.tsx`, each the unformatted `export_jsx_component` of its component, read at the close; ignored by ESLint and Prettier so they stay byte for byte
+- [x] `grep -n "mirror, never a source" AGENTS.md` and spec 0012 _Key invariants_ → the anti lock in rules; _Paper token sync_ and _Component sync_ run at each release, with the on demand exception; spec 0001's invariant matches
+- [x] `registry.md` has a `version` column (`none` until the first release sync); the scope lists the API drift check under _Deferred_

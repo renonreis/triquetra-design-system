@@ -35,7 +35,6 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 | 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | in-progress |
 | 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done        |
 | 14  | Paper components: catalog rollout and retirement                | Slice 6  | planned     |
-| 15  | Paper component API drift check                                 | Slice 6  | planned     |
 
 ## Already built
 
@@ -263,7 +262,7 @@ Spec [0011](../specs/0011-icons-status-emphasis/index.md)
 
 ## Slice 6: Paper components
 
-Picked on 2026-12-18, after Paper launched components (public beta): one Paper definition per DS component, props equal to the code's plus design only `state` and `mode`, linked to the export at a `main` commit, documentation rebuilt from instances on a new `Library` page, and a component sync after each merge.
+Picked on 2026-12-18, after Paper launched components (public beta): one Paper definition per DS component, props equal to the code's plus design only `state` and `mode`, linked to the export at a `main` commit, documentation rebuilt from instances on a new `Library` page, and a component sync at each release (decided 2026-12-18; it was after each merge).
 
 ### 13. Paper components linked to code: pilot (Badge, Button) · done
 
@@ -276,7 +275,7 @@ Set the rules and the sync for Paper components, then make Badge and Button comp
   - [x] Paper run: baseline, write plan approval, Badge pilot and review, then Button, both modes (AC-2 to AC-10)
   - [x] Review, scope audit, sync rehearsal, close; docs PR with ledger, registry, API and parity tables (AC-10 to AC-12)
 - [x] Verify it ([verify.md](../specs/0012-paper-components/verify.md))
-- [x] Test it: no code changes in this feature; the parity tables are the proof, and feature 15 adds the durable API check
+- [x] Test it: no code changes in this feature; the parity tables and the saved component exports are the proof (the API drift check is deferred)
 
 Spec [0012](../specs/0012-paper-components/index.md)
 
@@ -286,16 +285,6 @@ Every other DS component as a linked Paper component with `Library` artboards: c
 **Done when:** every exported component is in the registry with matching parity in light and dark, and the drawn page is archived with the maintainer's approval.
 
 - [ ] Design it (spec): compound parts and their links, slot design per composition, overlay states
-- [ ] Build it
-- [ ] Verify it
-- [ ] Test it
-
-### 15. Paper component API drift check · planned
-
-A `components:paper:diff` script, like `tokens:paper:diff`: it compares each registry component's props (from a saved `get_jsx_component` export) with the `tv()` variants and props interface at a SHA, and exits 0 equal, 1 drift, 2 error.
-**Done when:** the script runs in the component sync, has tests with a fixture export, and reports a seeded drift.
-
-- [ ] Design it (spec)
 - [ ] Build it
 - [ ] Verify it
 - [ ] Test it
@@ -314,6 +303,7 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with `motion-safe:` and the `motion.*` tokens, and a z index token scale when two overlay layers conflict · needs a decision
 - **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger, a destructive item tone (`status.negative` text and its contrast pair on `bg.subtle`); shortcut text (the trigger chevron and item icons move to feature 12) · needs a decision
 - **`notice` and `highlight` roles** (from spec 0010): orange and purple roles for announcements and highlights, added to every brand when a component needs them · needs a decision
+- **Paper component API drift check** (from spec 0012, was feature 15): a `components:paper:diff` script comparing each registry component's props, read from its saved export through an adapter into a neutral JSON, with the `tv()` variants and props interface; never a required CI check. Comes back when the Paper catalog passes about 8 components, or when someone besides the maintainer edits components in Paper · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 
 ## Legend

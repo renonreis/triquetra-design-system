@@ -50,7 +50,7 @@ Option 1. The maintainer chose it on 2026-12-18, with these calls:
 - **Pilot with Badge and Button**: Badge is the smallest (a `span`, two enums, no state); Button adds variants, sizes, every interactive state, a boolean that changes layout (`fullWidth`) and a drawn part (the spinner).
 - **Public beta risk accepted**: the maintainer is the only user of the file.
 
-Why the link points at the repo file, not only the package: the sync diffs the folder at a commit, which needs `filePath` and `commit`; `importSource` is kept so an agent building an app knows the import. `version` is left out because Paper follows `main` (spec 0001's rule for tokens), which may be ahead of the last release.
+Why the link points at the repo file, not only the package: the sync diffs the folder at a commit, which needs `filePath` and `commit`; `importSource` is kept so an agent building an app knows the import. The pilot left `version` out because Paper then followed `main` (spec 0001's rule for tokens); see _Later decisions_ for why it now carries the published version.
 
 Why the sync diffs the folder, not the linked file: the styles live in `<name>.variants.ts`, so a diff of `<name>.tsx` alone misses most visual changes.
 
@@ -59,6 +59,15 @@ Why token names are full literals: a name built from parts (`` `var(--tq-color-$
 Why no overrides on documentation artboards: the artboards document the component. A cell that needs an override shows a missing prop or slot, which belongs in the component and, if the code lacks it too, in a code question.
 
 Order with other work: the gate is the token diff (Paper equals `main` at the pinned SHA). A token rename merged after the pilot reaches Paper through the token sync, and the component sync then updates the pilot's token names, which tests that path early.
+
+## Later decisions (2026-12-18)
+
+Taken by the maintainer after the pilot, on the question of lock in. They change the rules above; the pilot's artifacts stay as recorded.
+
+- **Paper is a mirror, kept replaceable.** Code and the DTCG tokens are the source of truth. Nothing in `packages/`, `apps/` or CI depends on Paper and no code is generated from it. The one repo tool tied to Paper's format already existed before this spec: spec 0001's payload and diff (`scripts/paper-tokens*.ts` and its test), small and removable. What does live only in Paper (the component code with its `paper:components` imports, `$id`s and panel JSDoc; the design only `state` and `mode`; instances and overrides) is limited by saving each component's `export_jsx_component` in `components/` after every run and sync: the design is then versioned in git, and a change made in Paper shows as a diff. Storybook stays the canonical documentation.
+- **The `-dark` suffix exists only in Paper.** In code, light and dark use the same token name (`--tq-color-fg-muted`), switched by `data-mode` from `light.tokens.json` and `dark.tokens.json`. The suffix appears only in the payload the build writes for Paper (`paper-tokens.json`), which is not in the published package, so consumers never see it.
+- **Sync at each release, not at each merge.** December had 17 merges to `main` and 3 releases (#86, #96, #100), so syncing at release means about five times fewer syncs. Paper then shows exactly the published version, the one an app can install, and the link can carry `version`. Tokens and components sync together when the `chore: release` PR merges. The exception is a Paper run that needs something merged but not yet released (as this pilot needed spec 0011's tokens): it syncs on demand first, and its gate does not change.
+- **API drift check deferred.** The component sync already finds code changes with a `git diff` of the folder since the link's commit, and the saved exports show Paper side changes in git. What the script would add is an automatic comparison of the two APIs, at the cost of a second repo tool tied to Paper's format; it cannot run in CI, which has no Paper access. It comes back when the catalog passes about 8 components, or when someone besides the maintainer edits components in Paper (for example once canvas editing ships), through an adapter to a neutral JSON and never as a required check.
 
 ## API parity
 
