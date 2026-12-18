@@ -16,6 +16,7 @@ import {
   type RefAttributes,
 } from 'react';
 import { selectVariants, type SelectVariants } from './select.variants.js';
+import { Icon } from '../../icons/icons.js';
 
 type SelectStyles = ReturnType<typeof selectVariants>;
 const SelectStylesContext = createContext<SelectStyles>(selectVariants());
@@ -241,39 +242,15 @@ const ItemIndicator = forwardRef<HTMLDivElement, SelectItemIndicatorProps>(
 );
 
 function ChevronIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-      <path
-        d="M6 9l6 6 6-6"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <Icon name="arrow-down-s-line" width={16} height={16} />;
 }
 
 function CheckIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-      <path
-        d="M5 12l5 5 9-10"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <Icon name="check-line" width={16} height={16} />;
 }
 
 function CloseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
-      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
+  return <Icon name="close-line" width={14} height={14} />;
 }
 
 /**

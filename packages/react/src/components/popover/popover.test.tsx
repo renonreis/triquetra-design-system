@@ -6,6 +6,7 @@ import { axe } from '../../test/axe.js';
 import { Button } from '../button/index.js';
 import { Popover, type PopoverRootProps } from './popover.js';
 import { popoverVariants } from './popover.variants.js';
+import { ICON_PATHS } from '../../icons/icons.js';
 
 const Example = (props: PopoverRootProps) => (
   <>
@@ -372,5 +373,13 @@ describe('Popover', () => {
     const panel = await opened();
     expect(await axe(open.container)).toHaveNoViolations();
     expect(await axe(panel)).toHaveNoViolations();
+  });
+
+  it('draws the Remix close icon at 16 px in the default close trigger (spec 0011)', () => {
+    render(<Example defaultOpen />);
+    const icons = document.querySelectorAll('svg[data-icon="close-line"]');
+    expect(icons).toHaveLength(1);
+    expect(icons[0]).toHaveAttribute('width', '16');
+    expect(icons[0]?.querySelector('path')).toHaveAttribute('d', ICON_PATHS['close-line']);
   });
 });

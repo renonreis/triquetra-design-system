@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../test/axe.js';
 import { Alert, type AlertRootProps } from './alert.js';
 import { alertVariants } from './alert.variants.js';
+import { ICON_PATHS } from '../../icons/icons.js';
 
 const TONES = ['neutral', 'positive', 'warning', 'negative', 'informative'] as const;
 
@@ -54,17 +55,21 @@ describe('Alert', () => {
   });
 
   it.each([
-    ['informative', 'info'],
-    ['neutral', 'info'],
-    ['positive', 'check'],
-    ['warning', 'warning'],
-    ['negative', 'error'],
-  ] as const)('the %s tone shows the %s icon (AC-7, AC-9)', (tone, icon) => {
-    const { container } = render(<Full tone={tone} />);
-    const svg = part(container, 'indicator')?.querySelector('svg');
-    expect(svg).toHaveAttribute('data-icon', icon);
-    expect(svg).toHaveAttribute('aria-hidden', 'true');
-  });
+    ['informative', 'info', 'information-line'],
+    ['neutral', 'info', 'information-line'],
+    ['positive', 'check', 'checkbox-circle-line'],
+    ['warning', 'warning', 'alert-line'],
+    ['negative', 'error', 'close-circle-line'],
+  ] as const)(
+    'the %s tone shows the %s icon, Remix %s (AC-7, AC-9; spec 0011)',
+    (tone, icon, remix) => {
+      const { container } = render(<Full tone={tone} />);
+      const svg = part(container, 'indicator')?.querySelector('svg');
+      expect(svg).toHaveAttribute('data-icon', icon);
+      expect(svg).toHaveAttribute('aria-hidden', 'true');
+      expect(svg?.querySelector('path')).toHaveAttribute('d', ICON_PATHS[remix]);
+    },
+  );
 
   it('renders custom indicator children instead of the tone icon (AC-7)', () => {
     const { container } = render(

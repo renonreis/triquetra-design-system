@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../test/axe.js';
 import { Field } from '../field/index.js';
 import { Checkbox, type CheckboxRootProps } from './checkbox.js';
+import { ICON_PATHS } from '../../icons/icons.js';
 
 const Example = (props: CheckboxRootProps) => (
   <Checkbox.Root {...props}>
@@ -126,5 +127,16 @@ describe('Checkbox', () => {
   ])('has no axe violations (%s)', async (_state, props) => {
     const { container } = render(<Example {...props} />);
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it.each([
+    [true, 'check-line'],
+    ['indeterminate', 'subtract-line'],
+  ] as const)('draws the Remix icon when checked is %s (spec 0011)', (checked, icon) => {
+    const { container } = render(<Example checked={checked} />);
+    const svg = container.querySelector(`svg[data-icon="${icon}"]`);
+    expect(svg).toHaveAttribute('aria-hidden', 'true');
+    expect(svg).toHaveAttribute('width', '100%');
+    expect(svg?.querySelector('path')).toHaveAttribute('d', ICON_PATHS[icon]);
   });
 });

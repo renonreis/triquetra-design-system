@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../test/axe.js';
 import { Field, type FieldRootProps } from '../field/index.js';
 import { Select, createListCollection, type SelectRootProps } from './select.js';
+import { ICON_PATHS } from '../../icons/icons.js';
 
 const frameworks = createListCollection({
   items: [
@@ -299,5 +300,19 @@ describe('Select', () => {
     const listbox = await screen.findByRole('listbox');
     expect(await axe(container)).toHaveNoViolations();
     expect(await axe(listbox)).toHaveNoViolations();
+  });
+
+  it('draws the Remix chevron, check and close icons at their sizes (spec 0011)', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Example clearable defaultValue={['react']} />);
+    const chevron = container.querySelector('svg[data-icon="arrow-down-s-line"]');
+    expect(chevron).toHaveAttribute('width', '16');
+    expect(chevron?.querySelector('path')).toHaveAttribute('d', ICON_PATHS['arrow-down-s-line']);
+    const close = container.querySelector('svg[data-icon="close-line"]');
+    expect(close).toHaveAttribute('width', '14');
+    await user.click(screen.getByRole('combobox'));
+    const check = document.querySelector('svg[data-icon="check-line"]');
+    expect(check).toHaveAttribute('width', '16');
+    expect(check).toHaveAttribute('aria-hidden', 'true');
   });
 });
