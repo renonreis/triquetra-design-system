@@ -27,6 +27,12 @@ const pairs: [fg: string, bg: string, min: number][] = [
     `status.${s}.bg`,
     TEXT,
   ]),
+  // Strong status look (Badge and Alert `emphasis="strong"`, spec 0011).
+  ...['positive', 'warning', 'negative', 'informative'].map((s): [string, string, number] => [
+    `status.${s}.fg-on-strong`,
+    `status.${s}.bg-strong`,
+    TEXT,
+  ]),
   // Field error text sits directly on page and card backgrounds.
   ['status.negative.fg', 'bg.canvas', TEXT],
   ['status.negative.fg', 'bg.surface', TEXT],
