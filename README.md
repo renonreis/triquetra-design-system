@@ -49,3 +49,5 @@ See [AGENTS.md](./AGENTS.md) for conventions, commands and contribution rules.
 ## License
 
 [MIT](./LICENSE)
+
+Icons by [Remix Icon](https://remixicon.com), licensed under the [Remix Icon License v1.0](https://github.com/Remix-Design/remixicon/blob/master/License).

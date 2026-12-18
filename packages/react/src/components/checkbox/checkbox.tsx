@@ -1,6 +1,7 @@
 import { Checkbox as ArkCheckbox } from '@ark-ui/react';
 import { createContext, forwardRef, useContext } from 'react';
 import { checkboxVariants, type CheckboxVariants } from './checkbox.variants.js';
+import { Icon } from '../../icons/icons.js';
 
 type Styles = ReturnType<typeof checkboxVariants>;
 const StylesContext = createContext<Styles>(checkboxVariants());
@@ -85,25 +86,11 @@ const Group = forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGr
 });
 
 function CheckIcon() {
-  return (
-    <svg viewBox="0 0 16 16" width="100%" height="100%" fill="none" aria-hidden="true">
-      <path
-        d="M3.5 8.5l3 3 6-7"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <Icon name="check-line" />;
 }
 
 function DashIcon() {
-  return (
-    <svg viewBox="0 0 16 16" width="100%" height="100%" fill="none" aria-hidden="true">
-      <path d="M4 8h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
+  return <Icon name="subtract-line" />;
 }
 
 /** Checkbox built on Ark UI: `Root` (label + state), `Control`, `Indicator`, `Label`, `Group`. */

@@ -1,0 +1,30 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Icons from './icons.stories';
+
+<Meta of={Icons} />
+
+# Icons
+
+Triquetra draws its icons from [Remix Icon](https://remixicon.com), in the line style (`-line`), on a 24 px grid. Only the icons the components draw ship with the package; they are not exported.
+
+<Canvas of={Icons.Set} />
+
+## Icons in your product
+
+Use Remix Icon for your own icons too, so they match the components. Install `@remixicon/react` (or use the SVG files of `remixicon`) in your app:
+
+```tsx
+import { RiEditLine } from '@remixicon/react';
+
+<Menu.Item value="edit">
+  <RiEditLine aria-hidden /> Edit
+</Menu.Item>;
+```
+
+- Icons are decorative: hide them with `aria-hidden` and let the text carry the meaning. An icon only button needs an `aria-label`.
+- They take the text color (`currentColor`). Size them with the spacing scale: 16 px (`size-4`) next to `sm` text, 20 px (`size-5`) next to `md` text.
+- Don't use the icons as a logo or brand mark: the license forbids it.
+
+## License
+
+Icons by [Remix Icon](https://remixicon.com), licensed under the [Remix Icon License v1.0](https://github.com/Remix-Design/remixicon/blob/master/License). The license allows them in products and design systems, and forbids selling or redistributing them as an icon pack or library and using them as a logo.

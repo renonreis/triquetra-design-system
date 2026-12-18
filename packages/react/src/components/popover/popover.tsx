@@ -2,6 +2,7 @@ import { Popover as ArkPopover, Portal, usePopoverContext } from '@ark-ui/react'
 import { ark, type HTMLArkProps } from '@ark-ui/react/factory';
 import { createContext, forwardRef, useContext } from 'react';
 import { popoverVariants } from './popover.variants.js';
+import { Icon } from '../../icons/icons.js';
 
 type PopoverStyles = ReturnType<typeof popoverVariants>;
 const PopoverStylesContext = createContext<PopoverStyles>(popoverVariants());
@@ -157,11 +158,7 @@ const CloseTrigger = forwardRef<HTMLButtonElement, PopoverCloseTriggerProps>(
 );
 
 function CloseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
+  return <Icon name="close-line" width={16} height={16} />;
 }
 
 /** Popover built on Ark UI. Compose with `Popover.Root`, `Popover.Trigger`, `Popover.Content`, … */

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../test/axe.js';
 import { Button } from '../button/index.js';
 import { Dialog, type DialogRootProps } from './dialog.js';
+import { ICON_PATHS } from '../../icons/icons.js';
 
 const Example = (props: DialogRootProps) => (
   <Dialog.Root {...props}>
@@ -83,5 +84,13 @@ describe('Dialog', () => {
     render(<Example defaultOpen />);
     await screen.findByRole('dialog');
     expect(await axe(document.body)).toHaveNoViolations();
+  });
+
+  it('draws the Remix close icon at 16 px in the default close trigger (spec 0011)', () => {
+    render(<Example defaultOpen />);
+    const icons = document.querySelectorAll('svg[data-icon="close-line"]');
+    expect(icons).toHaveLength(1);
+    expect(icons[0]).toHaveAttribute('width', '16');
+    expect(icons[0]?.querySelector('path')).toHaveAttribute('d', ICON_PATHS['close-line']);
   });
 });
