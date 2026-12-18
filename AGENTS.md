@@ -188,7 +188,7 @@ Rules:
 
 Paper mirrors the tokens of the default brand and theme ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): brand roles, base semantics and light colors under their CSS names, dark colors under the same names plus `-dark` (Paper has no modes). `shadow.*` and `motion.*` stay in code only until Paper supports those types. `tokens:build` writes the payload to `src/styles/generated/paper-tokens.json`.
 
-- **When:** after a PR that changes `packages/react/tokens/` is merged to `main`. Paper follows `main`, never a branch.
+- **When:** at each release: after the `chore: release` PR is merged, when the release changes `packages/react/tokens/`. Paper follows the last published version, never a branch. On demand, also before a Paper run (components, artboards or design first) that needs tokens merged to `main` but not yet released; the run's gate stays the same (Paper equals its pinned base).
 - **How** (agent, with the Paper MCP, file `01M7R4TP595GEKCEE8SHQCTJMX`):
   1. On `main` at a known SHA, `get_tokens` (JSON) and save it as the before export.
   2. Run `tokens:paper:diff` on it. Exit 0: done.
@@ -224,25 +224,27 @@ Agents may create **new** component artboards in Paper ([spec 0002](docs/specs/0
 
 Paper has components (public beta): a definition written as one JSX function component, instances with props and slots, and a link to the code export ([spec 0012](docs/specs/0012-paper-components/index.md)). Each DS component gets one definition that mirrors the code, linked to its export at a `main` commit and listed in the [registry](docs/specs/0012-paper-components/registry.md). Documentation artboards are built from instances on the `Library` page.
 
+Paper is a mirror, never a source: code and the DTCG tokens are the source of truth, nothing in `packages/`, `apps/` or CI depends on Paper, and no code is generated from it (the only exception, spec 0001's token payload and diff, lives in `scripts/paper-tokens*.ts` and can be removed). Storybook is the canonical documentation; `Library` is the design view. At the end of every run and component sync, each registry component's `export_jsx_component` is saved to `docs/specs/0012-paper-components/components/<name>.tsx`, unformatted, so Paper side changes show as git diffs.
+
 - **Component rules** (spec 0012 _Component rules_):
-  - Name: the code export (`Button`); documentation chrome is `Doc · <part>` and never linked.
+  - Name: the code export (`Button`); documentation chrome is `Doc<Part>` (`DocHeader`) and never linked.
   - Props: the code props that change what is drawn, with the same names, values (in `tv()` order) and defaults. Then two design only props, last: `state` (`rest | hover | active | focus-visible`, interactive components only) and `mode` (`light | dark`). Paper has no pointer state and no modes; code has neither prop.
-  - `children` is a slot with the default story's copy; parts callers compose in code are named slots.
+  - `children` defaults to the default story's copy: a `string` drawn in a styled `Label` span when the code's content is text (Paper text inherits no color or font from a frame), a slot otherwise; parts callers compose in code are named slots.
   - Every token is a full literal name, light and `-dark` (`dark ? 'var(--tq-color-fg-muted-dark)' : 'var(--tq-color-fg-muted)'`); never a built name, a `--tq-brand-*` role or a color literal. Spec 0002's binding rules and allowed literals apply to the component code.
   - Documentation artboards carry no overrides: a cell that props and slots can't draw means a missing prop or slot in the component.
-- **Link** (`set_component_link`): `exportName`, `filePath` (`packages/react/src/components/<name>/<name>.tsx`), `importSource` `@renonreis/triquetra`, `repoUrl` `git@github.com:renonreis/triquetra-design-system.git`, `commit` (8 characters). No `version`: Paper follows `main`. Each update sends the whole link.
+- **Link** (`set_component_link`): `exportName`, `filePath` (`packages/react/src/components/<name>/<name>.tsx`), `importSource` `@renonreis/triquetra`, `repoUrl` `git@github.com:renonreis/triquetra-design-system.git`, `commit` (8 characters) and `version` (the published version at the sync; omitted when the link points at unreleased `main`, during an on demand sync). Each update sends the whole link.
 - **Run** (creating components, their links and `Library` artboards): the _Paper artboards_ rules above (gates, ledger, pilot, stops, scope audit), with these changes:
   - Scope: the `Library` page and the components the run creates. The `Components` page, other pages and tokens stay off limits.
   - Tools: those of the artboards run, plus `create_page` (only to create `Library`), `write_jsx_component`, `set_component_link`, `write_jsx`, `update_props` and `reset_overrides`, each only on ledger nodes or components (for `write_jsx`, a parent in the ledger or the `Library` page).
   - Proof: a binding audit of each component's code, an API table (code prop next to Paper prop) and a parity table measured on the instances.
-  - At the close, `registry.md` gets a row per component created.
-- **Component sync** (keeps registry components in step with `main`):
-  - **When:** after a PR that changes a registry component's folder is merged to `main`, and after a token sync that renames or deletes a token.
+  - At the close, `registry.md` gets a row per component created, and each component's export is saved as above.
+- **Component sync** (keeps registry components in step with the last release):
+  - **When:** at each release, with the token sync: after the `chore: release` PR is merged, when the release changes a registry component's folder or a token sync renames or deletes a token. On demand, also before a Paper run that needs unreleased `main`.
   - **How:**
     1. On `main` at a known SHA, for each registry row: `git diff <commit> -- packages/react/src/components/<name>/ ':!*.stories.tsx' ':!*.test.tsx'` (the folder, because styles live in `<name>.variants.ts`). After a token sync, also search each component's code (`get_jsx_component`) for the old token names. Nothing found: done.
     2. Show the maintainer the planned edits; a renamed, removed or retyped prop follows Paper's breaking change steps (add, move the uses, remove).
     3. Read the component again; if it changed since approval, start over. Apply with `write_jsx_component` (keep every `$id`), then `set_component_link` with the new commit. Stop on any error.
-    4. Measure again the parity rows the change touches, in both modes, and update the registry row (commit, date).
+    4. Measure again the parity rows the change touches, in both modes, update the registry row (commit, version, date) and save each changed component's export to `docs/specs/0012-paper-components/components/`.
   - Tools: `write_jsx_component`, `set_component_link`, `update_props` and `reset_overrides` on registry components and their `Library` instances only.
 - **Never** edit a component outside the registry or the run's ledger, link a component to an export you have not checked, add a prop the code lacks (other than `state` and `mode`), fix a documentation cell with an override, write to the `Components` page under this section, or replay an old plan.
 

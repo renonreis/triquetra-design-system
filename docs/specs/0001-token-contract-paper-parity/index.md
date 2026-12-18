@@ -5,7 +5,7 @@
 
 ## Summary
 
-The token source files in `packages/react/tokens/` are the single source of truth, and this spec writes down their contract (the format and rules a future token manager will read and write). Paper gets a generated copy of the default brand and theme: brand roles plus semantic tokens, with dark mode as a parallel `-dark` set because Paper has no modes. A local diff script compares the code with Paper, and after each merge that touches tokens an agent applies the difference to Paper with your ok, writing tokens only, never artboards.
+The token source files in `packages/react/tokens/` are the single source of truth, and this spec writes down their contract (the format and rules a future token manager will read and write). Paper gets a generated copy of the default brand and theme: brand roles plus semantic tokens, with dark mode as a parallel `-dark` set because Paper has no modes. A local diff script compares the code with Paper, and at each release that touches tokens (after each merge until spec 0012 moved it on 2026-12-18) an agent applies the difference to Paper with your ok, writing tokens only, never artboards.
 
 ## Requirements
 
@@ -124,7 +124,7 @@ Generated inside `scripts/build-tokens.ts` (or a module it imports) from the Sty
 - No token is defined only in Paper; any `--tq-` token Paper has that the code lacks is drift.
 - The payload is a pure function of the token source (same input, same output, same order).
 - Agents never call a Paper tool that changes nodes, except under spec 0002 (new component artboards, after approval) and spec 0012 (components, their links and the `Library` page, after approval); the token sync uses only `create_tokens` and `set_tokens`, after approval.
-- Paper matches the synced `main` commit, which may be ahead of the last published release.
+- Paper matches the last published release (synced when the `chore: release` PR merges), or, after an on demand sync before a Paper run, the `main` commit that run is pinned to (spec 0012).
 
 **Security model**: the Paper MCP runs with the engineer's account. Writes are limited by procedure (AC-7) and by approval each run. No secrets are added to the repo.
 

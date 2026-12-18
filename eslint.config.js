@@ -22,6 +22,8 @@ export default tseslint.config(
       'tests/package',
       // Frozen design studies (scripts and data kept as reviewed), see docs/studies/.
       'docs/studies',
+      // Paper component exports (spec 0012), kept byte for byte as Paper exports them.
+      'docs/specs/*/components',
       '!**/.storybook',
     ],
   },
