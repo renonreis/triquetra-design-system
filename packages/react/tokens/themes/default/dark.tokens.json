@@ -144,6 +144,12 @@
         },
         "border": {
           "$value": "{brand.color.positive.700}"
+        },
+        "bg-strong": {
+          "$value": "{brand.color.positive.400}"
+        },
+        "fg-on-strong": {
+          "$value": "{brand.color.neutral.900}"
         }
       },
       "warning": {
@@ -155,6 +161,12 @@
         },
         "border": {
           "$value": "{brand.color.warning.700}"
+        },
+        "bg-strong": {
+          "$value": "{brand.color.warning.400}"
+        },
+        "fg-on-strong": {
+          "$value": "{brand.color.neutral.900}"
         }
       },
       "negative": {
@@ -166,6 +178,12 @@
         },
         "border": {
           "$value": "{brand.color.negative.700}"
+        },
+        "bg-strong": {
+          "$value": "{brand.color.negative.400}"
+        },
+        "fg-on-strong": {
+          "$value": "{brand.color.neutral.900}"
         }
       },
       "informative": {
@@ -177,6 +195,12 @@
         },
         "border": {
           "$value": "{brand.color.informative.700}"
+        },
+        "bg-strong": {
+          "$value": "{brand.color.informative.400}"
+        },
+        "fg-on-strong": {
+          "$value": "{brand.color.neutral.900}"
         }
       }
     }
