@@ -10,6 +10,7 @@ File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/tri
 | Badge     | `Ca4`    | `Badge`      | `packages/react/src/components/badge/badge.tsx`     | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
 | Button    | `Ca5`    | `Button`     | `packages/react/src/components/button/button.tsx`   | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
 | Card      | `Ca9`    | `Card`       | `packages/react/src/components/card/card.tsx`       | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
+| Input     | `Ca8`    | `Input`      | `packages/react/src/components/input/input.tsx`     | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Popover   | `CaE`    | `Popover`    | `packages/react/src/components/popover/popover.tsx` | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Tooltip   | `Ca7`    | `Tooltip`    | `packages/react/src/components/tooltip/tooltip.tsx` | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 
