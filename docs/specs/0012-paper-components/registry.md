@@ -17,6 +17,7 @@ File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/tri
 | Popover   | `CaE`    | `Popover`    | `packages/react/src/components/popover/popover.tsx`   | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Select    | `CaR`    | `Select`     | `packages/react/src/components/select/select.tsx`     | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Switch    | `CaA`    | `Switch`     | `packages/react/src/components/switch/switch.tsx`     | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
+| Tabs      | `CaC`    | `Tabs`       | `packages/react/src/components/tabs/tabs.tsx`         | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Textarea  | `Ca6`    | `Textarea`   | `packages/react/src/components/textarea/textarea.tsx` | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Tooltip   | `Ca7`    | `Tooltip`    | `packages/react/src/components/tooltip/tooltip.tsx`   | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 
@@ -24,15 +25,16 @@ The `0.9.0` release sync (2026-12-19, release commit `6fa64bd0`) set `version` o
 
 Unlinked part components (spec 0013: a part callers repeat or compose, named `<Namespace><Part>`, never linked; the root's link covers them):
 
-| Component            | Paper ID | Part of  | Props                                                             |
-| -------------------- | -------- | -------- | ----------------------------------------------------------------- |
-| MenuIndicator        | `CaP`    | `Menu`   | `open` (design only), `mode`                                      |
-| MenuItem             | `CaL`    | `Menu`   | `disabled`, `children`, `state`, `mode`, `icon` (slot)            |
-| MenuItemGroupLabel   | `CaN`    | `Menu`   | `children`, `mode`                                                |
-| MenuSeparator        | `CaO`    | `Menu`   | `mode`                                                            |
-| SelectClearTrigger   | `CaM`    | `Select` | `state`, `mode`                                                   |
-| SelectItem           | `CaJ`    | `Select` | `disabled`, `children`, `selected` (design only), `state`, `mode` |
-| SelectItemGroupLabel | `CaK`    | `Select` | `children`, `mode`                                                |
+| Component            | Paper ID | Part of  | Props                                                                                                                                         |
+| -------------------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| MenuIndicator        | `CaP`    | `Menu`   | `open` (design only), `mode`                                                                                                                  |
+| MenuItem             | `CaL`    | `Menu`   | `disabled`, `children`, `state`, `mode`, `icon` (slot)                                                                                        |
+| MenuItemGroupLabel   | `CaN`    | `Menu`   | `children`, `mode`                                                                                                                            |
+| MenuSeparator        | `CaO`    | `Menu`   | `mode`                                                                                                                                        |
+| SelectClearTrigger   | `CaM`    | `Select` | `state`, `mode`                                                                                                                               |
+| SelectItem           | `CaJ`    | `Select` | `disabled`, `children`, `selected` (design only), `state`, `mode`                                                                             |
+| SelectItemGroupLabel | `CaK`    | `Select` | `children`, `mode`                                                                                                                            |
+| TabsTrigger          | `CaB`    | `Tabs`   | `disabled`, `children`, `variant` (design only), `size` (design only), `orientation` (design only), `selected` (design only), `state`, `mode` |
 
 Unlinked documentation components (chrome of the `Library` artboards, never linked):
 
