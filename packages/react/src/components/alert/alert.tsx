@@ -25,13 +25,14 @@ export interface AlertRootProps extends HTMLArkProps<'div'>, AlertVariants {}
  * An inline message about a status. The title must say what happened in words; the tone
  * and the icon only reinforce it. A message that is on the page at first render needs no
  * role. Pass `role="status"` when the alert is inserted after the page loads, or
- * `role="alert"` for an urgent error, so screen readers announce it.
+ * `role="alert"` for an urgent error, so screen readers announce it. `emphasis="strong"` fills
+ * the alert, for a status that must stand out, such as a blocking error.
  */
 const Root = forwardRef<HTMLDivElement, AlertRootProps>(function AlertRoot(
-  { tone = 'informative', className, ...props },
+  { tone = 'informative', emphasis, className, ...props },
   ref,
 ) {
-  const styles = alertVariants({ tone });
+  const styles = alertVariants({ tone, emphasis });
   return (
     <AlertContext.Provider value={{ styles, tone }}>
       <ark.div

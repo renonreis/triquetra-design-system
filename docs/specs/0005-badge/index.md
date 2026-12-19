@@ -216,8 +216,8 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 
 ## Follow-up
 
-- [ ] Solid look (`appearance` prop) with new `status.<tone>.bg-strong` and `fg-on-strong` tokens, their contrast pairs and a Paper token sync, when a product needs a high emphasis badge
-- [ ] Icon or dot part, once the DS has an icon set
+- [x] Solid look (`appearance` prop) with new `status.<tone>.bg-strong` and `fg-on-strong` tokens, their contrast pairs and a Paper token sync, when a product needs a high emphasis badge: shipped as `emphasis="strong"` ([spec 0011](../0011-icons-status-emphasis/index.md))
+- [x] Icon or dot part, once the DS has an icon set: `dot` and direct `svg` child sizing ([spec 0011](../0011-icons-status-emphasis/index.md))
 - [ ] Interactive or removable tag as its own component (focus ring, remove button)
 
 ## Rationale

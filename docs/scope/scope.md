@@ -11,30 +11,30 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 
 ## At a glance
 
-| #   | Feature                                                         | Phase    | Status      |
-| --- | --------------------------------------------------------------- | -------- | ----------- |
-| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing    |
-| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing    |
-| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing    |
-| D   | Storybook docs and PR previews                                  | Existing | existing    |
-| E   | Next.js sample app                                              | Existing | existing    |
-| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing    |
-| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing    |
-| H   | AI review gate (Pullfrog)                                       | Existing | existing    |
-| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done        |
-| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done        |
-| 3   | Next components                                                 | Slice 2  | done        |
-| 4   | Textarea                                                        | Slice 2  | done        |
-| 5   | Radio Group                                                     | Slice 2  | done        |
-| 6   | Badge                                                           | Slice 2  | done        |
-| 7   | Alert                                                           | Slice 2  | done        |
-| 8   | Tooltip                                                         | Slice 2  | done        |
-| 9   | Popover                                                         | Slice 3  | done        |
-| 10  | Menu                                                            | Slice 3  | done        |
-| 11  | Brand palette (Estudo C)                                        | Slice 4  | done        |
-| 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | in-progress |
-| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done        |
-| 14  | Paper components: catalog rollout and retirement                | Slice 6  | planned     |
+| #   | Feature                                                         | Phase    | Status   |
+| --- | --------------------------------------------------------------- | -------- | -------- |
+| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing |
+| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing |
+| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing |
+| D   | Storybook docs and PR previews                                  | Existing | existing |
+| E   | Next.js sample app                                              | Existing | existing |
+| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing |
+| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing |
+| H   | AI review gate (Pullfrog)                                       | Existing | existing |
+| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done     |
+| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done     |
+| 3   | Next components                                                 | Slice 2  | done     |
+| 4   | Textarea                                                        | Slice 2  | done     |
+| 5   | Radio Group                                                     | Slice 2  | done     |
+| 6   | Badge                                                           | Slice 2  | done     |
+| 7   | Alert                                                           | Slice 2  | done     |
+| 8   | Tooltip                                                         | Slice 2  | done     |
+| 9   | Popover                                                         | Slice 3  | done     |
+| 10  | Menu                                                            | Slice 3  | done     |
+| 11  | Brand palette (Estudo C)                                        | Slice 4  | done     |
+| 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | done     |
+| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done     |
+| 14  | Paper components: catalog rollout and retirement                | Slice 6  | planned  |
 
 ## Already built
 
@@ -244,21 +244,21 @@ Spec [0010](../specs/0010-brand-palette/index.md) · study in `docs/studies/pale
 
 Picked on 2026-12-18: Remix Icon becomes the DS icon set, and status gets a strong look. Closes the icon and solid look follow ups of Badge, Alert and Menu.
 
-### 12. Icons (Remix Icon) and status emphasis · in-progress
+### 12. Icons (Remix Icon) and status emphasis · done
 
 Replace the hand drawn icons with Remix Icon line icons (copied from a pinned dev dependency, no runtime dependency), add `status.<tone>.bg-strong` and `fg-on-strong` tokens and an `emphasis` look on Badge and Alert, a dot and icon sizing on Badge, and `Menu.Indicator` with item icon sizing.
 **Done when:** the components draw Remix icons, the strong look passes contrast in light and dark, Paper shows the new look and icons on its own artboards, and parity is measured.
 
 - [x] Design it (spec)
-- [ ] Build it
+- [x] Build it
   - [x] Tokens PR and token sync (AC-2, AC-3)
   - [x] Code PR A: icon swap, `Foundations/Icons`, credit (AC-4 to AC-6, AC-14)
   - [x] Paper run: `Icons & Emphasis` light and dark, design review, close (AC-10)
-  - [ ] Code PR B: `emphasis`, `dot`, `Menu.Indicator`, icon sizing, parity (AC-7 to AC-9, AC-12)
-- [ ] Verify it
-- [ ] Test it
+  - [x] Code PR B: `emphasis`, `dot`, `Menu.Indicator`, icon sizing, parity (AC-7 to AC-9, AC-12)
+- [x] Verify it ([verify.md](../specs/0011-icons-status-emphasis/verify.md))
+- [x] Test it
 
-Spec [0011](../specs/0011-icons-status-emphasis/index.md)
+Spec [0011](../specs/0011-icons-status-emphasis/index.md) · code in `packages/react/src/icons/` and the Badge, Alert and Menu folders
 
 ## Slice 6: Paper components
 

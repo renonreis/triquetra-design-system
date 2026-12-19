@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '../button/index.js';
 import { Dialog } from '../dialog/index.js';
+import { Icon } from '../../icons/icons.js';
 import { Menu, type MenuRootProps } from './menu.js';
 
 const ActionsContent = ({ first = 'Edit' }: { first?: string }) => (
@@ -135,6 +136,56 @@ export const LongLabel: Story = {
   args: { open: true },
   render: (args) => <LongExample {...args} />,
   play: pointerOpened,
+};
+
+const IconsExample = (props: MenuRootProps) => (
+  <Menu.Root {...props}>
+    <Menu.Trigger asChild>
+      <Button variant="neutral">
+        Actions
+        <Menu.Indicator />
+      </Button>
+    </Menu.Trigger>
+    <Menu.Content>
+      <Menu.Item value="approve">
+        <Icon name="check-line" />
+        Approve
+      </Menu.Item>
+      <Menu.Item value="reject">
+        <Icon name="close-line" />
+        Reject
+      </Menu.Item>
+    </Menu.Content>
+  </Menu.Root>
+);
+
+const indicator = () => {
+  const node = document.querySelector('[data-scope="menu"][data-part="indicator"]');
+  if (!node) throw new Error('Menu indicator not found');
+  return node;
+};
+
+/** The trigger's chevron (`Menu.Indicator`) while closed. */
+export const IndicatorClosed: Story = {
+  render: (args) => <IconsExample {...args} />,
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Actions' });
+    await expect(indicator()).toHaveAttribute('data-state', 'closed');
+    await expect(indicator()).toHaveAttribute('aria-hidden', 'true');
+    await expect(trigger.contains(indicator())).toBe(true);
+  },
+};
+
+/** Open: the chevron turns, and each item has a 16 px icon before its label. */
+export const WithIcons: Story = {
+  args: { open: true },
+  render: (args) => <IconsExample {...args} />,
+  play: async () => {
+    await pointerOpened();
+    await expect(indicator()).toHaveAttribute('data-state', 'open');
+    const icon = screen.getByRole('menuitem', { name: 'Approve' }).querySelector('svg');
+    await expect(icon?.getBoundingClientRect().width).toBe(16);
+  },
 };
 
 const closed = () => waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());

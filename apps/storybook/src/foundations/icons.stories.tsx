@@ -12,7 +12,7 @@ type Story = StoryObj<typeof meta>;
 
 /** Where each icon is drawn (spec 0011). */
 const USES: Record<IconName, string> = {
-  'arrow-down-s-line': 'Select indicator',
+  'arrow-down-s-line': 'Select indicator, Menu.Indicator',
   'check-line': 'Select item, Checkbox',
   'subtract-line': 'Checkbox indeterminate',
   'close-line': 'Select clear, Dialog and Popover close',

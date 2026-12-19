@@ -24,8 +24,46 @@ export const alertVariants = tv({
         root: 'border-status-informative-border bg-status-informative-bg text-status-informative-fg',
       },
     },
+    // `soft` is the tone variant above. `strong` fills the alert (compound variants below); its
+    // border takes the fill's color, so the box keeps its size.
+    emphasis: { soft: {}, strong: {} },
   },
-  defaultVariants: { tone: 'informative' },
+  compoundVariants: [
+    {
+      emphasis: 'strong',
+      tone: 'neutral',
+      class: { root: 'border-bg-inverse bg-bg-inverse text-fg-inverse' },
+    },
+    {
+      emphasis: 'strong',
+      tone: 'positive',
+      class: {
+        root: 'border-status-positive-bg-strong bg-status-positive-bg-strong text-status-positive-fg-on-strong',
+      },
+    },
+    {
+      emphasis: 'strong',
+      tone: 'warning',
+      class: {
+        root: 'border-status-warning-bg-strong bg-status-warning-bg-strong text-status-warning-fg-on-strong',
+      },
+    },
+    {
+      emphasis: 'strong',
+      tone: 'negative',
+      class: {
+        root: 'border-status-negative-bg-strong bg-status-negative-bg-strong text-status-negative-fg-on-strong',
+      },
+    },
+    {
+      emphasis: 'strong',
+      tone: 'informative',
+      class: {
+        root: 'border-status-informative-bg-strong bg-status-informative-bg-strong text-status-informative-fg-on-strong',
+      },
+    },
+  ],
+  defaultVariants: { tone: 'informative', emphasis: 'soft' },
 });
 
 export type AlertVariants = VariantProps<typeof alertVariants>;

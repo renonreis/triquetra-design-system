@@ -242,7 +242,8 @@ Tracer Bullet with design first.
 
 - [ ] `Menu.CheckboxItem`, `Menu.RadioItemGroup` and `Menu.RadioItem` with an item indicator, when a product needs toggles in a menu
 - [ ] Submenus (`Menu.TriggerItem`) and the context menu trigger (`Menu.ContextTrigger`), when a product needs them
-- [ ] Trigger chevron (`Menu.Indicator`), item icons and shortcut text, with the icon set (Deferred: status emphasis and icons)
+- [x] Trigger chevron (`Menu.Indicator`) and item icons, with the icon set ([spec 0011](../0011-icons-status-emphasis/index.md))
+- [ ] Shortcut text, when a product needs it (`aria-keyshortcuts`, platform symbols; spec 0011 leaves it out)
 - [ ] A destructive item tone (`status.negative` text, its contrast pair on `bg.subtle`)
 - [ ] `Menu.Arrow` and motion with the shared overlay follow ups (spec 0007)
 - [ ] Parity: compare the start edge offset with a 1 px tolerance, like trigger widths, so a sub-pixel snap of the list is not a `DIFF` (the `groups` deviation in [parity/menu.md](parity/menu.md#differences))
