@@ -15,6 +15,7 @@ File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/tri
 | Popover   | `CaE`    | `Popover`    | `packages/react/src/components/popover/popover.tsx`   | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Select    | `CaR`    | `Select`     | `packages/react/src/components/select/select.tsx`     | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Switch    | `CaA`    | `Switch`     | `packages/react/src/components/switch/switch.tsx`     | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
+| Textarea  | `Ca6`    | `Textarea`   | `packages/react/src/components/textarea/textarea.tsx` | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Tooltip   | `Ca7`    | `Tooltip`    | `packages/react/src/components/tooltip/tooltip.tsx`   | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 
 The `0.9.0` release sync (2026-12-19, release commit `6fa64bd0`) set `version` on both links. Badge gained `emphasis` and `dot` (spec 0011); Button's folder did not change since the pilot's `8a041d9b`, so only its link moved.
