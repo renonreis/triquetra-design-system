@@ -44,8 +44,11 @@ const meta = {
   title: 'Components/Alert',
   component: Alert.Root,
   tags: ['autodocs', 'visual'],
-  args: { tone: 'informative' },
-  argTypes: { tone: { control: 'inline-radio', options: TONES } },
+  args: { tone: 'informative', emphasis: 'soft' },
+  argTypes: {
+    tone: { control: 'inline-radio', options: TONES },
+    emphasis: { control: 'inline-radio', options: ['soft', 'strong'] },
+  },
   decorators: [
     (Story) => (
       <div className="max-w-md">
@@ -96,5 +99,17 @@ export const WithoutIndicator: Story = {
         <Alert.Description>12 rows had no email address.</Alert.Description>
       </Alert.Content>
     </Alert.Root>
+  ),
+};
+
+/** The filled look, for a status that must stand out, such as a blocking error. Every tone. */
+export const Strong: Story = {
+  args: { emphasis: 'strong' },
+  render: (args) => (
+    <div className="flex flex-col gap-3">
+      {TONES.map((tone) => (
+        <div key={tone}>{render({ ...args, tone })}</div>
+      ))}
+    </div>
   ),
 };

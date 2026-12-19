@@ -5,6 +5,11 @@ export const menuVariants = tv({
     // Visible focus when Trigger renders its own button; merges with Button's ring under asChild.
     trigger:
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',
+    // The chevron in the trigger; Ark sets `data-state`, so it turns while the menu is open.
+    indicator: [
+      'flex size-4 shrink-0 items-center justify-center',
+      'transition-transform duration-150 data-[state=open]:rotate-180',
+    ],
     // Ark caps the positioner at the space left in the viewport (`fitViewport`). `min-w-0!` beats
     // Ark's inline `min-width: max-content`, so the list also shrinks on narrow screens.
     positioner: 'z-50 flex min-w-0! flex-col',
@@ -18,6 +23,8 @@ export const menuVariants = tv({
     item: [
       'flex min-h-8 cursor-pointer items-center gap-2 rounded-control px-2 py-1',
       'text-sm leading-normal font-regular text-fg-default select-none',
+      // An icon passed as a direct child is 16 px and keeps its size next to the label.
+      '[&>svg]:size-4 [&>svg]:shrink-0',
       'data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-highlighted:bg-bg-subtle',
     ],
     itemGroup: 'flex flex-col gap-1',

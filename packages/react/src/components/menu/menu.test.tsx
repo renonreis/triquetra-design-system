@@ -1,11 +1,12 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import { createRef, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../test/axe.js';
 import { Button } from '../button/index.js';
 import { Menu, type MenuItemProps, type MenuRootProps } from './menu.js';
 import { menuVariants } from './menu.variants.js';
+import { Icon, ICON_PATHS } from '../../icons/icons.js';
 
 const Example = ({
   duplicate,
@@ -421,5 +422,137 @@ describe('Menu', () => {
     const menu = await screen.findByRole('menu');
     expect(await axe(open.container)).toHaveNoViolations();
     expect(await axe(menu)).toHaveNoViolations();
+  });
+
+  describe('Indicator and item icons (spec 0011)', () => {
+    const IconsExample = (props: MenuRootProps & { indicator?: ReactNode }) => {
+      const { indicator, ...rootProps } = props;
+      return (
+        <Menu.Root {...rootProps}>
+          <Menu.Trigger asChild>
+            <Button variant="neutral">
+              Actions
+              {indicator ?? <Menu.Indicator data-testid="indicator" />}
+            </Button>
+          </Menu.Trigger>
+          <Menu.Content>
+            <Menu.Item value="approve">
+              <Icon name="check-line" />
+              Approve
+            </Menu.Item>
+            <Menu.Item value="reject">
+              <Icon name="close-line" />
+              Reject
+            </Menu.Item>
+          </Menu.Content>
+        </Menu.Root>
+      );
+    };
+    const indicator = () => screen.getByTestId('indicator');
+
+    it('renders the chevron, decorative, inside the trigger (AC-9)', () => {
+      render(<IconsExample />);
+      const node = indicator();
+      expect(node).toHaveAttribute('data-scope', 'menu');
+      expect(node).toHaveAttribute('data-part', 'indicator');
+      expect(node).toHaveAttribute('aria-hidden', 'true');
+      expect(trigger()).toContainElement(node);
+      const svg = node.querySelector('svg');
+      expect(svg).toHaveAttribute('data-icon', 'arrow-down-s-line');
+      expect(svg?.querySelector('path')).toHaveAttribute('d', ICON_PATHS['arrow-down-s-line']);
+      expect(node).toHaveClass('size-4', 'shrink-0', 'data-[state=open]:rotate-180');
+    });
+
+    it('keeps the trigger named by its text (AC-9)', () => {
+      render(<IconsExample />);
+      expect(screen.getByRole('button', { name: 'Actions' })).toBe(trigger());
+    });
+
+    it('follows the open state with data-state (AC-9)', async () => {
+      const user = userEvent.setup();
+      render(<IconsExample />);
+      expect(indicator()).toHaveAttribute('data-state', 'closed');
+      await user.click(trigger());
+      await opened();
+      expect(indicator()).toHaveAttribute('data-state', 'open');
+      await user.keyboard('{Escape}');
+      await closed();
+      expect(indicator()).toHaveAttribute('data-state', 'closed');
+    });
+
+    it('forwards its ref, spreads props, merges className and stays hidden (AC-9)', () => {
+      const ref = createRef<HTMLDivElement>();
+      render(
+        <IconsExample
+          indicator={
+            <Menu.Indicator
+              ref={ref}
+              data-testid="indicator"
+              id="chevron"
+              className="ms-auto size-5"
+              aria-hidden="false"
+            />
+          }
+        />,
+      );
+      expect(ref.current).toBeInstanceOf(HTMLDivElement);
+      expect(ref.current).toHaveAttribute('id', 'chevron');
+      expect(ref.current).toHaveClass('ms-auto', 'size-5');
+      expect(ref.current).not.toHaveClass('size-4');
+      expect(ref.current).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('renders its children in place of the chevron (AC-9)', () => {
+      render(
+        <IconsExample
+          indicator={
+            <Menu.Indicator data-testid="indicator">
+              <Icon name="check-line" />
+            </Menu.Indicator>
+          }
+        />,
+      );
+      const icons = indicator().querySelectorAll('svg');
+      expect(icons).toHaveLength(1);
+      expect(icons[0]).toHaveAttribute('data-icon', 'check-line');
+    });
+
+    it('takes asChild (AC-9)', () => {
+      render(
+        <IconsExample
+          indicator={
+            <Menu.Indicator asChild>
+              <span data-testid="indicator" />
+            </Menu.Indicator>
+          }
+        />,
+      );
+      expect(indicator().tagName).toBe('SPAN');
+      expect(indicator()).toHaveAttribute('data-part', 'indicator');
+      expect(indicator()).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('sizes a direct svg child of an item to 16 px and keeps the item name (AC-9)', async () => {
+      render(<IconsExample open />);
+      await opened();
+      const approve = item('Approve');
+      expect(approve).toHaveClass('[&>svg]:size-4', '[&>svg]:shrink-0');
+      expect(approve.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+      expect(approve.firstElementChild?.tagName.toLowerCase()).toBe('svg');
+    });
+
+    it('exposes the indicator slot in menuVariants (AC-9)', () => {
+      expect(menuVariants().indicator()).toContain('rotate-180');
+    });
+
+    it('has no axe violations closed and open with icons (AC-11)', async () => {
+      const { container, unmount } = render(<IconsExample />);
+      expect(await axe(container)).toHaveNoViolations();
+      unmount();
+      const open = render(<IconsExample open />);
+      const menu = await screen.findByRole('menu');
+      expect(await axe(open.container)).toHaveNoViolations();
+      expect(await axe(menu)).toHaveNoViolations();
+    });
   });
 });

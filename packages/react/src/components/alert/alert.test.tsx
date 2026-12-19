@@ -235,4 +235,59 @@ describe('Alert', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  describe('emphasis (spec 0011)', () => {
+    const strong = (tone: (typeof TONES)[number]) =>
+      tone === 'neutral'
+        ? ['bg-bg-inverse', 'text-fg-inverse', 'border-bg-inverse']
+        : [
+            `bg-status-${tone}-bg-strong`,
+            `text-status-${tone}-fg-on-strong`,
+            `border-status-${tone}-bg-strong`,
+          ];
+
+    it('is soft by default: the tone look, no strong class (AC-7)', () => {
+      const { container } = render(<Full tone="negative" />);
+      const root = part(container, 'root');
+      expect(root).toHaveClass('bg-status-negative-bg');
+      expect(root?.className).not.toMatch(/strong|inverse/);
+    });
+
+    it.each(TONES)('fills the %s tone with its strong tokens (AC-7)', (tone) => {
+      const { container } = render(<Full tone={tone} emphasis="strong" />);
+      const root = part(container, 'root');
+      expect(root).toHaveClass(...strong(tone), 'border', 'rounded-surface', 'p-4');
+      // The soft classes are merged away, never left next to the strong ones.
+      const soft = tone === 'neutral' ? 'bg-bg-subtle' : `bg-status-${tone}-bg`;
+      expect(root).not.toHaveClass(soft);
+    });
+
+    it.each([
+      ['informative', 'info', 'information-line'],
+      ['neutral', 'info', 'information-line'],
+      ['positive', 'check', 'checkbox-circle-line'],
+      ['warning', 'warning', 'alert-line'],
+      ['negative', 'error', 'close-circle-line'],
+    ] as const)(
+      'keeps the %s icon in the strong look, colored by the text (AC-7)',
+      (tone, dataIcon, name) => {
+        const { container } = render(<Full tone={tone} emphasis="strong" />);
+        const svg = part(container, 'indicator')?.querySelector('svg');
+        expect(svg).toHaveAttribute('data-icon', dataIcon);
+        expect(svg).toHaveAttribute('fill', 'currentColor');
+        expect(svg?.querySelector('path')).toHaveAttribute('d', ICON_PATHS[name]);
+      },
+    );
+
+    it.each(TONES)('has no axe violations: strong %s (AC-11)', async (tone) => {
+      const { container } = render(<Full tone={tone} emphasis="strong" />);
+      expect(await axe(container)).toHaveNoViolations();
+    });
+
+    it('exports the emphasis variant in alertVariants (AC-7)', () => {
+      expect(alertVariants({ tone: 'warning', emphasis: 'strong' }).root()).toContain(
+        'bg-status-warning-bg-strong',
+      );
+    });
+  });
 });

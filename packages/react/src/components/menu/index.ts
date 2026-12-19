@@ -1,6 +1,7 @@
 export {
   Menu,
   type MenuContentProps,
+  type MenuIndicatorProps,
   type MenuItemGroupLabelProps,
   type MenuItemGroupProps,
   type MenuItemProps,

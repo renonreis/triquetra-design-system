@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 import { axe } from '../../test/axe.js';
+import { Icon } from '../../icons/icons.js';
 import { Badge, type BadgeProps } from './badge.js';
+import { badgeVariants } from './badge.variants.js';
 
 const TONES = ['neutral', 'positive', 'warning', 'negative', 'informative'] as const;
 
@@ -125,5 +127,116 @@ describe('Badge', () => {
   it.each(cases)('has no axe violations: %s (AC-9)', async (_name, props) => {
     const { container } = render(<Badge {...props} />);
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  describe('emphasis, dot and icons (spec 0011)', () => {
+    const strong = (tone: (typeof TONES)[number]) =>
+      tone === 'neutral'
+        ? ['bg-bg-inverse', 'text-fg-inverse', 'border-bg-inverse']
+        : [
+            `bg-status-${tone}-bg-strong`,
+            `text-status-${tone}-fg-on-strong`,
+            `border-status-${tone}-bg-strong`,
+          ];
+
+    it('is soft by default: the tone look, no strong class (AC-7)', () => {
+      render(<Badge tone="positive">Active</Badge>);
+      const badge = screen.getByText('Active');
+      expect(badge).toHaveClass('bg-status-positive-bg');
+      expect(badge.className).not.toMatch(/strong|inverse/);
+    });
+
+    it.each(TONES)('fills the %s tone with its strong tokens (AC-7)', (tone) => {
+      render(
+        <Badge tone={tone} emphasis="strong">
+          Label
+        </Badge>,
+      );
+      const badge = screen.getByText('Label');
+      expect(badge).toHaveClass(...strong(tone), 'border', 'rounded-full', 'h-6');
+      // The soft classes are merged away, never left next to the strong ones.
+      const soft = tone === 'neutral' ? 'bg-bg-subtle' : `bg-status-${tone}-bg`;
+      expect(badge).not.toHaveClass(soft);
+    });
+
+    it('keeps the size in the strong look (AC-7)', () => {
+      render(
+        <Badge tone="negative" emphasis="strong" size="sm">
+          Failed
+        </Badge>,
+      );
+      expect(screen.getByText('Failed')).toHaveClass('h-5', 'text-xs', 'leading-4');
+    });
+
+    it('draws no dot by default (AC-8)', () => {
+      render(<Badge>Draft</Badge>);
+      expect(screen.getByText('Draft').querySelector('[data-part="dot"]')).toBeNull();
+    });
+
+    it('draws a decorative dot before the children, in the text color (AC-8)', () => {
+      render(
+        <Badge tone="negative" emphasis="strong" dot>
+          Failed
+        </Badge>,
+      );
+      const badge = screen.getByText('Failed');
+      const dot = badge.firstElementChild;
+      expect(dot).toHaveAttribute('data-part', 'dot');
+      expect(dot).toHaveAttribute('aria-hidden', 'true');
+      expect(dot?.tagName).toBe('SPAN');
+      expect(dot).toHaveClass('size-2', 'shrink-0', 'rounded-full', 'bg-current');
+      expect(badge.textContent).toBe('Failed');
+    });
+
+    it.each([
+      ['sm', '[&>svg]:size-3'],
+      ['md', '[&>svg]:size-4'],
+    ] as const)('sizes a direct svg child for %s and never shrinks it (AC-8)', (size, cls) => {
+      render(
+        <Badge size={size} tone="informative">
+          <Icon name="information-line" />
+          Info
+        </Badge>,
+      );
+      const badge = screen.getByText('Info');
+      expect(badge).toHaveClass(cls, '[&>svg]:shrink-0');
+      expect(badge.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('exports the emphasis variant and the dot slot in badgeVariants (AC-7, AC-8)', () => {
+      const styles = badgeVariants({ tone: 'warning', emphasis: 'strong' });
+      expect(styles.root()).toContain('bg-status-warning-bg-strong');
+      expect(styles.dot()).toContain('bg-current');
+    });
+
+    const strongCases: [string, BadgeProps][] = [
+      ...TONES.map((tone): [string, BadgeProps] => [
+        `strong ${tone}`,
+        { tone, emphasis: 'strong', children: tone },
+      ]),
+      [
+        'strong negative with dot',
+        { tone: 'negative', emphasis: 'strong', dot: true, children: 'Failed' },
+      ],
+      ['soft neutral sm with dot', { size: 'sm', dot: true, children: 'Draft' }],
+      [
+        'strong informative with icon',
+        {
+          tone: 'informative',
+          emphasis: 'strong',
+          children: (
+            <>
+              <Icon name="information-line" />
+              Info
+            </>
+          ),
+        },
+      ],
+    ];
+
+    it.each(strongCases)('has no axe violations: %s (AC-11)', async (_name, props) => {
+      const { container } = render(<Badge {...props} />);
+      expect(await axe(container)).toHaveNoViolations();
+    });
   });
 });

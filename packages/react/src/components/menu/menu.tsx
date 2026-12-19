@@ -1,6 +1,7 @@
 import { Menu as ArkMenu, Portal } from '@ark-ui/react';
 import { createContext, forwardRef, useContext } from 'react';
 import { menuVariants } from './menu.variants.js';
+import { Icon } from '../../icons/icons.js';
 
 type MenuStyles = ReturnType<typeof menuVariants>;
 const MenuStylesContext = createContext<MenuStyles>(menuVariants());
@@ -46,6 +47,28 @@ const Trigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(function MenuTri
   return <ArkMenu.Trigger ref={ref} className={useStyles().trigger({ className })} {...props} />;
 });
 
+export type MenuIndicatorProps = ArkMenu.IndicatorProps;
+/**
+ * The chevron of the trigger: put it inside `Menu.Trigger` (or the `Button` it wraps), after the
+ * label. Decorative (`aria-hidden`), so the trigger's name stays its text. It turns while the menu
+ * is open. Renders the DS chevron, or your own icon as children.
+ */
+const Indicator = forwardRef<HTMLDivElement, MenuIndicatorProps>(function MenuIndicator(
+  { className, children, ...props },
+  ref,
+) {
+  return (
+    <ArkMenu.Indicator
+      ref={ref}
+      className={useStyles().indicator({ className })}
+      {...props}
+      aria-hidden="true"
+    >
+      {children ?? <Icon name="arrow-down-s-line" />}
+    </ArkMenu.Indicator>
+  );
+});
+
 export type MenuContentProps = ArkMenu.ContentProps;
 /** Positioner and list, rendered in a portal. */
 const Content = forwardRef<HTMLDivElement, MenuContentProps>(function MenuContent(
@@ -64,7 +87,8 @@ const Content = forwardRef<HTMLDivElement, MenuContentProps>(function MenuConten
 
 export type MenuItemProps = ArkMenu.ItemProps;
 /**
- * One action. Never a Tab stop (`tabIndex={-1}`), so a link item behaves like any other item.
+ * One action. An `svg` passed as a direct child, before the label, is 16 px; hide it from screen
+ * readers (`aria-hidden`). Never a Tab stop (`tabIndex={-1}`), so a link item behaves like any other item.
  * When `disabled`, a click does nothing, and a link does not navigate.
  */
 const Item = forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem(
@@ -127,6 +151,7 @@ const Separator = forwardRef<HTMLHRElement, MenuSeparatorProps>(function MenuSep
 export const Menu = {
   Root,
   Trigger,
+  Indicator,
   Content,
   Item,
   ItemGroup,
