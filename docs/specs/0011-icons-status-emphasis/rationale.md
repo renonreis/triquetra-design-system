@@ -57,6 +57,10 @@ Picks, each with the runner up:
 - **PR A before the tokens**: the swap needs no token, so it can ship first and shrink PR B.
 - **Existing artboards not touched**: spec 0002 forbids editing them; the retrofit stays a Deferred item and now also covers the icons.
 
+## Parity
+
+Measured on PR B (AC-12): [`parity/icons-emphasis.md`](parity/icons-emphasis.md), 1230 rows, all `match`, negative control DIFF in both modes. Verification steps: [`verify.md`](verify.md).
+
 ## Paper run ledger summary
 
 | Item                          | Value                                                                                                                                                                                                                                                                                                                                     |

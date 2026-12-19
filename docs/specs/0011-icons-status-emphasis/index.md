@@ -1,7 +1,7 @@
 # 0011. Icons (Remix Icon) and status emphasis
 
 **Date**: 2026-12-18
-**Status**: Proposed
+**Status**: Accepted
 
 ## Summary
 
@@ -175,7 +175,7 @@ PR A does not depend on the tokens or the Paper run and may go before step 2.
 
 - [ ] Retrofit of the existing artboards (Deferred): redraw the icons of Select, Checkbox, Dialog, Popover and Alert in Paper with the Remix paths
 - [ ] Menu shortcut text, when a product needs it
-- [ ] When PR B merges, tick the follow ups this spec closes: spec 0005's "Icon or dot part" and solid look, spec 0006's "Replace the inline icons" and "Solid look", and spec 0009's trigger chevron and item icons (its shortcut text stays open)
+- [x] When PR B merges, tick the follow ups this spec closes: spec 0005's "Icon or dot part" and solid look, spec 0006's "Replace the inline icons" and "Solid look", and spec 0009's trigger chevron and item icons (its shortcut text stays open)
 
 ## Rationale
 
