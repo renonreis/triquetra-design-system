@@ -87,6 +87,8 @@ Cells (8 per mode):
 
 ## Rule proposals
 
+The maintainer approved all four on 2026-12-19. They are folded into spec 0013 (_Compound parts_ slots, _Parallel runs_ baseline and _Parity_).
+
 1. **Context to slot defaults:** when code passes the root's state to a child through context (Ark Field, Fieldset), the root's slot default instance takes those props from the root's own props. A supplied instance sets them itself. Proposal: add this to spec 0013 _Compound parts_ next to the slots rule.
 2. **Interaction stories:** a story whose `play` changes the state draws the state the story asserts, and the parity file says how the measurement reached it (DOM setup after `play`). Proposal: add this to spec 0013 _Parity_.
 3. **Byte comparison of component code:** save `get_jsx_component` and `get_tokens` output from the session transcript (`~/.claude/projects/<project>/<session>.jsonl`, the `tool_result` text) instead of retyping it. Proposal: add this to the baseline step as the way to keep exact copies.
