@@ -11,6 +11,7 @@ File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/tri
 | Button    | `Ca5`    | `Button`     | `packages/react/src/components/button/button.tsx`     | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
 | Card      | `Ca9`    | `Card`       | `packages/react/src/components/card/card.tsx`         | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Checkbox  | `CaI`    | `Checkbox`   | `packages/react/src/components/checkbox/checkbox.tsx` | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
+| Dialog    | `CaF`    | `Dialog`     | `packages/react/src/components/dialog/dialog.tsx`     | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Input     | `Ca8`    | `Input`      | `packages/react/src/components/input/input.tsx`       | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Menu      | `CaQ`    | `Menu`       | `packages/react/src/components/menu/menu.tsx`         | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Popover   | `CaE`    | `Popover`    | `packages/react/src/components/popover/popover.tsx`   | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
