@@ -12,6 +12,7 @@ File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/tri
 | Card      | `Ca9`    | `Card`       | `packages/react/src/components/card/card.tsx`         | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Checkbox  | `CaI`    | `Checkbox`   | `packages/react/src/components/checkbox/checkbox.tsx` | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Input     | `Ca8`    | `Input`      | `packages/react/src/components/input/input.tsx`       | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
+| Menu      | `CaQ`    | `Menu`       | `packages/react/src/components/menu/menu.tsx`         | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Popover   | `CaE`    | `Popover`    | `packages/react/src/components/popover/popover.tsx`   | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Select    | `CaR`    | `Select`     | `packages/react/src/components/select/select.tsx`     | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Switch    | `CaA`    | `Switch`     | `packages/react/src/components/switch/switch.tsx`     | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
@@ -23,6 +24,10 @@ Unlinked part components (spec 0013: a part callers repeat or compose, named `<N
 
 | Component            | Paper ID | Part of  | Props                                                             |
 | -------------------- | -------- | -------- | ----------------------------------------------------------------- |
+| MenuIndicator        | `CaP`    | `Menu`   | `open` (design only), `mode`                                      |
+| MenuItem             | `CaL`    | `Menu`   | `disabled`, `children`, `state`, `mode`, `icon` (slot)            |
+| MenuItemGroupLabel   | `CaN`    | `Menu`   | `children`, `mode`                                                |
+| MenuSeparator        | `CaO`    | `Menu`   | `mode`                                                            |
 | SelectClearTrigger   | `CaM`    | `Select` | `state`, `mode`                                                   |
 | SelectItem           | `CaJ`    | `Select` | `disabled`, `children`, `selected` (design only), `state`, `mode` |
 | SelectItemGroupLabel | `CaK`    | `Select` | `children`, `mode`                                                |
