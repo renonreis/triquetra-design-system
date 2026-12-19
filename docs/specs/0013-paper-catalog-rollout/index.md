@@ -86,6 +86,7 @@ Wave 2 starts when its inputs are merged:
 - **Slots:**
   - Free content parts (`Card.Body`, `Card.Footer`, `Dialog.Body`, `Popover.Footer`) are named slots, filled by default with the default story's content.
   - Other DS components go into slots as instances of registry components (Button, Badge, Input…), never as drawings.
+  - When code passes the root's state to a slotted component through context (Ark Field gives `invalid`, `disabled` and `readOnly` to its control), the slot's default instance takes those props from the root's own props, so the root's cells follow code with no override. An instance the caller puts in the slot sets them itself.
 - **Part components:**
   - **What gets one:** a part that callers repeat with their own props, such as `Menu.Item`, `Menu.ItemGroupLabel`, `Menu.Separator`, `Select.Item`, `Tabs.Trigger`, `RadioGroup.Item` and `Checkbox` inside `Checkbox.Group`.
   - **Name and link:** `<Namespace><Part>` (`MenuItem`, `TabsTrigger`), unlinked, because Paper can't link `Menu.Item`. The registry lists each one with `part of <Namespace>`.
@@ -130,7 +131,7 @@ These rules change spec 0012's _Procedure_ and `AGENTS.md` (run), and only in th
 
   Other runs' commits, components and artboards are not drift.
 
-- **Baseline and scope audit:** the baseline covers the `Components` page (the pilot's inventory and hashes method), the other pages' inventories, `contentHash.tokens`, the code of the Doc components and every registry component the run doesn't own, and the run's column. At the close, all of these are unchanged, and the run's only new things are its components and its two artboards. Nodes and components that other rollout runs create are listed in the audit, but they are not a failure.
+- **Baseline and scope audit:** the baseline covers the `Components` page (the pilot's inventory and hashes method), the other pages' inventories, `contentHash.tokens`, the code of the Doc components and every registry component the run doesn't own, and the run's column. At the close, all of these are unchanged, and the run's only new things are its components and its two artboards. Nodes and components that other rollout runs create are listed in the audit, but they are not a failure. Text compared byte for byte (`get_jsx_component`, `get_tokens`, `export_jsx_component`) is saved from the tool result the session recorded (in Claude Code, the `tool_result` text in the session's `.jsonl` transcript), never retyped.
 - **Ledger:** each run keeps its own ledger and writes only to nodes and components in it. It never moves, renames or edits a node outside its column, and never calls `finish_working_on_nodes` without IDs.
 - **Errors:** after a write that times out or errors, the run reconciles read only against its ledger. If the call fully applied, or fully didn't, the run records that and goes on. A partial or unclear result stops the run, and the run reports it.
 - **Measurement:** Storybook at the pinned SHA, from one of two sources:
@@ -148,6 +149,9 @@ These rules change spec 0012's _Procedure_ and `AGENTS.md` (run), and only in th
 ### Parity
 
 As spec 0012 (spec 0002's rows, normalization and results), measured on the instances. The negative control is the run's choice, recorded in its parity file: one value changed in the comparison input only, which must report a DIFF in both modes. Part components are measured through the root's cells.
+
+- **Interaction stories:** a story whose `play` function changes the state is drawn in the state the story asserts at its end. The parity file says how the measurement reached that state (for example, the DOM steps run after `play`).
+- **Positions next to text:** normalization compares the gap between parts, not glyph advance widths, which Paper rounds.
 
 **Value sourcing**:
 
