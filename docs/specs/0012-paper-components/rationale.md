@@ -79,10 +79,14 @@ Read on 2026-12-18 at `8a041d9b`: code from `<name>.variants.ts`, `<name>.tsx` a
 | ---------- | ---------------------------------------------------------------------- | --------------- | ---------- | ------------------------ | ----------------------------------- |
 | `tone`     | `neutral`, `positive`, `warning`, `negative`, `informative`; `neutral` | `tv()` variants | `tone`     | same order; `neutral`    | yes                                 |
 | `size`     | `sm`, `md`; `md`                                                       | `tv()` variants | `size`     | same order; `md`         | yes                                 |
+| `emphasis` | `soft`, `strong`; `soft`                                               | `tv()` variants | `emphasis` | same order; `soft`       | yes                                 |
+| `dot`      | `boolean`; `false`                                                     | `BadgeProps`    | `dot`      | `boolean`; `false`       | yes                                 |
 | `children` | `ReactNode`; meta `args` `Draft`                                       | `BadgeProps`    | `children` | `string`; `Draft`        | yes, as text (see _Pilot findings_) |
 | none       |                                                                        |                 | `mode`     | `light`, `dark`; `light` | design only                         |
 
-Left out: none that changes what is drawn. `className` and the native `span` props only pass through.
+Left out: an `svg` passed as a child (12 px at `sm`, 16 px at `md`). `children` stays text in Paper and code has no icon prop, so Paper cannot add one (_Component rules_). `className` and the native `span` props only pass through.
+
+`emphasis` and `dot` were added by the `0.9.0` release sync on 2026-12-19, read at `6fa64bd0`.
 
 **Button** (`Ca5`):
 

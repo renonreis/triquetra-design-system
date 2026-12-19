@@ -13,6 +13,12 @@ Normalization follows spec 0002: lengths in px within 0.5; colors compared in OK
 | badge--positive · Active | light | root | border-top-color | oklch(96.9% 0.040 152.2) | oklch(0.7948 0.1361 152.01) | DIFF |
 | badge--positive · Active | dark | root | border-top-color | oklch(27.1% 0.071 152.1) | oklch(0.4439 0.1165 152.09) | DIFF |
 
+## Release sync 0.9.0
+
+On 2026-12-19 the `0.9.0` component sync rewrote `Ca4` with `emphasis` and `dot`, keeping every `$id`, and linked it to `6fa64bd0`. The rows below were measured again the same way: the deployed `main` Storybook (badge folder equal to `6fa64bd0`) against `get_computed_styles` of the 22 instances and their labels, tokens `894f8e09`. The new table is byte for byte equal to the one below: 308 rows, all `ok`. The negative control again reported exactly the two DIFFs above.
+
+No `Library` cell draws `emphasis="strong"` or `dot` yet, so those states have no rows here. They get rows when a `Library` run adds their cells.
+
 ## Rows
 
 | Cell | Mode | Part | Property | Paper (resolved) | Code | Result |
