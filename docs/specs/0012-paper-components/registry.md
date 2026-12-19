@@ -4,10 +4,11 @@ The Paper components that mirror DS components, with their links. The _Paper com
 
 File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/triquetra` and `repoUrl` `git@github.com:renonreis/triquetra-design-system.git`.
 
-| Component | Paper ID | `exportName` | `filePath`                                        | `commit`   | `version` | Synced on  | Status |
-| --------- | -------- | ------------ | ------------------------------------------------- | ---------- | --------- | ---------- | ------ |
-| Badge     | `Ca4`    | `Badge`      | `packages/react/src/components/badge/badge.tsx`   | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
-| Button    | `Ca5`    | `Button`     | `packages/react/src/components/button/button.tsx` | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
+| Component | Paper ID | `exportName` | `filePath`                                          | `commit`   | `version` | Synced on  | Status |
+| --------- | -------- | ------------ | --------------------------------------------------- | ---------- | --------- | ---------- | ------ |
+| Badge     | `Ca4`    | `Badge`      | `packages/react/src/components/badge/badge.tsx`     | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
+| Button    | `Ca5`    | `Button`     | `packages/react/src/components/button/button.tsx`   | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
+| Tooltip   | `Ca7`    | `Tooltip`    | `packages/react/src/components/tooltip/tooltip.tsx` | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 
 The `0.9.0` release sync (2026-12-19, release commit `6fa64bd0`) set `version` on both links. Badge gained `emphasis` and `dot` (spec 0011); Button's folder did not change since the pilot's `8a041d9b`, so only its link moved.
 
