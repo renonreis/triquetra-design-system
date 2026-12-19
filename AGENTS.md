@@ -227,7 +227,7 @@ Paper has components (public beta): a definition written as one JSX function com
 Paper is a mirror, never a source: code and the DTCG tokens are the source of truth, nothing in `packages/`, `apps/` or CI depends on Paper, and no code is generated from it (the only exception, spec 0001's token payload and diff, lives in `scripts/paper-tokens*.ts` and can be removed). Storybook is the canonical documentation; `Library` is the design view. At the end of every run and component sync, each registry component's `export_jsx_component` is saved to `docs/specs/0012-paper-components/components/<name>.tsx`, unformatted, so Paper side changes show as git diffs.
 
 - **Component rules** (spec 0012 _Component rules_):
-  - Name: the code export (`Button`); documentation chrome is `Doc<Part>` (`DocHeader`) and never linked.
+  - Name: the code export (`Button`); a compound component is one component named after its namespace export (`Card`), and a part callers repeat is an unlinked part component `<Namespace><Part>` (`MenuItem`) ([spec 0013](docs/specs/0013-paper-catalog-rollout/index.md)); documentation chrome is `Doc<Part>` (`DocHeader`) and never linked.
   - Props: the code props that change what is drawn, with the same names, values (in `tv()` order) and defaults. Then two design only props, last: `state` (`rest | hover | active | focus-visible`, interactive components only) and `mode` (`light | dark`). Paper has no pointer state and no modes; code has neither prop.
   - `children` defaults to the default story's copy: a `string` drawn in a styled `Label` span when the code's content is text (Paper text inherits no color or font from a frame), a slot otherwise; parts callers compose in code are named slots.
   - Every token is a full literal name, light and `-dark` (`dark ? 'var(--tq-color-fg-muted-dark)' : 'var(--tq-color-fg-muted)'`); never a built name, a `--tq-brand-*` role or a color literal. Spec 0002's binding rules and allowed literals apply to the component code.
@@ -238,6 +238,7 @@ Paper is a mirror, never a source: code and the DTCG tokens are the source of tr
   - Tools: those of the artboards run, plus `create_page` (only to create `Library`), `write_jsx_component`, `set_component_link`, `write_jsx`, `update_props` and `reset_overrides`, each only on ledger nodes or components (for `write_jsx`, a parent in the ledger or the `Library` page).
   - Proof: a binding audit of each component's code, an API table (code prop next to Paper prop) and a parity table measured on the instances.
   - At the close, `registry.md` gets a row per component created, and each component's export is saved as above.
+  - Catalog rollout ([spec 0013](docs/specs/0013-paper-catalog-rollout/index.md)): one run per component, in parallel, each in its own `Library` column; that spec narrows the pin, baseline and scope audit to what the run depends on, so other runs' new nodes are not drift.
 - **Component sync** (keeps registry components in step with the last release):
   - **When:** at each release, with the token sync: after the `chore: release` PR is merged, when the release changes a registry component's folder or a token sync renames or deletes a token. On demand, also before a Paper run that needs unreleased `main`.
   - **How:**
