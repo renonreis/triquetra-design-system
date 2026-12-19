@@ -1,5 +1,20 @@
 # @renonreis/triquetra
 
+## 0.9.0
+
+### Minor Changes
+
+- a9c254e: Add the strong look for status and the icon slots of spec 0011:
+  
+  - `Badge` and `Alert.Root` take `emphasis?: 'soft' | 'strong'` (default `soft`, the current look). `strong` fills the component with the new `status.<tone>.bg-strong` and `fg-on-strong` tokens (`bg.inverse` and `fg.inverse` for `neutral`).
+  - `Badge` takes `dot?: boolean`: a decorative dot in the text color before the children. An `svg` passed as a direct child is sized 12 px (`sm`) or 16 px (`md`).
+  - New `Menu.Indicator` part (`MenuIndicatorProps`): the trigger's chevron, decorative, turned 180° while the menu is open. An `svg` passed as a direct child of `Menu.Item` is 16 px.
+- 53d6477: Add the strong status tokens (spec 0011): `color.status.<tone>.bg-strong` and `color.status.<tone>.fg-on-strong` for `positive`, `warning`, `negative` and `informative`, in light and dark, with their CSS variables (`--tq-color-status-<tone>-bg-strong`, `--tq-color-status-<tone>-fg-on-strong`) and Tailwind utilities (`bg-status-<tone>-bg-strong`, `text-status-<tone>-fg-on-strong`). Light uses step 600 of each status hue with white text, dark uses step 400 with `neutral.900` text; every pair passes WCAG AA (4.5:1). No existing token changes.
+
+### Patch Changes
+
+- 8a041d9: Draw the component icons from Remix Icon (spec 0011): the Select chevron, check and clear icons, the Checkbox check and dash, the Dialog and Popover close icons and the Alert tone icons now use Remix Icon line icons, in boxes of the same size as before. Only the look changes: parts, props, `aria` and `data-*` attributes stay the same (Alert keeps its `data-icon` values). The package gains no runtime dependency. Icons by Remix Icon (https://remixicon.com), licensed under the Remix Icon License v1.0.
+
 ## 0.8.0
 
 ### Minor Changes
