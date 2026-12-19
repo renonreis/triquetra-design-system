@@ -135,7 +135,7 @@ As spec 0002 (rows per story, checkpoint, mode, part and property; normalization
 - An API drift check, if one is ever built, reads the Paper export through an adapter into a neutral JSON and is never a required CI check.
 - Storybook is the canonical documentation; the `Library` page is the design view, not the reference.
 - Tokens are defined only in code and reach Paper only through the token sync; components reference them, never define them.
-- A Paper component that mirrors a DS component never has a prop the code lacks, except `state` and `mode`.
+- A Paper component that mirrors a DS component never has a prop the code lacks, except `state` and `mode` (and, on a part component, the design only props of spec 0013 _Part components_).
 - Every token reference in component code is a full literal name.
 - Documentation artboards on `Library` carry no overrides.
 - The drawn artboards, the other pages and the tokens are not written by this run.

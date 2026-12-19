@@ -93,7 +93,7 @@ Wave 2 starts when its inputs are merged:
   - **Where it goes:** the root has a slot (`children` or a named one) whose default holds part instances built from the default story.
   - **Props:** the part's own code props, in `tv()` order (`disabled`, `value` when it changes the drawing). Then the design only props, for what code gives the part through context instead of props:
     1. One boolean, when code derives the part's look from the root's value through Ark context: `selected` (Tabs, Select) or `checked` (RadioGroup).
-    2. The root props the part reads through context (RadioGroup's `size` and `readOnly`, Tabs' `variant`, `size` and `orientation`), with the root's names, values and defaults. The root's default slot passes its own values to the part instances it holds.
+    2. The root props the part reads through context (RadioGroup's `size` and `readOnly`, Tabs' `variant`, `size` and `orientation`, Select's `size`, Menu's `open`), with the root's names, values and defaults. The root's default slot passes its own values to the part instances it holds.
 
     Then `state` and `mode`. A highlighted item is `state="hover"`. These are the only exceptions to "no prop the code lacks" besides `state` and `mode`. Each one's JSDoc starts with "Design only" and names the context code takes it from.
 
