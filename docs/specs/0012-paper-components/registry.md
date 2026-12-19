@@ -6,6 +6,7 @@ File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/tri
 
 | Component | Paper ID | `exportName` | `filePath`                                          | `commit`   | `version` | Synced on  | Status |
 | --------- | -------- | ------------ | --------------------------------------------------- | ---------- | --------- | ---------- | ------ |
+| Alert     | `CaD`    | `Alert`      | `packages/react/src/components/alert/alert.tsx`     | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Badge     | `Ca4`    | `Badge`      | `packages/react/src/components/badge/badge.tsx`     | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
 | Button    | `Ca5`    | `Button`     | `packages/react/src/components/button/button.tsx`   | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
 | Tooltip   | `Ca7`    | `Tooltip`    | `packages/react/src/components/tooltip/tooltip.tsx` | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
