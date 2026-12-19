@@ -11,10 +11,19 @@ File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/tri
 | Button    | `Ca5`    | `Button`     | `packages/react/src/components/button/button.tsx`   | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
 | Card      | `Ca9`    | `Card`       | `packages/react/src/components/card/card.tsx`       | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Popover   | `CaE`    | `Popover`    | `packages/react/src/components/popover/popover.tsx` | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
+| Select    | `CaR`    | `Select`     | `packages/react/src/components/select/select.tsx`   | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Switch    | `CaA`    | `Switch`     | `packages/react/src/components/switch/switch.tsx`   | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 | Tooltip   | `Ca7`    | `Tooltip`    | `packages/react/src/components/tooltip/tooltip.tsx` | `5f848de5` | `0.9.0`   | 2026-12-19 | linked |
 
 The `0.9.0` release sync (2026-12-19, release commit `6fa64bd0`) set `version` on both links. Badge gained `emphasis` and `dot` (spec 0011); Button's folder did not change since the pilot's `8a041d9b`, so only its link moved.
+
+Unlinked part components (spec 0013: a part callers repeat or compose, named `<Namespace><Part>`, never linked; the root's link covers them):
+
+| Component            | Paper ID | Part of  | Props                                                             |
+| -------------------- | -------- | -------- | ----------------------------------------------------------------- |
+| SelectClearTrigger   | `CaM`    | `Select` | `state`, `mode`                                                   |
+| SelectItem           | `CaJ`    | `Select` | `disabled`, `children`, `selected` (design only), `state`, `mode` |
+| SelectItemGroupLabel | `CaK`    | `Select` | `children`, `mode`                                                |
 
 Unlinked documentation components (chrome of the `Library` artboards, never linked):
 
