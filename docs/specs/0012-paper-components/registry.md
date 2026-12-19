@@ -6,10 +6,10 @@ File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/tri
 
 | Component | Paper ID | `exportName` | `filePath`                                        | `commit`   | `version` | Synced on  | Status |
 | --------- | -------- | ------------ | ------------------------------------------------- | ---------- | --------- | ---------- | ------ |
-| Badge     | `Ca4`    | `Badge`      | `packages/react/src/components/badge/badge.tsx`   | `8a041d9b` | none      | 2026-12-18 | linked |
-| Button    | `Ca5`    | `Button`     | `packages/react/src/components/button/button.tsx` | `8a041d9b` | none      | 2026-12-18 | linked |
+| Badge     | `Ca4`    | `Badge`      | `packages/react/src/components/badge/badge.tsx`   | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
+| Button    | `Ca5`    | `Button`     | `packages/react/src/components/button/button.tsx` | `6fa64bd0` | `0.9.0`   | 2026-12-19 | linked |
 
-`version` is `none` while the link carries none: the pilot linked unreleased `main` (`8a041d9b`, after `0.8.0`), before the release cadence decision. The first release sync sets it. Neither folder changed since `0.8.0`.
+The `0.9.0` release sync (2026-12-19, release commit `6fa64bd0`) set `version` on both links. Badge gained `emphasis` and `dot` (spec 0011); Button's folder did not change since the pilot's `8a041d9b`, so only its link moved.
 
 Unlinked documentation components (chrome of the `Library` artboards, never linked):
 
