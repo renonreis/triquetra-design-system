@@ -89,6 +89,8 @@ Artboard audit:
 
 ## Rule proposals
 
+The maintainer approved all three on 2026-12-19. They are folded into spec 0013 (_Compound parts_, _Placement_ and the key invariants).
+
 1. **Context props on part components:** extend spec 0013's part exception from `checked` / `selected` to "the root props a part reads through context" (here `size` and `readOnly`), as design only props after the code props and before `state`, each with a JSDoc that names the context. The root's default slot passes them down.
 2. **Place artboards after creating them** (as the Tooltip run proposed): a run creates an artboard, then sets `left` and `top` with `update_styles` before its first `write_jsx`.
 3. **Story markup in cells:** a story that adds markup around the component (here `InForm`'s error paragraph) may draw it as a plain doc text layer, named `… (story markup)`, measured in the parity like a part.
