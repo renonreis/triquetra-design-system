@@ -11,30 +11,30 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 
 ## At a glance
 
-| #   | Feature                                                         | Phase    | Status   |
-| --- | --------------------------------------------------------------- | -------- | -------- |
-| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing |
-| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing |
-| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing |
-| D   | Storybook docs and PR previews                                  | Existing | existing |
-| E   | Next.js sample app                                              | Existing | existing |
-| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing |
-| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing |
-| H   | AI review gate (Pullfrog)                                       | Existing | existing |
-| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done     |
-| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done     |
-| 3   | Next components                                                 | Slice 2  | done     |
-| 4   | Textarea                                                        | Slice 2  | done     |
-| 5   | Radio Group                                                     | Slice 2  | done     |
-| 6   | Badge                                                           | Slice 2  | done     |
-| 7   | Alert                                                           | Slice 2  | done     |
-| 8   | Tooltip                                                         | Slice 2  | done     |
-| 9   | Popover                                                         | Slice 3  | done     |
-| 10  | Menu                                                            | Slice 3  | done     |
-| 11  | Brand palette (Estudo C)                                        | Slice 4  | done     |
-| 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | done     |
-| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done     |
-| 14  | Paper components: catalog rollout and retirement                | Slice 6  | planned  |
+| #   | Feature                                                         | Phase    | Status      |
+| --- | --------------------------------------------------------------- | -------- | ----------- |
+| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing    |
+| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing    |
+| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing    |
+| D   | Storybook docs and PR previews                                  | Existing | existing    |
+| E   | Next.js sample app                                              | Existing | existing    |
+| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing    |
+| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing    |
+| H   | AI review gate (Pullfrog)                                       | Existing | existing    |
+| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done        |
+| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done        |
+| 3   | Next components                                                 | Slice 2  | done        |
+| 4   | Textarea                                                        | Slice 2  | done        |
+| 5   | Radio Group                                                     | Slice 2  | done        |
+| 6   | Badge                                                           | Slice 2  | done        |
+| 7   | Alert                                                           | Slice 2  | done        |
+| 8   | Tooltip                                                         | Slice 2  | done        |
+| 9   | Popover                                                         | Slice 3  | done        |
+| 10  | Menu                                                            | Slice 3  | done        |
+| 11  | Brand palette (Estudo C)                                        | Slice 4  | done        |
+| 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | done        |
+| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done        |
+| 14  | Paper components: catalog rollout and retirement                | Slice 6  | in-progress |
 
 ## Already built
 
@@ -279,12 +279,12 @@ Set the rules and the sync for Paper components, then make Badge and Button comp
 
 Spec [0012](../specs/0012-paper-components/index.md)
 
-### 14. Paper components: catalog rollout and retirement · planned
+### 14. Paper components: catalog rollout and retirement · in-progress
 
 Every other DS component as a linked Paper component with `Library` artboards: controls (Input, Textarea, Checkbox, Switch, Radio Group), compositions with slots (Field, Card, Alert, Tabs), then overlays in a fixed open state (Tooltip, Popover, Select, Dialog, Menu). Then the drawn `Components` page is renamed `Archive · Drawn artboards` and moved after a divider; nothing is deleted.
 **Done when:** every exported component is in the registry with matching parity in light and dark, and the drawn page is archived with the maintainer's approval.
 
-- [ ] Design it (spec): compound parts and their links, slot design per composition, overlay states
+- [x] Design it (spec): compound parts and their links, slot design per composition, overlay states ([spec 0013](../specs/0013-paper-catalog-rollout/index.md))
 - [ ] Build it
 - [ ] Verify it
 - [ ] Test it
