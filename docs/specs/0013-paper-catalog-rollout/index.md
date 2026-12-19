@@ -2,6 +2,7 @@
 
 **Date**: 2026-12-19
 **Status**: Accepted
+**Amended**: 2026-12-19, the RadioGroup run's three rule proposals, approved by the maintainer (context props on part components, placing a new artboard, story markup in cells)
 
 ## Summary
 
@@ -89,7 +90,11 @@ Wave 2 starts when its inputs are merged:
   - **What gets one:** a part that callers repeat with their own props, such as `Menu.Item`, `Menu.ItemGroupLabel`, `Menu.Separator`, `Select.Item`, `Tabs.Trigger`, `RadioGroup.Item` and `Checkbox` inside `Checkbox.Group`.
   - **Name and link:** `<Namespace><Part>` (`MenuItem`, `TabsTrigger`), unlinked, because Paper can't link `Menu.Item`. The registry lists each one with `part of <Namespace>`.
   - **Where it goes:** the root has a slot (`children` or a named one) whose default holds part instances built from the default story.
-  - **Props:** the part's own code props, in `tv()` order (`disabled`, `value` when it changes the drawing). Then one design only boolean, when code derives the part's look from the root's value through Ark context: `selected` (Tabs, Select) or `checked` (RadioGroup). Then `state` and `mode`. A highlighted item is `state="hover"`. This is the only exception to "no prop the code lacks" besides `state` and `mode`, and its JSDoc starts with "Design only".
+  - **Props:** the part's own code props, in `tv()` order (`disabled`, `value` when it changes the drawing). Then the design only props, for what code gives the part through context instead of props:
+    1. One boolean, when code derives the part's look from the root's value through Ark context: `selected` (Tabs, Select) or `checked` (RadioGroup).
+    2. The root props the part reads through context (RadioGroup's `size` and `readOnly`, Tabs' `variant`, `size` and `orientation`), with the root's names, values and defaults. The root's default slot passes its own values to the part instances it holds.
+
+    Then `state` and `mode`. A highlighted item is `state="hover"`. These are the only exceptions to "no prop the code lacks" besides `state` and `mode`. Each one's JSDoc starts with "Design only" and names the context code takes it from.
 
 ### Overlays
 
@@ -108,6 +113,8 @@ Tooltip, Popover, Menu, Select and Dialog follow these rules:
 
 - **Columns:** component column `k` sits at x = 1520 × k on `Library` (page `Pa9`). The light artboard is at y 0. The dark artboard is at y 3000, or at the first multiple of 1000 that leaves at least 80 px below the light artboard when the light one is taller than 2920 px.
 - **Artboards:** 1440 px wide, height `fit-content`, built from the same `DocHeader`, `DocSection` and `DocPropsRow` instances as the pilot.
+- **Creating an artboard:** `create_artboard` ignores `left` and `top` and picks its own empty spot, which can be in another run's column. In the next call, before its first `write_jsx`, the run moves the new artboard to its column with `update_styles` (`left`, `top`).
+- **Story markup:** markup a story adds around the component, not part of it (such as an error paragraph under a RadioGroup in a form), is drawn in the cell as a plain doc text layer named `… (story markup)`, bound to tokens like a component. The parity measures it like a part.
 - **Doc components:** no run edits them, and no run creates new ones. A doc layout the three can't draw is reported as a rule proposal.
 
 ### Parallel runs
@@ -156,7 +163,7 @@ As spec 0012 (spec 0002's rows, normalization and results), measured on the inst
 
 - Everything in spec 0012's key invariants still holds.
 - A run writes only to its own ledger and its own column.
-- Part components are never linked, and they have no prop the code lacks except `selected` or `checked` (when Ark derives it), `state` and `mode`.
+- Part components are never linked, and they have no prop the code lacks except `selected` or `checked` (when Ark derives it), the root props they read through context, `state` and `mode`.
 - Nothing in `packages/` or `apps/` changes in a rollout run.
 
 **Security model**: as spec 0012.
@@ -173,4 +180,4 @@ As spec 0012 (spec 0002's rows, normalization and results), measured on the inst
 ## Follow ups
 
 - [ ] Retirement of the `Components` page (AC-7), with the maintainer's approval
-- [ ] Fold the runs' rule proposals into spec 0012's _Component rules_ and `AGENTS.md`
+- [ ] Fold the runs' rule proposals into spec 0012's _Component rules_ and `AGENTS.md` (the RadioGroup run's three are folded into this spec)

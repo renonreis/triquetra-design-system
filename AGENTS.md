@@ -247,7 +247,7 @@ Paper is a mirror, never a source: code and the DTCG tokens are the source of tr
     3. Read the component again; if it changed since approval, start over. Apply with `write_jsx_component` (keep every `$id`), then `set_component_link` with the new commit. Stop on any error.
     4. Measure again the parity rows the change touches, in both modes, update the registry row (commit, version, date) and save each changed component's export to `docs/specs/0012-paper-components/components/`.
   - Tools: `write_jsx_component`, `set_component_link`, `update_props` and `reset_overrides` on registry components and their `Library` instances only.
-- **Never** edit a component outside the registry or the run's ledger, link a component to an export you have not checked, add a prop the code lacks (other than `state` and `mode`), fix a documentation cell with an override, write to the `Components` page under this section, or replay an old plan.
+- **Never** edit a component outside the registry or the run's ledger, link a component to an export you have not checked, add a prop the code lacks (other than `state`, `mode` and the design only part props of spec 0013), fix a documentation cell with an override, write to the `Components` page under this section, or replay an old plan.
 
 ## Component conventions
 
