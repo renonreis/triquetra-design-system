@@ -8,20 +8,21 @@ export const switchVariants = tv({
     ],
     control: [
       'inline-flex shrink-0 items-center rounded-full p-1',
-      'bg-border-strong transition-colors duration-150',
+      // The time of the thumb, not of a color: they change together.
+      'bg-border-strong transition-colors duration-normal',
       'data-hover:not-data-readonly:bg-fg-muted',
       'data-[state=checked]:bg-action-primary-bg',
       'data-[state=checked]:data-hover:not-data-readonly:bg-action-primary-bg-hover',
-      'data-invalid:outline-1 data-invalid:outline-offset-2 data-invalid:outline-border-negative',
-      'data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-border-focus',
+      'data-invalid:outline data-invalid:outline-offset-2 data-invalid:outline-border-negative',
+      'data-focus-visible:focus-ring',
       // Two attributes, so focus outranks the resting 1px invalid outline (like Input).
-      'data-invalid:data-focus-visible:outline-2 data-invalid:data-focus-visible:outline-border-negative',
+      'data-invalid:data-focus-visible:focus-ring data-invalid:data-focus-visible:outline-border-negative',
       // Two attributes, so they outrank the single-attribute checked fill.
       'data-disabled:bg-bg-disabled data-disabled:data-[state=checked]:bg-bg-disabled',
     ],
     thumb: [
       'rounded-full bg-bg-surface shadow-sm',
-      'transition-transform duration-150 motion-reduce:transition-none',
+      'transition-transform duration-normal',
       'data-[state=checked]:bg-action-primary-fg',
       'data-disabled:bg-fg-disabled data-disabled:shadow-none data-disabled:data-[state=checked]:bg-fg-disabled',
     ],

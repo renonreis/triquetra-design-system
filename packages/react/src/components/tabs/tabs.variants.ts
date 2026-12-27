@@ -7,15 +7,12 @@ export const tabsVariants = tv({
     trigger: [
       'inline-flex shrink-0 items-center justify-center gap-2',
       'font-medium whitespace-nowrap text-fg-muted select-none',
-      'transition-colors duration-150 hover:text-fg-default',
-      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',
+      'transition-colors duration-fast hover:text-fg-default',
+      'focus-visible:focus-ring',
       'data-[selected]:text-fg-default',
       'data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled',
     ],
-    content: [
-      'flex-1 rounded-control text-sm leading-normal',
-      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',
-    ],
+    content: 'flex-1 rounded-control text-sm leading-normal focus-visible:focus-ring',
   },
   variants: {
     variant: {

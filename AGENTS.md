@@ -259,8 +259,9 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 ## Component conventions
 
 - Wrap an **Ark UI** primitive when one exists (Field, Dialog, Menu…). Use `ark.<element>` for simple elements. Do not reimplement focus management, keyboard handling or ARIA that Ark already provides.
-- All styling goes through `tv()` in `<name>.variants.ts`. Use **semantic token utilities only**: no hex values, no arbitrary values (`bg-[#…]`, `p-[13px]`), no primitive palette classes. `scripts/class-rules.test.ts` fails on those and on a class that generates no CSS, such as a token name with a typo.
+- All styling goes through `tv()` in `<name>.variants.ts`. Use **semantic token utilities only**: no hex values, no arbitrary values (`bg-[#…]`, `p-[13px]`), no primitive palette classes, no number in `duration-`, `delay-`, `z-` or `outline-`. `scripts/class-rules.test.ts` fails on those and on a class that generates no CSS, such as a token name with a typo.
 - Import `tv` from `src/tv.ts`, never from `tailwind-variants` (ESLint fails): only ours knows the names of the tokens, so a class of the app replaces the one of the component. `tokens/utilities.test.ts` fails when a new token is missing there.
+- **Motion:** a change of color is `duration-fast`, what turns or slides is `duration-normal`, a large surface is `duration-slow`. Don't write `motion-reduce:` or `motion-safe:`: with reduced motion, the tokens are already zero.
 - **Never use `dark:` in components.** Modes switch through tokens, not through class variants.
 - Style Ark state with its data attributes (`data-[disabled]:`, `data-[invalid]:`, `data-[state=open]:`), not with JS-computed class names.
 - Merge user classes through `tv`'s built-in `class`/`className` handling (tailwind-merge). Don't concatenate strings.
@@ -270,8 +271,8 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 - Forward refs, spread remaining props onto the root element, and export prop types (`ButtonProps`).
 - **Document when to use it** in the comment of the exported component, the only copy: Storybook opens the docs page with it and the published types carry it. It starts with what the component is for, then `## When to use` and `## When not to use`, which names the alternative (`` Use `Select` ``: names in code marks become links). Add `## Which variant`, `## Which tone` or `## Which size` when there is a choice, and update the text when you add an option.
 - The comment of a part goes on its key in the exported object (`export const Card = { /** … */ Root }`), never on the inner `const`, which TypeScript leaves out of the types. `scripts/component-docs.test.ts` fails without these texts, and `pnpm test:package` checks them in the tarball.
-- Visible focus is mandatory (`focus-visible:` ring using `color.border.focus`).
-- Overlays (tooltip, popover, menu, select, dialog) follow the _Overlay pattern_ of [spec 0007](docs/specs/0007-tooltip/index.md): `Content` owns `Portal` → `Positioner` → content; `Root` defaults `lazyMount` and `unmountOnExit` to `true`; default positioning merges under the caller's (`{ ...defaults, ...positioning }`); every positioner uses `z-50`; visual stories open with the controlled `open` prop and wait for `data-placement` before the screenshot.
+- Visible focus is mandatory: `focus-visible:focus-ring`. Where the ring has to touch the element, add `focus-visible:outline-offset-0` or `focus-visible:-outline-offset-2`.
+- Overlays (tooltip, popover, menu, select, dialog) follow the _Overlay pattern_ of [spec 0007](docs/specs/0007-tooltip/index.md): `Content` owns `Portal` → `Positioner` → content; `Root` defaults `lazyMount` and `unmountOnExit` to `true`; default positioning merges under the caller's (`{ ...defaults, ...positioning }`); every positioner uses `z-overlay`; visual stories open with the controlled `open` prop and wait for `data-placement` before the screenshot.
 - Names: files `kebab-case`, components `PascalCase`, variants `camelCase`. Named exports only, no default exports (except Storybook meta).
 - Every public export goes through `packages/react/src/index.ts`. Adding a public export is a `minor` changeset. Removing or renaming one is a `major` changeset.
 

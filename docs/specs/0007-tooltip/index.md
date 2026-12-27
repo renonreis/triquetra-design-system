@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-21
 **Status**: Accepted
+**Amended**: 2026-12-27, the layer is the token `z-index.overlay`, and reduced motion is up to the `motion.*` tokens (_Overlay pattern_, items 4 and 6). Before, every positioner wrote `z-50` and each component had to remember `motion-safe:`.
 **Amended**: 2026-12-27, the tooltip fits narrow screens: `fitViewport` in the default positioning, `min-w-0!` on the positioner and the `Narrow` story. Before, a long text went past a 320 px viewport and the page scrolled sideways.
 
 ## Summary
@@ -74,9 +75,9 @@ The rule every floating component follows from now on (Tooltip first; Dialog and
 1. **One part owns the portal.** The part named `Content` renders Ark's `Portal`, then the component's `Positioner`, then Ark's content. Callers never place `Portal` or `Positioner` themselves. The ref and the remaining props go to the content element.
 2. **Mount only while open.** `Root` defaults `lazyMount` and `unmountOnExit` to `true`, so a closed overlay leaves nothing in the DOM. The caller may override both.
 3. **Default positioning, caller wins.** `Root` merges the component's defaults under the caller's object: `positioning={{ ...defaults, ...positioning }}` (Select already does this). Keep Ark's own defaults unless the component needs another: `gutter` 8 (equal to `space.2`), `flip` and `shift` on, `overflowPadding` 8. Pixel numbers here are Ark options, not CSS, so they are not tokens; when a component sets one, it is a multiple of 4 and names the space token it equals in a comment.
-4. **One layer.** Every positioner (and Dialog's backdrop) uses `z-50`. Overlays stack by the order Ark appends their portals to `body`, so a tooltip opened inside a dialog shows above it. A z index token scale waits until two overlay layers really conflict.
+4. **One layer.** Every positioner (and Dialog's backdrop) uses `z-overlay`, from the token `z-index.overlay`. Overlays stack by the order Ark appends their portals to `body`, so a tooltip opened inside a dialog shows above it. A z index token scale waits until two overlay layers really conflict.
 5. **Surfaces.** Menus, popovers and listboxes use the Select surface (`bg-bg-surface`, `border-border-default`, `shadow-md`, `rounded-surface`). Tooltip is the one inverse surface (`bg-bg-inverse`, `text-fg-inverse`, no border, no shadow, `rounded-control`).
-6. **No `dark:` and no enter animation yet.** Modes switch through tokens. Motion for overlays is a follow up (with `motion-safe:` and the `motion.*` tokens) so every overlay gets it at once.
+6. **No `dark:` and no enter animation yet.** Modes switch through tokens. Motion for overlays is a follow up (with the `motion.*` tokens, which are zero with reduced motion) so every overlay gets it at once.
 7. **Stories.** A visual story shows the overlay open with the controlled `open` prop (never `defaultOpen`, which can close on scroll or a stray pointer during the screenshot), and its `play` waits until the content has `data-placement` and its box sits at the gutter distance from the trigger on that side (Floating UI computes the position after the first paint, and until then the positioner sits off screen) before the screenshot. Behavior is proven in a separate story tagged `!visual`.
 8. **Paper.** The open state is drawn statically, the content next to its trigger at the gutter distance, centered on the cross axis, as Ark places it when nothing collides.
 
@@ -220,7 +221,7 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 - No animation: the tooltip appears and disappears at once until the overlay motion follow up.
 - Ark has no hover bridge across the 8 px gap: a pointer that takes longer than `closeDelay` (150 ms) to cross it loses the tooltip. The JSDoc says a caller can raise `closeDelay` (for example to 300 ms) where users need more time.
 - Hoverable content keeps `pointer-events` on, so for the 150 ms close delay it can sit over a control the user wanted to click next.
-- One `z-50` layer: two overlays that are siblings but not nested stack by mount order, which is right today but is not a guarantee.
+- One layer: two overlays that are siblings but not nested stack by mount order, which is right today but is not a guarantee.
 - Touch users never see a tooltip; products must not put needed information in one.
 - A tooltip cannot sit on a disabled button; products that want to explain a disabled action need helper text instead.
 
@@ -232,7 +233,7 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 ## Follow-up
 
 - [ ] Optional `Tooltip.Arrow`, after a token for the arrow size exists (shared with Popover's arrow)
-- [ ] Overlay enter and exit motion with `motion-safe:` and the `motion.*` tokens, for Tooltip, Select and Dialog at once
+- [ ] Overlay enter and exit motion with the `motion.*` tokens, for Tooltip, Select and Dialog at once
 - [ ] A z index token scale, when two overlay layers conflict
 - [ ] `/sync`: copy the _Overlay pattern_ short form into `AGENTS.md`, _Component conventions_
 

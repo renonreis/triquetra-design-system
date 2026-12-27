@@ -7,9 +7,9 @@ import { tv, type VariantProps } from '../../tv.js';
 export const textControlBase = [
   'w-full min-w-0 rounded-control border border-border-strong bg-bg-surface',
   'font-body text-fg-default placeholder:text-fg-muted',
-  'transition-colors duration-150',
+  'transition-colors duration-fast',
   'hover:border-fg-muted',
-  'focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-border-focus',
+  'focus-visible:focus-ring focus-visible:outline-offset-0',
   'aria-invalid:border-border-negative aria-invalid:focus-visible:outline-border-negative',
   'read-only:bg-bg-subtle',
   'disabled:cursor-not-allowed disabled:border-border-default disabled:bg-bg-disabled disabled:text-fg-disabled',

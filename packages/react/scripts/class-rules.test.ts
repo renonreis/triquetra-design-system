@@ -52,6 +52,18 @@ describe('classProblem', () => {
     expect(classProblem(name)).toMatch(/is an arbitrary value/);
   });
 
+  it.each([
+    ['duration-150'],
+    ['hover:duration-75'],
+    ['delay-100'],
+    ['z-50'],
+    ['-z-10'],
+    ['!z-50'],
+    ['focus-visible:outline-2'],
+  ])('rejects %s, a number no token controls', (name) => {
+    expect(classProblem(name)).toMatch(/is a number no token controls/);
+  });
+
   it.each([['bg-blue-500'], ['text-grey-900'], ['hover:border-slate-200/50']])(
     'rejects %s, a palette color',
     (name) => {
@@ -69,6 +81,12 @@ describe('classProblem', () => {
     ['[&>svg]:size-4'],
     ['not-data-placeholder-shown:group-has-data-[part=clear-trigger]/control:pe-12'],
     ['bg-transparent'],
+    ['duration-fast'],
+    ['z-overlay'],
+    ['focus-visible:focus-ring'],
+    ['outline'],
+    ['outline-offset-2'],
+    ['-outline-offset-2'],
   ])('accepts %s', (name) => {
     expect(classProblem(name)).toBeUndefined();
   });

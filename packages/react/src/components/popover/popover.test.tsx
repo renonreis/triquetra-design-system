@@ -303,7 +303,7 @@ describe('Popover', () => {
     for (const [name, ref] of Object.entries(refs)) {
       expect(ref.current).toHaveAttribute('data-extra', name);
     }
-    expect(refs.trigger.current).toHaveClass('mt-2', 'focus-visible:outline-border-focus');
+    expect(refs.trigger.current).toHaveClass('mt-2', 'focus-visible:focus-ring');
     expect(refs.content.current).toHaveClass('w-md', 'bg-bg-surface');
     expect(refs.content.current).not.toHaveClass('w-xs');
     expect(refs.header.current).toHaveClass('pe-0');
@@ -319,9 +319,9 @@ describe('Popover', () => {
 
   it('exposes every slot in popoverVariants (AC-6, AC-10)', () => {
     const styles = popoverVariants();
-    expect(styles.positioner()).toContain('z-50');
+    expect(styles.positioner()).toContain('z-overlay');
     expect(styles.content()).toContain('rounded-surface');
-    expect(styles.trigger()).toContain('focus-visible:outline-2');
+    expect(styles.trigger()).toContain('focus-visible:focus-ring');
   });
 
   it('is modal on request (AC-7)', async () => {
