@@ -27,6 +27,30 @@ test('applies Triquetra styles to components', async ({ page }) => {
   expect(radius).not.toBe('0px');
 });
 
+test('a button rendered as a link reacts to the pointer', async ({ page }) => {
+  // The pseudo-states addon draws this in Storybook; only a real pointer proves it.
+  const link = page.getByRole('link', { name: 'Open the Storybook' });
+  // The color of a token as the browser computes it, to compare with the link's background.
+  const colorOf = (token: string) =>
+    page.evaluate((name) => {
+      const probe = document.createElement('span');
+      probe.style.backgroundColor = `var(${name})`;
+      document.body.append(probe);
+      const { backgroundColor } = getComputedStyle(probe);
+      probe.remove();
+      return backgroundColor;
+    }, `--tq-color-action-secondary-${token}`);
+
+  await expect(link).toHaveCSS('background-color', await colorOf('bg'));
+  await link.hover();
+  await expect(link).toHaveCSS('background-color', await colorOf('bg-hover'));
+  await page.mouse.down();
+  await expect(link).toHaveCSS('background-color', await colorOf('bg-active'));
+  // Release away from the link, so the page does not navigate.
+  await page.mouse.move(0, 0);
+  await page.mouse.up();
+});
+
 test('loads the Geist font shipped by the package', async ({ page }) => {
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready;

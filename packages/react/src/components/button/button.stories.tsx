@@ -95,3 +95,23 @@ export const AsLink: Story = {
     </Button>
   ),
 };
+
+const LinkMatrix = () => (
+  <div className="flex items-center gap-3">
+    {variants.map((variant) => (
+      <Button key={variant} asChild variant={variant}>
+        <a href="https://triquetra.renon.dev">{variant}</a>
+      </Button>
+    ))}
+  </div>
+);
+
+export const LinkHover: Story = {
+  render: () => <LinkMatrix />,
+  parameters: { pseudo: { hover: true } },
+};
+
+export const LinkActive: Story = {
+  render: () => <LinkMatrix />,
+  parameters: { pseudo: { active: true } },
+};
