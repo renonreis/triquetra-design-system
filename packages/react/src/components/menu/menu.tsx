@@ -1,6 +1,6 @@
 import { Menu as ArkMenu, Portal } from '@ark-ui/react';
 import { createContext, forwardRef, useContext } from 'react';
-import { menuVariants } from './menu.variants.js';
+import { menuVariants, type MenuVariants } from './menu.variants.js';
 import { Icon } from '../../icons/icons.js';
 
 type MenuStyles = ReturnType<typeof menuVariants>;
@@ -62,16 +62,22 @@ const Content = forwardRef<HTMLDivElement, MenuContentProps>(function MenuConten
   );
 });
 
-export type MenuItemProps = ArkMenu.ItemProps;
+export interface MenuItemProps extends ArkMenu.ItemProps {
+  /**
+   * `negative` marks an action that destroys something, such as Delete. The label must still name
+   * the action. Defaults to `neutral`.
+   */
+  tone?: MenuVariants['tone'];
+}
 const Item = forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem(
-  { className, onClick, ...props },
+  { tone, className, onClick, ...props },
   ref,
 ) {
   return (
     <ArkMenu.Item
       ref={ref}
       tabIndex={-1}
-      className={useStyles().item({ className })}
+      className={useStyles().item({ tone, className })}
       {...props}
       onClick={(event) => {
         onClick?.(event);
@@ -131,10 +137,17 @@ const Separator = forwardRef<HTMLHRElement, MenuSeparatorProps>(function MenuSep
  * - For one or two actions. Use `Button`: they stay in sight.
  * - To move between views of the same content. Use `Tabs`.
  *
+ * ## Which tone
+ *
+ * - `neutral` (default): almost every action.
+ * - `negative`: an action that destroys something, such as Delete. Color alone is not enough: some
+ *   people do not see it, and screen readers do not announce it. The label must name the action:
+ *   "Delete project", not "Continue".
+ *
  * ## Good to know
  *
  * - The trigger's text names the menu: give it a visible label, or `aria-label` on an icon button.
- * - Put a destructive action last, after a `Menu.Separator`, and confirm it in a `Dialog`.
+ * - Put a `negative` action last, after a `Menu.Separator`, and confirm it in a `Dialog`.
  * - Every `Menu.Item` needs a unique `value`; `onSelect` receives it.
  * - Items that are links take `asChild` around an `a` (pass `navigate` for a client router). A
  *   disabled link keeps its `href` but never navigates.
@@ -164,7 +177,8 @@ export const Menu = {
   /**
    * One action. An `svg` passed as a direct child, before the label, is 16 px; hide it from screen
    * readers (`aria-hidden`). Never a Tab stop (`tabIndex={-1}`), so a link item behaves like any
-   * other item. When `disabled`, a click does nothing, and a link does not navigate.
+   * other item. When `disabled`, a click does nothing, and a link does not navigate. `tone` colors
+   * the label and the icon; a disabled item looks the same in every tone.
    */
   Item,
   /** Groups items under a `Menu.ItemGroupLabel`, which names the group. */

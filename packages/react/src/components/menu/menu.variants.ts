@@ -1,4 +1,4 @@
-import { tv } from '../../tv.js';
+import { tv, type VariantProps } from '../../tv.js';
 
 export const menuVariants = tv({
   slots: {
@@ -21,7 +21,7 @@ export const menuVariants = tv({
     ],
     item: [
       'flex min-h-8 cursor-pointer items-center gap-2 rounded-control px-2 py-1',
-      'text-sm leading-normal font-regular text-fg-default select-none',
+      'text-sm leading-normal font-regular select-none',
       // An icon passed as a direct child is 16 px and keeps its size next to the label.
       '[&>svg]:size-4 [&>svg]:shrink-0',
       'data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-highlighted:bg-bg-subtle',
@@ -31,4 +31,15 @@ export const menuVariants = tv({
     // `-mx-1` runs the line from border to border across the list's 4 px inset.
     separator: '-mx-1 h-px shrink-0 border-0 bg-border-default',
   },
+  variants: {
+    // Of one item, not of the menu. An icon draws in the text color, and `data-disabled:` wins over
+    // both tones.
+    tone: {
+      neutral: { item: 'text-fg-default' },
+      negative: { item: 'text-status-negative-fg' },
+    },
+  },
+  defaultVariants: { tone: 'neutral' },
 });
+
+export type MenuVariants = VariantProps<typeof menuVariants>;

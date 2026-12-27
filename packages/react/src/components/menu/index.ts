@@ -9,4 +9,4 @@ export {
   type MenuSeparatorProps,
   type MenuTriggerProps,
 } from './menu.js';
-export { menuVariants } from './menu.variants.js';
+export { menuVariants, type MenuVariants } from './menu.variants.js';

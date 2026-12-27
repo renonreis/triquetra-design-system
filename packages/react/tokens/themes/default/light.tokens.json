@@ -306,10 +306,13 @@
         },
         "fg": {
           "$value": "{brand.color.negative.700}",
-          "$description": "Error text and icons, on status.negative.bg or directly on the page and cards.",
+          "$description": "Error text and icons, on status.negative.bg or directly on the page and cards, and destructive menu items.",
           "$extensions": {
             "dev.renon.triquetra": {
-              "contrast": { "min": 4.5, "on": ["status.negative.bg", "bg.canvas", "bg.surface"] }
+              "contrast": {
+                "min": 4.5,
+                "on": ["status.negative.bg", "bg.canvas", "bg.surface", "bg.subtle"]
+              }
             }
           }
         },
