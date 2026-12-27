@@ -4,7 +4,7 @@ import { Button } from '../button/index.js';
 import { Field } from '../field/index.js';
 import { Dialog, type DialogRootProps } from './dialog.js';
 
-const Example = (props: DialogRootProps) => (
+const example = (props: DialogRootProps) => (
   <Dialog.Root {...props}>
     <Dialog.Trigger asChild>
       <Button>Delete project</Button>
@@ -33,7 +33,7 @@ const meta = {
   tags: ['autodocs', 'visual'],
   args: { size: 'md' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
-  render: (args) => <Example {...args} />,
+  render: example,
 } satisfies Meta<typeof Dialog.Root>;
 
 export default meta;

@@ -11,7 +11,7 @@ const OPTIONS = [
   ['sms', 'Text message'],
 ] as const;
 
-function Options({ disabled = [] }: { disabled?: string[] }) {
+function options({ disabled = [] }: { disabled?: string[] } = {}) {
   return OPTIONS.map(([value, label]) => (
     <RadioGroup.Item key={value} value={value} disabled={disabled.includes(value)}>
       <RadioGroup.ItemControl />
@@ -20,11 +20,11 @@ function Options({ disabled = [] }: { disabled?: string[] }) {
   ));
 }
 
-function Group({ label = 'Contact method', ...props }: RadioGroupRootProps & { label?: string }) {
+function group({ label = 'Contact method', ...props }: RadioGroupRootProps & { label?: string }) {
   return (
     <RadioGroup.Root {...props}>
       <RadioGroup.Label>{label}</RadioGroup.Label>
-      <Options />
+      {options()}
     </RadioGroup.Root>
   );
 }
@@ -46,7 +46,7 @@ const meta = {
     size: { control: 'inline-radio', options: sizes },
     orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
   },
-  render: (args) => <Group {...args} />,
+  render: group,
 } satisfies Meta<typeof RadioGroup.Root>;
 
 export default meta;
@@ -67,16 +67,27 @@ export const Checked: Story = { args: { defaultValue: 'email' } };
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-6">
-      {sizes.map((size) => (
-        <Group
-          key={size}
-          {...args}
-          size={size}
-          name={`contact-${size}`}
-          defaultValue="email"
-          label={`Contact method (${size})`}
-        />
-      ))}
+      {group({
+        ...args,
+        size: 'sm',
+        name: 'contact-sm',
+        defaultValue: 'email',
+        label: 'Contact method (sm)',
+      })}
+      {group({
+        ...args,
+        size: 'md',
+        name: 'contact-md',
+        defaultValue: 'email',
+        label: 'Contact method (md)',
+      })}
+      {group({
+        ...args,
+        size: 'lg',
+        name: 'contact-lg',
+        defaultValue: 'email',
+        label: 'Contact method (lg)',
+      })}
     </div>
   ),
 };
@@ -112,7 +123,7 @@ export const DisabledItem: Story = {
   render: (args) => (
     <RadioGroup.Root {...args}>
       <RadioGroup.Label>Contact method</RadioGroup.Label>
-      <Options disabled={['sms']} />
+      {options({ disabled: ['sms'] })}
     </RadioGroup.Root>
   ),
 };
@@ -122,7 +133,7 @@ export const InForm: Story = {
   args: { required: true, invalid: true },
   render: (args) => (
     <form className="flex flex-col gap-2">
-      <Group {...args} aria-describedby="contact-error" />
+      {group({ ...args, 'aria-describedby': 'contact-error' })}
       <span
         id="contact-error"
         className="text-xs leading-normal font-medium text-status-negative-fg"
@@ -151,7 +162,7 @@ function KeyboardForm(args: RadioGroupRootProps) {
     >
       <RadioGroup.Root {...args}>
         <RadioGroup.Label>Contact method</RadioGroup.Label>
-        <Options disabled={['sms']} />
+        {options({ disabled: ['sms'] })}
       </RadioGroup.Root>
       <Button type="submit">Submit</Button>
       <output aria-label="Submitted value">{submitted ?? ''}</output>
@@ -162,7 +173,7 @@ function KeyboardForm(args: RadioGroupRootProps) {
 export const KeyboardSelection: Story = {
   tags: ['!visual'],
   args: { defaultValue: 'email' },
-  render: (args) => <KeyboardForm {...args} />,
+  render: KeyboardForm,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const radio = (name: string) => canvas.getByRole('radio', { name });
