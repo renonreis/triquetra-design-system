@@ -17,9 +17,11 @@ const withTokens: Decorator = (Story, { globals }) => {
 
 /**
  * Fails a story that ends with an id used twice. axe reports it only when `aria-*` or a label
- * points at the id, but a repeated id also breaks `getElementById`, which Ark UI relies on.
+ * points at the id, but a repeated id also breaks `getElementById`, which Ark UI relies on. A docs
+ * page is left out: it renders many stories at once.
  */
-const checkRepeatedIds = () => {
+const checkRepeatedIds: Preview['afterEach'] = ({ viewMode }) => {
+  if (viewMode === 'docs') return;
   const ids = [...document.querySelectorAll('[id]')].map(({ id }) => id);
   const repeated = new Set(ids.filter((id, index) => ids.indexOf(id) !== index));
   if (repeated.size > 0) throw new Error(`Repeated id in the page: ${[...repeated].join(', ')}`);
