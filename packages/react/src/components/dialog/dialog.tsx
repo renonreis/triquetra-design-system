@@ -1,12 +1,14 @@
 import { Dialog as ArkDialog, Portal } from '@ark-ui/react';
 import { ark, type HTMLArkProps } from '@ark-ui/react/factory';
-import { createContext, forwardRef, useContext } from 'react';
+import { createContext, forwardRef, useContext, useId, useRef, type RefObject } from 'react';
 import { dialogVariants, type DialogVariants } from './dialog.variants.js';
 import { Icon } from '../../icons/icons.js';
 
 type DialogStyles = ReturnType<typeof dialogVariants>;
 const DialogStylesContext = createContext<DialogStyles>(dialogVariants());
 const useStyles = () => useContext(DialogStylesContext);
+
+const PositionerRefContext = createContext<RefObject<HTMLDivElement | null> | null>(null);
 
 export interface DialogRootProps extends ArkDialog.RootProps, DialogVariants {}
 
@@ -15,9 +17,20 @@ export interface DialogRootProps extends ArkDialog.RootProps, DialogVariants {}
  * scroll locking and `aria-modal`. Content is mounted lazily and unmounted on close.
  */
 function Root({ size, lazyMount = true, unmountOnExit = true, ...props }: DialogRootProps) {
+  const positionerRef = useRef<HTMLDivElement>(null);
+  // Ark focuses the close trigger of an alert dialog by its id, which each `CloseTrigger` replaces.
+  const focusCloseTrigger = () =>
+    positionerRef.current?.querySelector<HTMLElement>('[data-part="close-trigger"]') ?? null;
   return (
     <DialogStylesContext.Provider value={dialogVariants({ size })}>
-      <ArkDialog.Root lazyMount={lazyMount} unmountOnExit={unmountOnExit} {...props} />
+      <PositionerRefContext.Provider value={positionerRef}>
+        <ArkDialog.Root
+          lazyMount={lazyMount}
+          unmountOnExit={unmountOnExit}
+          initialFocusEl={props.role === 'alertdialog' ? focusCloseTrigger : undefined}
+          {...props}
+        />
+      </PositionerRefContext.Provider>
     </DialogStylesContext.Provider>
   );
 }
@@ -40,7 +53,7 @@ const Content = forwardRef<HTMLDivElement, DialogContentProps>(function DialogCo
   return (
     <Portal>
       {backdrop ? <ArkDialog.Backdrop className={styles.backdrop()} /> : null}
-      <ArkDialog.Positioner className={styles.positioner()}>
+      <ArkDialog.Positioner ref={useContext(PositionerRefContext)} className={styles.positioner()}>
         <ArkDialog.Content ref={ref} className={styles.content({ className })} {...props} />
       </ArkDialog.Positioner>
     </Portal>
@@ -101,9 +114,11 @@ export type DialogCloseTriggerProps = ArkDialog.CloseTriggerProps;
 const CloseTrigger = forwardRef<HTMLButtonElement, DialogCloseTriggerProps>(
   function DialogCloseTrigger({ className, children, asChild, ...props }, ref) {
     const styles = useStyles();
+    // Ark gives every close trigger of a dialog the same id, and "Cancel" often sits next to the "×".
+    const id = useId();
     if (asChild) {
       return (
-        <ArkDialog.CloseTrigger ref={ref} asChild className={className} {...props}>
+        <ArkDialog.CloseTrigger ref={ref} id={id} asChild className={className} {...props}>
           {children}
         </ArkDialog.CloseTrigger>
       );
@@ -111,6 +126,7 @@ const CloseTrigger = forwardRef<HTMLButtonElement, DialogCloseTriggerProps>(
     return (
       <ArkDialog.CloseTrigger
         ref={ref}
+        id={id}
         aria-label="Close"
         className={styles.closeTrigger({ className })}
         {...props}

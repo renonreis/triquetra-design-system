@@ -55,6 +55,38 @@ export const Open: Story = { args: { defaultOpen: true } };
 export const Small: Story = { args: { defaultOpen: true, size: 'sm' } };
 export const Large: Story = { args: { defaultOpen: true, size: 'lg' } };
 
+/** An alert dialog puts the focus on its first close button, even with a link before it. */
+export const AlertDialog: Story = {
+  args: { defaultOpen: true, role: 'alertdialog' },
+  tags: ['!visual'],
+  render: (args) => (
+    <Dialog.Root {...args}>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Delete project?</Dialog.Title>
+        </Dialog.Header>
+        <Dialog.Body>
+          <a className="text-fg-link underline" href="https://triquetra.renon.dev">
+            See what is removed
+          </a>
+        </Dialog.Body>
+        <Dialog.Footer>
+          <Dialog.CloseTrigger asChild>
+            <Button variant="ghost">Cancel</Button>
+          </Dialog.CloseTrigger>
+          <Button variant="negative">Delete</Button>
+        </Dialog.Footer>
+        <Dialog.CloseTrigger />
+      </Dialog.Content>
+    </Dialog.Root>
+  ),
+  play: async () => {
+    const dialog = await screen.findByRole('alertdialog', { name: 'Delete project?' });
+    const cancel = within(dialog).getByRole('button', { name: 'Cancel' });
+    await waitFor(() => expect(cancel).toHaveFocus());
+  },
+};
+
 export const WithForm: Story = {
   args: { defaultOpen: true },
   render: (args) => (

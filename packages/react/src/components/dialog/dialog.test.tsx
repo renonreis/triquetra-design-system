@@ -80,6 +80,28 @@ describe('Dialog', () => {
     expect(await screen.findByRole('button', { name: 'Close' })).toBeInTheDocument();
   });
 
+  it('gives every close button its own id, and keeps the one you pass', async () => {
+    render(
+      <Dialog.Root defaultOpen>
+        <Dialog.Content>
+          <Dialog.Title>Title</Dialog.Title>
+          <Dialog.CloseTrigger asChild>
+            <Button variant="ghost">Cancel</Button>
+          </Dialog.CloseTrigger>
+          <Dialog.CloseTrigger asChild id="done">
+            <Button>Done</Button>
+          </Dialog.CloseTrigger>
+          <Dialog.CloseTrigger />
+        </Dialog.Content>
+      </Dialog.Root>,
+    );
+    await screen.findByRole('dialog');
+    const ids = ['Cancel', 'Done', 'Close'].map((name) => screen.getByRole('button', { name }).id);
+    expect(ids).not.toContain('');
+    expect(new Set(ids).size).toBe(3);
+    expect(ids[1]).toBe('done');
+  });
+
   it('has no axe violations when open', async () => {
     render(<Example defaultOpen />);
     await screen.findByRole('dialog');
