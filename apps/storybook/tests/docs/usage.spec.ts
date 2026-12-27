@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import ts from 'typescript';
 import {
   componentDocs,
@@ -13,11 +13,62 @@ const { entries } = JSON.parse(readFileSync('storybook-static/index.json', 'utf8
 };
 const pages = Object.values(entries).filter(({ type }) => type === 'docs');
 
+interface Preview {
+  storyRenders: { phase?: string }[];
+  currentRender?: { phase?: string };
+}
+
+/**
+ * Waits until every story of a docs page has finished, then until the page stops changing.
+ *
+ * Not `networkidle`: Playwright can lose track of an idle iframe and wait for it forever, with no
+ * request open. The Dialog page has five iframes.
+ */
+async function storiesSettled(page: Page) {
+  await expect(page.locator('.sbdocs-content')).toBeVisible();
+  await page.waitForFunction(() => {
+    const preview = (view: Window | null) =>
+      (view as { __STORYBOOK_PREVIEW__?: Preview } | null)?.__STORYBOOK_PREVIEW__;
+    // A story that failed is done too: the tests look for its error.
+    const done = (render?: { phase?: string }) =>
+      render?.phase === 'finished' || render?.phase === 'errored';
+
+    const inline = preview(window)?.storyRenders ?? [];
+    const frames = [...document.querySelectorAll<HTMLIFrameElement>('.sb-story iframe')];
+    return (
+      inline.length === document.querySelectorAll('.sb-story').length - frames.length &&
+      inline.every(done) &&
+      frames.every((frame) => done(preview(frame.contentWindow)?.currentRender))
+    );
+  });
+  // A story can still fail or open after it finishes: half a second with no change in the page,
+  // the same window as `networkidle`. Each change starts it again.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        const settle = () => {
+          observer.disconnect();
+          resolve();
+        };
+        let timer = setTimeout(settle, 500);
+        const observer = new MutationObserver(() => {
+          clearTimeout(timer);
+          timer = setTimeout(settle, 500);
+        });
+        observer.observe(document, {
+          attributes: true,
+          characterData: true,
+          childList: true,
+          subtree: true,
+        });
+      }),
+  );
+}
+
 for (const { id, title } of pages) {
   test(`${title} renders its stories`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${id}&viewMode=docs`);
-    await expect(page.locator('.sbdocs-content')).toBeVisible();
-    await page.waitForLoadState('networkidle');
+    await storiesSettled(page);
     // Storybook puts the error of a story in its place, and the page still loads.
     for (const story of await page.locator('.sb-story').all()) {
       await expect(story.locator('> *').first()).toBeAttached();
@@ -33,7 +84,7 @@ for (const { id, title } of pages.filter(({ title }) => title.startsWith('Compon
     const avoid = page.locator('h2', { hasText: /When not to use$/ });
     // Every story has rendered, so one that opens over the page or takes the focus shows up here.
     await expect(page.locator('.sbdocs-preview').last()).toBeVisible();
-    await page.waitForLoadState('networkidle');
+    await storiesSettled(page);
     await expect(use).toBeInViewport();
     await use.click({ trial: true });
 
@@ -65,7 +116,7 @@ for (const { id, title } of pages.filter(({ title }) => title.startsWith('Compon
     await page.goto(`/iframe.html?id=${id}&viewMode=docs`);
     const examples = page.locator('.sb-anchor');
     await expect(examples.last()).toBeVisible();
-    await page.waitForLoadState('networkidle');
+    await storiesSettled(page);
 
     for (const example of await examples.all()) {
       await example.locator('.docblock-code-toggle').click({ force: true });
