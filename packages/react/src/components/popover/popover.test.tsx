@@ -317,6 +317,26 @@ describe('Popover', () => {
     expect(refs.close.current).not.toHaveClass('top-2');
   });
 
+  it('Anchor forwards its ref and props and takes asChild (AC-15)', async () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container } = render(
+      <Popover.Root>
+        <Popover.Anchor asChild ref={ref} data-extra="anchor" className="mt-2">
+          <section>
+            <Popover.Trigger>Open</Popover.Trigger>
+          </section>
+        </Popover.Anchor>
+        <Popover.Content aria-label="Panel">Text</Popover.Content>
+      </Popover.Root>,
+    );
+    expect(ref.current?.tagName).toBe('SECTION');
+    expect(ref.current).toHaveAttribute('data-part', 'anchor');
+    expect(ref.current).toHaveAttribute('data-extra', 'anchor');
+    expect(ref.current).toHaveClass('mt-2');
+    expect(ref.current).toContainElement(screen.getByRole('button', { name: 'Open' }));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it('exposes every slot in popoverVariants (AC-6, AC-10)', () => {
     const styles = popoverVariants();
     expect(styles.positioner()).toContain('z-overlay');

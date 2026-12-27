@@ -122,6 +122,56 @@ export const BodyOnly: Story = {
   play: waitForPlacement('bottom'),
 };
 
+const anchorExample = (props: PopoverRootProps) => (
+  <Popover.Root {...props}>
+    <Popover.Anchor className="w-full max-w-sm">
+      <Field.Root>
+        <Field.Label>Invite by email</Field.Label>
+        <div className="flex gap-2">
+          <Field.Input type="email" />
+          <Popover.Trigger asChild>
+            <Button variant="neutral">Access</Button>
+          </Popover.Trigger>
+        </div>
+        <Field.HelperText>They get a link to join the project.</Field.HelperText>
+      </Field.Root>
+    </Popover.Anchor>
+    <Popover.Content>
+      <Popover.Header>
+        <Popover.Title>Access</Popover.Title>
+        <Popover.Description>People you invite can view this project.</Popover.Description>
+      </Popover.Header>
+      <Popover.Footer>
+        <Button size="sm">Allow editing</Button>
+      </Popover.Footer>
+      <Popover.CloseTrigger />
+    </Popover.Content>
+  </Popover.Root>
+);
+
+/** Waits until the panel sits 8 px under the anchor and centered on it, away from the trigger. */
+const waitForAnchor = () =>
+  waitFor(async () => {
+    const box = (part: string) => {
+      const element = document.querySelector(`[data-scope="popover"][data-part="${part}"]`);
+      if (!element) throw new Error(`Popover ${part} not found`);
+      return element.getBoundingClientRect();
+    };
+    const center = ({ left, width }: DOMRect) => left + width / 2;
+    const [panel, anchor, trigger] = [box('content'), box('anchor'), box('trigger')];
+    await expect(Math.abs(panel.top - anchor.bottom - 8)).toBeLessThanOrEqual(1);
+    await expect(Math.abs(center(panel) - center(anchor))).toBeLessThanOrEqual(1);
+    await expect(panel.top - trigger.bottom).toBeGreaterThan(16);
+    await expect(center(trigger) - center(panel)).toBeGreaterThan(16);
+  });
+
+/** `Popover.Anchor` wraps the whole field, so the panel follows it and not the small button. */
+export const WithAnchor: Story = {
+  args: { open: true },
+  render: anchorExample,
+  play: waitForAnchor,
+};
+
 const closed = () => waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 
 /** Click opens and moves focus in; Escape, the close button and the trigger return focus. */
@@ -147,6 +197,38 @@ export const Interaction: Story = {
     await userEvent.click(trigger);
     await closed();
     await expect(trigger).toHaveFocus();
+  },
+};
+
+/** With an anchor, focus still returns to the trigger; a press on the rest of the field closes. */
+export const AnchorInteraction: Story = {
+  tags: ['!visual'],
+  render: anchorExample,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole('button', { name: 'Access' });
+    const open = async () => {
+      await userEvent.click(trigger);
+      await waitForAnchor();
+      await waitFor(() =>
+        expect(screen.getByRole('button', { name: 'Allow editing' })).toHaveFocus(),
+      );
+    };
+    await open();
+    await userEvent.keyboard('{Escape}');
+    await closed();
+    await waitFor(() => expect(trigger).toHaveFocus());
+
+    await open();
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await closed();
+    await waitFor(() => expect(trigger).toHaveFocus());
+
+    await open();
+    const input = canvas.getByRole('textbox', { name: 'Invite by email' });
+    await userEvent.click(input);
+    await closed();
+    await expect(input).toHaveFocus();
   },
 };
 

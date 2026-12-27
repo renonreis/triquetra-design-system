@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-24
 **Status**: Accepted
+**Amended**: 2026-12-27, `Popover.Anchor` positions the panel from another element ([Anchor](#anchor-2026-12-27)). The text before that section describes the first version, without it.
 
 ## Summary
 
@@ -204,6 +205,23 @@ Spec 0007's _Procedure_ with these changes:
 - `axe` closed and open; every story in light and dark, verifies **AC-11**.
 - Docker compare only run, parity negative control, post pilot recheck and scope audit, verifies **AC-4**, **AC-5**, **AC-10**, **AC-12**, **AC-13**.
 
+## Anchor (2026-12-27)
+
+The panel always opened next to its trigger. When the trigger is a small button inside a field, the panel should follow the whole field. `Popover.Anchor` (`PopoverAnchorProps`) is one more part: Ark's own, a `div` that wraps the element to follow, with no style of its own. It has no slot in `popoverVariants`.
+
+- **AC-15**: With `Popover.Anchor`, the panel opens 8 px from the wrapped element and centered on it, not on the trigger. The part forwards its ref, spreads its props and keeps `asChild`. Without it, nothing changes.
+- **AC-16**: With an anchor, Escape and `CloseTrigger` still return focus to the trigger.
+- **AC-17**: The comments on `Popover` and on the part say when to use it. The part and its type are exported, with a `minor` changeset.
+
+**Stories**: `WithAnchor` (visual, `open`) and `AnchorInteraction` (`!visual`: position after a click, focus, press on the field).
+
+**Decisions**:
+
+- **A press on the anchor, outside the trigger, closes the panel.** It is Ark's default: the anchor only gives the position. Runner up: keep it open, which needs code of our own over Ark's dismissal.
+- **Around `Field.Root`, not on it with `asChild`**: Ark finds the anchor by its `id`, and `Field.Root` gives the `id` it receives to its input, so the panel would follow the input alone. The comment on the part says so.
+- **No Paper artboard**: Paper mirrors the tokens, not the components.
+- **To undo it**: revert the change before a release. After one, removing the part is a `major`.
+
 ## Build plan
 
 Tracer Bullet with design first.
@@ -241,7 +259,7 @@ Tracer Bullet with design first.
 ## Follow-up
 
 - [ ] `Popover.Arrow`, with Tooltip's arrow, after an arrow size token exists
-- [ ] `Popover.Anchor` (position against another element), when a product needs it
+- [x] `Popover.Anchor` (position against another element): [Anchor](#anchor-2026-12-27)
 - [ ] Overlay motion for every overlay (spec 0007)
 - [ ] Check Dialog's `CloseTrigger` against the finding here (label under `asChild`)
 - [x] Check narrow Tooltip widths against the finding here (`min-width: max-content`): it overflowed, fixed in [spec 0007](../0007-tooltip/index.md)

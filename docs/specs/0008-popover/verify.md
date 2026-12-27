@@ -24,7 +24,15 @@ _Steps derived from spec 0008 acceptance criteria. `/check verify` runs these; `
 - [x] Open the parity table [`popover.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0008-popover/parity/popover.md) → every row `match`, negative control DIFF in both modes → AC-13
 - [x] `.changeset/popover.md` → a `minor` entry → AC-14
 
+## Anchor (2026-12-27)
+
+- [x] `pnpm --filter @renonreis/triquetra exec vitest run src/components/popover scripts/component-docs.test.ts` → ref, props, `asChild`, axe and the comments → AC-15, AC-17
+- [x] `pnpm --filter @triquetra/storybook exec vitest run popover` → `WithAnchor` (8 px from the field, centered on it) and `AnchorInteraction` (focus after Escape and "×", a press on the field closes), in light and dark; the stories without an anchor pass unchanged → AC-15, AC-16
+- [x] `pnpm test:package` → the comment on `Popover.Anchor` is in the published types → AC-17
+- [ ] Visual regression in CI → new images for `WithAnchor`, and no other image changed → AC-15
+
 ## Acceptance criteria coverage
 
 - AC-1 to AC-5: Paper run, recorded in `rationale.md` (run ledger summary).
 - AC-6 to AC-14: the steps above. All met.
+- AC-15 to AC-17: _Anchor_, above. The images of `WithAnchor` come from CI.

@@ -31,6 +31,9 @@ const Trigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>(function Popo
   return <ArkPopover.Trigger ref={ref} className={useStyles().trigger({ className })} {...props} />;
 });
 
+export type PopoverAnchorProps = ArkPopover.AnchorProps;
+const Anchor = ArkPopover.Anchor;
+
 export type PopoverContentProps = ArkPopover.ContentProps;
 const Content = forwardRef<HTMLDivElement, PopoverContentProps>(function PopoverContent(
   { className, ...props },
@@ -159,6 +162,8 @@ function CloseIcon() {
  *   keep `Popover.CloseTrigger` last so it is not the first one.
  * - Long text scrolls inside the panel, so give it a focusable element, such as
  *   `Popover.CloseTrigger`.
+ * - The panel opens next to the trigger. To place it next to a larger element, such as the whole
+ *   field around a small button, wrap that element in `Popover.Anchor`.
  */
 export const Popover = {
   /**
@@ -174,6 +179,13 @@ export const Popover = {
    * one trigger, give each a `value`.
    */
   Trigger,
+  /**
+   * Optional. Wraps the element the panel is positioned from, instead of the trigger, which can be
+   * inside it. Focus still returns to the trigger, and a press on the anchor outside the trigger
+   * closes the panel. Renders a `div`. Put it around a `Field.Root`, not on it with `asChild`: Ark
+   * finds the anchor by its `id`, and `Field.Root` gives that `id` to its input.
+   */
+  Anchor,
   /** Positioner and panel, rendered in a portal. */
   Content,
   /** Groups the title and the description. Leaves room for the corner close button. */
