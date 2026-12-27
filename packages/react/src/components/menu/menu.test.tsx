@@ -393,6 +393,63 @@ describe('Menu', () => {
     expect(styles.trigger()).toContain('focus-visible:focus-ring');
   });
 
+  describe('tone of an item', () => {
+    const ToneExample = (props: MenuRootProps) => (
+      <Menu.Root {...props}>
+        <Menu.Trigger>Project</Menu.Trigger>
+        <Menu.Content>
+          <Menu.Item value="rename">Rename</Menu.Item>
+          <Menu.Item value="duplicate" tone="neutral">
+            Duplicate
+          </Menu.Item>
+          <Menu.Separator />
+          <Menu.Item value="leave" tone="negative" disabled>
+            Leave project
+          </Menu.Item>
+          <Menu.Item value="delete" tone="negative" className="min-h-10">
+            <Icon name="close-line" />
+            Delete project
+          </Menu.Item>
+        </Menu.Content>
+      </Menu.Root>
+    );
+
+    it('is neutral by default and colors only the negative items', () => {
+      render(<ToneExample open />);
+      expect(item('Rename')).toHaveClass('text-fg-default');
+      expect(item('Rename').className).toBe(item('Duplicate').className);
+      expect(item('Delete project')).toHaveClass('text-status-negative-fg', 'text-sm', 'min-h-10');
+      expect(item('Delete project')).not.toHaveClass('text-fg-default');
+      expect(item('Delete project')).not.toHaveAttribute('tone');
+    });
+
+    it('keeps the disabled color on a disabled negative item', () => {
+      render(<ToneExample open />);
+      expect(item('Leave project')).toHaveAttribute('data-disabled');
+      expect(item('Leave project')).toHaveClass('data-disabled:text-fg-disabled');
+    });
+
+    it('runs a negative item like any other, and not a disabled one', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      render(<ToneExample onSelect={onSelect} />);
+      await user.click(screen.getByRole('button', { name: 'Project' }));
+      await screen.findByRole('menu');
+      await user.click(item('Leave project'));
+      expect(onSelect).not.toHaveBeenCalled();
+      await user.click(item('Delete project'));
+      expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ value: 'delete' }));
+      await closed();
+    });
+
+    it('has no axe violations', async () => {
+      const { container } = render(<ToneExample open />);
+      const menu = await screen.findByRole('menu');
+      expect(await axe(container)).toHaveNoViolations();
+      expect(await axe(menu)).toHaveNoViolations();
+    });
+  });
+
   it('throws outside Menu.Root, as Ark does (AC-6)', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     expect(() => render(<Menu.Trigger>Open</Menu.Trigger>)).toThrow();

@@ -188,6 +188,74 @@ export const WithIcons: Story = {
   },
 };
 
+const negativeExample = (props: MenuRootProps) => (
+  <Menu.Root {...props}>
+    <Menu.Trigger asChild>
+      <Button variant="neutral">Project</Button>
+    </Menu.Trigger>
+    <Menu.Content>
+      <Menu.Item value="rename">Rename</Menu.Item>
+      <Menu.Item value="archive" disabled>
+        Archive
+      </Menu.Item>
+      <Menu.Separator />
+      <Menu.Item value="remove-members" tone="negative" disabled>
+        <Icon name="subtract-line" />
+        Remove members
+      </Menu.Item>
+      <Menu.Item value="delete" tone="negative">
+        <Icon name="close-line" />
+        Delete project
+      </Menu.Item>
+    </Menu.Content>
+  </Menu.Root>
+);
+
+/** The color of a token as the browser computes it, to compare with an element's. */
+const tokenColor = (token: string) => {
+  const probe = document.createElement('span');
+  probe.style.color = `var(--tq-color-${token})`;
+  document.body.append(probe);
+  const { color } = getComputedStyle(probe);
+  probe.remove();
+  return color;
+};
+
+const expectItemColor = async (name: string, token: string) => {
+  const node = screen.getByRole('menuitem', { name });
+  await expect(getComputedStyle(node).color).toBe(tokenColor(token));
+  const path = node.querySelector('svg path');
+  if (path) await expect(getComputedStyle(path).fill).toBe(tokenColor(token));
+};
+
+/**
+ * `tone="negative"` marks an action that destroys something. Color alone is not enough, so the
+ * label names the action. A disabled item keeps the disabled color.
+ */
+export const Negative: Story = {
+  args: { open: true },
+  render: negativeExample,
+  play: async () => {
+    await pointerOpened();
+    await expectItemColor('Rename', 'fg-default');
+    await expectItemColor('Archive', 'fg-disabled');
+    await expectItemColor('Remove members', 'fg-disabled');
+    await expectItemColor('Delete project', 'status-negative-fg');
+  },
+};
+
+/** The highlight is the same in both tones; the label and the icon keep the negative color. */
+export const NegativeHighlighted: Story = {
+  args: { open: true, defaultHighlightedValue: 'delete' },
+  render: negativeExample,
+  play: async () => {
+    await pointerOpened();
+    await expectItemColor('Delete project', 'status-negative-fg');
+    const item = screen.getByRole('menuitem', { name: 'Delete project' });
+    await expect(getComputedStyle(item).backgroundColor).toBe(tokenColor('bg-subtle'));
+  },
+};
+
 const closed = () => waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
 const highlighted = () => document.querySelector('[data-scope="menu"][data-highlighted]');
 const expectHighlight = (name: string) =>

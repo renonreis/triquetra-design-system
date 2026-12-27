@@ -244,7 +244,7 @@ Tracer Bullet with design first.
 - [ ] Submenus (`Menu.TriggerItem`) and the context menu trigger (`Menu.ContextTrigger`), when a product needs them
 - [x] Trigger chevron (`Menu.Indicator`) and item icons, with the icon set ([spec 0011](../0011-icons-status-emphasis/index.md))
 - [ ] Shortcut text, when a product needs it (`aria-keyshortcuts`, platform symbols; spec 0011 leaves it out)
-- [ ] A destructive item tone (`status.negative` text, its contrast pair on `bg.subtle`)
+- [x] A destructive item tone: `Menu.Item` takes `tone="negative"` (`status.negative.fg` text and icon, its contrast pair on `bg.subtle`; [issue 147](https://github.com/renonreis/triquetra-design-system/issues/147))
 - [ ] `Menu.Arrow` and motion with the shared overlay follow ups (spec 0007)
 - [ ] Parity: compare the start edge offset with a 1 px tolerance, like trigger widths, so a sub-pixel snap of the list is not a `DIFF` (the `groups` deviation in [the parity table](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0009-menu/parity/menu.md#differences))
 
