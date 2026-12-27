@@ -246,6 +246,7 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 - [ ] Actions area (`Alert.Actions`) for one or two buttons under the description
 - [x] Replace the inline icons when the DS gets an icon set (shared with Badge's icon follow up): Remix Icon ([spec 0011](../0011-icons-status-emphasis/index.md), PR A)
 - [x] Solid look, shared with Badge's follow up (`status.<tone>.bg-strong` tokens): shipped as `emphasis="strong"` ([spec 0011](../0011-icons-status-emphasis/index.md))
+- [x] `notice` and `highlight` tones, once the brand has those roles: shipped on 2026-12-26 ([spec 0010](../0010-brand-palette/index.md))
 
 ## Rationale
 
