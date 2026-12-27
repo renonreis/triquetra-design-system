@@ -10,6 +10,7 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { checkContrast, contrastPairs, measure } from './token-contrast.ts';
 import {
   checkDescriptions,
   checkMetadata,
@@ -45,8 +46,14 @@ function file(tokens: Record<string, unknown>, tree: TokenTree = {}): TokenTree 
   return tree;
 }
 
+/** The keys that declare the contrast of a color. */
+const contrast = (declared: unknown) => ({
+  $extensions: { 'dev.renon.triquetra': { contrast: declared } },
+});
+
 /** Checks a file with only the given tokens, with the status roles of the real default theme. */
-const statusRoles = statusRolesIn(readTree(join(ROOT, 'tokens/themes/default/light.tokens.json')));
+const light = readTree(join(ROOT, 'tokens/themes/default/light.tokens.json'));
+const statusRoles = statusRolesIn(light);
 const check = (tokens: Record<string, unknown>, perMode = false) =>
   checkTargets(file(tokens), statusRoles, perMode);
 
@@ -202,6 +209,34 @@ describe('token reach and parity (spec 0001)', () => {
   });
 });
 
+describe('declared contrast (spec 0001)', () => {
+  it('accepts a color with a pair, the background of another one and an exempt one', () => {
+    const tree = file({
+      'color.fg.default': { $value: 1, ...contrast({ min: 4.5, on: ['bg.canvas'] }) },
+      'color.fg.disabled': { $value: 1, ...contrast({ exempt: 'disabled' }) },
+      'color.bg.canvas': 1,
+    });
+    expect(checkContrast(tree)).toEqual([]);
+    expect(contrastPairs(tree)).toEqual([{ fg: 'fg.default', bg: 'bg.canvas', min: 4.5 }]);
+  });
+
+  it.each([undefined, {}, { min: 4.5 }, { on: ['bg.canvas'] }, { min: 4.5, on: 'bg.canvas' }])(
+    'rejects a color that declares %j',
+    (declared) => {
+      expect(checkContrast(file({ 'color.fg.new': { $value: 1, ...contrast(declared) } }))).toEqual(
+        [expect.stringContaining('"color.fg.new" has no contrast pair')],
+      );
+    },
+  );
+
+  it('rejects a background that does not exist', () => {
+    const pair = contrast({ min: 4.5, on: ['bg.card'] });
+    expect(checkContrast(file({ 'color.fg.muted': { $value: 1, ...pair } }))).toEqual([
+      '"color.fg.muted" is read on "bg.card", but there is no "color.bg.card".',
+    ]);
+  });
+});
+
 describe('token build (spec 0001)', () => {
   /** tokens.json: every token of each `brand/theme/mode`. */
   type Values = Record<string, Record<string, { value: unknown } | undefined> | undefined>;
@@ -211,7 +246,7 @@ describe('token build (spec 0001)', () => {
     // A copy of the build inside the package, so it resolves the same node_modules.
     const dir = mkdtempSync(join(ROOT, '.token-rules-'));
     try {
-      for (const f of ['build-tokens.ts', 'paper-tokens.ts', 'token-rules.ts'])
+      for (const f of ['build-tokens.ts', 'paper-tokens.ts', 'token-contrast.ts', 'token-rules.ts'])
         cpSync(join(ROOT, 'scripts', f), join(dir, 'scripts', f));
       cpSync(join(ROOT, 'tokens'), join(dir, 'tokens'), {
         recursive: true,
@@ -309,6 +344,23 @@ describe('token build (spec 0001)', () => {
       { 'default/dark': { 'color.fg.default': { $description: 'Text.' } } },
       `"color.fg.default" does not have the same $description in ${themes('default/light')} and ${themes('default/dark')}.`,
     ],
+    [
+      'a color with no contrast pair',
+      inBothModes('default', { 'color.fg.default': contrast(undefined) }),
+      `${themes('default/light')}: "color.fg.default" has no contrast pair.`,
+    ],
+    [
+      'a color on a background that does not exist',
+      inBothModes('default', { 'color.fg.default': contrast({ min: 4.5, on: ['bg.card'] }) }),
+      '"color.fg.default" is read on "bg.card", but there is no "color.bg.card".',
+    ],
+    [
+      'a contrast pair only a theme declares, since nobody would measure it',
+      inBothModes('campaign', {
+        'color.fg.muted': { $value: neutral, ...contrast({ min: 4.5, on: ['bg.muted'] }) },
+      }),
+      `"color.fg.muted" does not have the same $extensions in ${themes('campaign/light')} and ${themes('default/light')}.`,
+    ],
   ])('stops the build on %s', (_, themeFiles, message) => {
     const run = buildWith(themeFiles);
     expect(run.status).toBe(1);
@@ -334,6 +386,34 @@ describe('token build (spec 0001)', () => {
       `"brand.color.primary.600" has the $type "color" in ${triquetra} but "dimension" in ${acme}.`,
     ])
       expect(run.stderr).toContain(message);
+  });
+
+  // The build lets these through: tokens/contrast.test.ts measures the pairs, as here.
+  it.each([
+    [
+      'a color below the minimum',
+      { 'default/light': { 'color.fg.muted': alias('brand.color.neutral.400') } },
+      'triquetra/default/light',
+      ['fg.muted on bg.canvas', 'fg.muted on bg.surface', 'fg.muted on bg.subtle'],
+    ],
+    [
+      'a background that gets too close to its text',
+      { 'default/light': { 'color.bg.muted': alias('brand.color.neutral.700') } },
+      'triquetra/default/light',
+      ['fg.default on bg.muted'],
+    ],
+    [
+      'a color another theme changes, by the pairs of the default theme',
+      inBothModes('campaign', { 'color.fg.default': alias('brand.color.neutral.500') }),
+      'triquetra/campaign/light',
+      ['bg.canvas', 'bg.surface', 'bg.subtle', 'bg.muted'].map((bg) => `fg.default on ${bg}`),
+    ],
+  ])('finds %s', (_, themeFiles, name, expected) => {
+    const run = buildWith(themeFiles);
+    expect(run.status, run.stderr).toBe(0);
+    const values = run.values[name] ?? {};
+    const failing = contrastPairs(light).filter((pair) => measure(values, pair) < pair.min);
+    expect(failing.map(({ fg, bg }) => `${fg} on ${bg}`)).toEqual(expected);
   });
 
   it('says the same about a token in tokens.json when a theme overrides it', () => {

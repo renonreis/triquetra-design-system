@@ -23,6 +23,7 @@ import StyleDictionary from 'style-dictionary';
 import type { Config, TransformedToken } from 'style-dictionary/types';
 import { formattedVariables, getReferences, usesReferences } from 'style-dictionary/utils';
 import { buildPaperPayload, isCodeOnly, type Layer, type SourceToken } from './paper-tokens.ts';
+import { checkContrast } from './token-contrast.ts';
 import {
   checkDescriptions,
   checkMetadata,
@@ -71,13 +72,16 @@ function readJson(file: string): TokenTree {
   return JSON.parse(readFileSync(file, 'utf8')) as TokenTree;
 }
 
-/** A token file to compare with another one. A file that does not exist holds no token. */
+/** The tokens of a file. A file that does not exist holds none. */
+const readTokens = (file: string): TokenTree => (existsSync(file) ? readJson(file) : {});
+
+/** A token file to compare with another one. */
 const tokenFile = (file: string): TokenFile => ({
   name: relative(ROOT, file),
-  tokens: tokensIn(existsSync(file) ? readJson(file) : {}),
+  tokens: tokensIn(readTokens(file)),
 });
 
-/** Reports what a rule (token-rules.ts) found in one file. */
+/** Reports what a rule found in one file. */
 function report(file: string, found: string[]) {
   for (const error of found) errors.push(`${relative(ROOT, file)}: ${error}`);
 }
@@ -87,9 +91,12 @@ function validate() {
   if (!THEMES.includes(DEFAULT_THEME)) errors.push(`Default theme "${DEFAULT_THEME}" is missing.`);
 
   // The default theme is the complete one, so its status roles are the ones to check in every file.
-  const statusRoles = MODES.map((mode) => themeFile(DEFAULT_THEME, mode))
-    .filter((file) => existsSync(file))
-    .flatMap((file) => statusRolesIn(readJson(file)));
+  const defaultTheme = (layer: 'base' | Mode) => readTokens(themeFile(DEFAULT_THEME, layer));
+  const statusRoles = MODES.flatMap((mode) => statusRolesIn(defaultTheme(mode)));
+
+  // Light is enough: dark declares the same pairs (checkMetadata).
+  const undeclared = checkContrast(defaultTheme('base'), defaultTheme('light'));
+  report(themeFile(DEFAULT_THEME, 'light'), undeclared);
 
   // Every brand defines the same roles as the default brand.
   const reference = tokenFile(brandFile(DEFAULT_BRAND));

@@ -59,7 +59,7 @@
           "type": "string"
         },
         "$deprecated": {
-          "$comment": "true, or what to use instead. Not on a group: Style Dictionary would not pass it to the tokens inside.",
+          "description": "true, or what to use instead. Not on a group: Style Dictionary would not pass it to the tokens inside.",
           "anyOf": [
             {
               "const": true
@@ -71,10 +71,54 @@
           ]
         },
         "$extensions": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "dev.renon.triquetra": {
+              "type": "object",
+              "properties": {
+                "contrast": {
+                  "$ref": "#/$defs/contrast"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
         }
       },
       "additionalProperties": false
+    },
+    "contrast": {
+      "description": "Where a color is read and the WCAG 2.2 AA minimum there (4.5 for text, 3 for control borders and focus), or why it needs none. The paths go without `color.`, and without braces so that Style Dictionary does not read them as aliases.",
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["min", "on"],
+          "properties": {
+            "min": {
+              "enum": [4.5, 3]
+            },
+            "on": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^(?!color\\.)[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["exempt"],
+          "properties": {
+            "exempt": {
+              "enum": ["disabled", "decorative"]
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
     },
     "files": {
       "primitive": {

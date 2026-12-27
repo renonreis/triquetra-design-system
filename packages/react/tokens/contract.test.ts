@@ -75,6 +75,12 @@ describe('token contract (spec 0001)', () => {
   const space = (value: unknown, extra: Tree = {}) => ({
     space: { $type: 'dimension', '4': { $value: value, ...extra } },
   });
+  const color = (extension: Tree) => ({
+    color: {
+      $type: 'color',
+      fg: { $value: '{brand.color.a}', $extensions: { 'dev.renon.triquetra': extension } },
+    },
+  });
 
   it.each([
     ['an unknown $type', { space: { $type: 'size', '4': { $value: 1 } } }, /expected one of/],
@@ -95,8 +101,40 @@ describe('token contract (spec 0001)', () => {
       { space: { ...space('{primitive.space.4}').space, $deprecated: true } },
       /unknown key "\$deprecated"/,
     ],
+    [
+      'a contrast minimum WCAG does not have',
+      color({ contrast: { min: 4, on: ['bg.canvas'] } }),
+      /min: expected one of \[4\.5,3\]/,
+    ],
+    [
+      'a background with its `color.`',
+      color({ contrast: { min: 3, on: ['color.bg.canvas'] } }),
+      /on\[0\]: "color\.bg\.canvas" does not match/,
+    ],
+    [
+      'a background as an alias',
+      color({ contrast: { min: 3, on: ['{color.bg.canvas}'] } }),
+      /on\[0\]: "\{color\.bg\.canvas\}" does not match/,
+    ],
+    ['a pair with no background', color({ contrast: { min: 3, on: [] } }), /on: too few items/],
+    [
+      'an unknown exemption',
+      color({ contrast: { exempt: 'legacy' } }),
+      /exempt: expected one of \["disabled","decorative"\]/,
+    ],
+    [
+      'an exempt color with a pair',
+      color({ contrast: { exempt: 'disabled', min: 3, on: ['bg.canvas'] } }),
+      /unknown key/,
+    ],
+    ['an unknown key of ours', color({ contrats: {} }), /unknown key "contrats"/],
   ])('rejects %s', (_, file, message) => {
     expect(validate('theme', file).join('\n')).toMatch(message);
+  });
+
+  it('accepts anything another tool writes in $extensions', () => {
+    const file = space('{primitive.space.4}', { $extensions: { 'com.example.tool': { id: [1] } } });
+    expect(validate('theme', file)).toEqual([]);
   });
 
   it.each([true, 'Use space.5.'])('accepts $deprecated on a token: %j', (deprecated) => {

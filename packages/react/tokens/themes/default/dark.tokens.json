@@ -25,7 +25,10 @@
       },
       "disabled": {
         "$value": "{brand.color.neutral.800}",
-        "$description": "Disabled controls."
+        "$description": "Disabled controls.",
+        "$extensions": {
+          "dev.renon.triquetra": { "contrast": { "exempt": "disabled" } }
+        }
       },
       "overlay": {
         "$value": {
@@ -33,54 +36,93 @@
           "components": [0, 0, 0],
           "alpha": 0.7
         },
-        "$description": "Backdrop behind modal dialogs."
+        "$description": "Backdrop behind modal dialogs.",
+        "$extensions": {
+          "dev.renon.triquetra": { "contrast": { "exempt": "decorative" } }
+        }
       }
     },
     "fg": {
       "default": {
         "$value": "{brand.color.neutral.0}",
-        "$description": "Primary text and icons."
+        "$description": "Primary text and icons.",
+        "$extensions": {
+          "dev.renon.triquetra": {
+            "contrast": { "min": 4.5, "on": ["bg.canvas", "bg.surface", "bg.subtle", "bg.muted"] }
+          }
+        }
       },
       "muted": {
         "$value": "{brand.color.neutral.200}",
-        "$description": "Secondary text, placeholders, helper text."
+        "$description": "Secondary text, placeholders, helper text.",
+        "$extensions": {
+          "dev.renon.triquetra": {
+            "contrast": { "min": 4.5, "on": ["bg.canvas", "bg.surface", "bg.subtle"] }
+          }
+        }
       },
       "inverse": {
         "$value": "{brand.color.neutral.900}",
-        "$description": "Text on bg.inverse."
+        "$description": "Text on bg.inverse.",
+        "$extensions": {
+          "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["bg.inverse"] } }
+        }
       },
       "disabled": {
         "$value": "{brand.color.neutral.600}",
-        "$description": "Disabled text (exempt from contrast rules)."
+        "$description": "Disabled text (exempt from contrast rules).",
+        "$extensions": {
+          "dev.renon.triquetra": { "contrast": { "exempt": "disabled" } }
+        }
       },
       "link": {
         "$value": "{brand.color.primary.300}",
-        "$description": "Links."
+        "$description": "Links.",
+        "$extensions": {
+          "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["bg.canvas", "bg.surface"] } }
+        }
       }
     },
     "border": {
       "default": {
         "$value": "{brand.color.neutral.700}",
-        "$description": "Decorative dividers and card borders."
+        "$description": "Decorative dividers and card borders.",
+        "$extensions": {
+          "dev.renon.triquetra": { "contrast": { "exempt": "decorative" } }
+        }
       },
       "strong": {
         "$value": "{brand.color.neutral.500}",
-        "$description": "Control borders (3:1 non-text contrast)."
+        "$description": "Control borders (3:1 non-text contrast).",
+        "$extensions": {
+          "dev.renon.triquetra": { "contrast": { "min": 3, "on": ["bg.canvas", "bg.surface"] } }
+        }
       },
       "focus": {
         "$value": "{brand.color.primary.400}",
-        "$description": "Focus rings."
+        "$description": "Focus rings.",
+        "$extensions": {
+          "dev.renon.triquetra": {
+            "contrast": { "min": 3, "on": ["bg.canvas", "bg.surface", "bg.subtle"] }
+          }
+        }
       },
       "negative": {
         "$value": "{brand.color.negative.400}",
-        "$description": "Invalid control borders."
+        "$description": "Invalid control borders.",
+        "$extensions": {
+          "dev.renon.triquetra": { "contrast": { "min": 3, "on": ["bg.canvas", "bg.surface"] } }
+        }
       }
     },
     "action": {
       "primary": {
         "bg": {
           "$value": "{brand.color.primary.400}",
-          "$description": "Main action of a view, checked controls and the selected tab."
+          "$description": "Main action of a view, checked controls and the selected tab.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "min": 3, "on": ["bg.canvas", "bg.surface"] } }
+          }
         },
         "bg-hover": {
           "$value": "{brand.color.primary.300}",
@@ -92,7 +134,15 @@
         },
         "fg": {
           "$value": "{brand.color.neutral.900}",
-          "$description": "Text and icons on every action.primary fill."
+          "$description": "Text and icons on every action.primary fill.",
+          "$extensions": {
+            "dev.renon.triquetra": {
+              "contrast": {
+                "min": 4.5,
+                "on": ["action.primary.bg", "action.primary.bg-hover", "action.primary.bg-active"]
+              }
+            }
+          }
         }
       },
       "secondary": {
@@ -110,7 +160,19 @@
         },
         "fg": {
           "$value": "{brand.color.neutral.900}",
-          "$description": "Text and icons on every action.secondary fill."
+          "$description": "Text and icons on every action.secondary fill.",
+          "$extensions": {
+            "dev.renon.triquetra": {
+              "contrast": {
+                "min": 4.5,
+                "on": [
+                  "action.secondary.bg",
+                  "action.secondary.bg-hover",
+                  "action.secondary.bg-active"
+                ]
+              }
+            }
+          }
         }
       },
       "neutral": {
@@ -128,7 +190,15 @@
         },
         "fg": {
           "$value": "{brand.color.neutral.0}",
-          "$description": "Text and icons on every action.neutral fill."
+          "$description": "Text and icons on every action.neutral fill.",
+          "$extensions": {
+            "dev.renon.triquetra": {
+              "contrast": {
+                "min": 4.5,
+                "on": ["action.neutral.bg", "action.neutral.bg-hover", "action.neutral.bg-active"]
+              }
+            }
+          }
         }
       },
       "negative": {
@@ -146,7 +216,19 @@
         },
         "fg": {
           "$value": "{brand.color.neutral.900}",
-          "$description": "Text and icons on every action.negative fill."
+          "$description": "Text and icons on every action.negative fill.",
+          "$extensions": {
+            "dev.renon.triquetra": {
+              "contrast": {
+                "min": 4.5,
+                "on": [
+                  "action.negative.bg",
+                  "action.negative.bg-hover",
+                  "action.negative.bg-active"
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -158,11 +240,17 @@
         },
         "fg": {
           "$value": "{brand.color.positive.200}",
-          "$description": "Text and icons on status.positive.bg."
+          "$description": "Text and icons on status.positive.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["status.positive.bg"] } }
+          }
         },
         "border": {
           "$value": "{brand.color.positive.700}",
-          "$description": "Decorative edge of status.positive.bg."
+          "$description": "Decorative edge of status.positive.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "exempt": "decorative" } }
+          }
         },
         "bg-strong": {
           "$value": "{brand.color.positive.400}",
@@ -170,7 +258,12 @@
         },
         "fg-on-strong": {
           "$value": "{brand.color.neutral.900}",
-          "$description": "Text and icons on status.positive.bg-strong."
+          "$description": "Text and icons on status.positive.bg-strong.",
+          "$extensions": {
+            "dev.renon.triquetra": {
+              "contrast": { "min": 4.5, "on": ["status.positive.bg-strong"] }
+            }
+          }
         }
       },
       "warning": {
@@ -180,11 +273,17 @@
         },
         "fg": {
           "$value": "{brand.color.warning.200}",
-          "$description": "Text and icons on status.warning.bg."
+          "$description": "Text and icons on status.warning.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["status.warning.bg"] } }
+          }
         },
         "border": {
           "$value": "{brand.color.warning.700}",
-          "$description": "Decorative edge of status.warning.bg."
+          "$description": "Decorative edge of status.warning.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "exempt": "decorative" } }
+          }
         },
         "bg-strong": {
           "$value": "{brand.color.warning.400}",
@@ -192,7 +291,12 @@
         },
         "fg-on-strong": {
           "$value": "{brand.color.neutral.900}",
-          "$description": "Text and icons on status.warning.bg-strong."
+          "$description": "Text and icons on status.warning.bg-strong.",
+          "$extensions": {
+            "dev.renon.triquetra": {
+              "contrast": { "min": 4.5, "on": ["status.warning.bg-strong"] }
+            }
+          }
         }
       },
       "negative": {
@@ -202,11 +306,19 @@
         },
         "fg": {
           "$value": "{brand.color.negative.200}",
-          "$description": "Error text and icons, on status.negative.bg or directly on the page and cards."
+          "$description": "Error text and icons, on status.negative.bg or directly on the page and cards.",
+          "$extensions": {
+            "dev.renon.triquetra": {
+              "contrast": { "min": 4.5, "on": ["status.negative.bg", "bg.canvas", "bg.surface"] }
+            }
+          }
         },
         "border": {
           "$value": "{brand.color.negative.700}",
-          "$description": "Decorative edge of status.negative.bg."
+          "$description": "Decorative edge of status.negative.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "exempt": "decorative" } }
+          }
         },
         "bg-strong": {
           "$value": "{brand.color.negative.400}",
@@ -214,7 +326,12 @@
         },
         "fg-on-strong": {
           "$value": "{brand.color.neutral.900}",
-          "$description": "Text and icons on status.negative.bg-strong."
+          "$description": "Text and icons on status.negative.bg-strong.",
+          "$extensions": {
+            "dev.renon.triquetra": {
+              "contrast": { "min": 4.5, "on": ["status.negative.bg-strong"] }
+            }
+          }
         }
       },
       "informative": {
@@ -224,11 +341,17 @@
         },
         "fg": {
           "$value": "{brand.color.informative.200}",
-          "$description": "Text and icons on status.informative.bg."
+          "$description": "Text and icons on status.informative.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["status.informative.bg"] } }
+          }
         },
         "border": {
           "$value": "{brand.color.informative.700}",
-          "$description": "Decorative edge of status.informative.bg."
+          "$description": "Decorative edge of status.informative.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "exempt": "decorative" } }
+          }
         },
         "bg-strong": {
           "$value": "{brand.color.informative.400}",
@@ -236,7 +359,12 @@
         },
         "fg-on-strong": {
           "$value": "{brand.color.neutral.900}",
-          "$description": "Text and icons on status.informative.bg-strong."
+          "$description": "Text and icons on status.informative.bg-strong.",
+          "$extensions": {
+            "dev.renon.triquetra": {
+              "contrast": { "min": 4.5, "on": ["status.informative.bg-strong"] }
+            }
+          }
         }
       },
       "notice": {
@@ -246,11 +374,17 @@
         },
         "fg": {
           "$value": "{brand.color.notice.200}",
-          "$description": "Text and icons on status.notice.bg."
+          "$description": "Text and icons on status.notice.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["status.notice.bg"] } }
+          }
         },
         "border": {
           "$value": "{brand.color.notice.700}",
-          "$description": "Decorative edge of status.notice.bg."
+          "$description": "Decorative edge of status.notice.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "exempt": "decorative" } }
+          }
         },
         "bg-strong": {
           "$value": "{brand.color.notice.400}",
@@ -258,7 +392,10 @@
         },
         "fg-on-strong": {
           "$value": "{brand.color.neutral.900}",
-          "$description": "Text and icons on status.notice.bg-strong."
+          "$description": "Text and icons on status.notice.bg-strong.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["status.notice.bg-strong"] } }
+          }
         }
       },
       "highlight": {
@@ -268,11 +405,17 @@
         },
         "fg": {
           "$value": "{brand.color.highlight.200}",
-          "$description": "Text and icons on status.highlight.bg."
+          "$description": "Text and icons on status.highlight.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["status.highlight.bg"] } }
+          }
         },
         "border": {
           "$value": "{brand.color.highlight.700}",
-          "$description": "Decorative edge of status.highlight.bg."
+          "$description": "Decorative edge of status.highlight.bg.",
+          "$extensions": {
+            "dev.renon.triquetra": { "contrast": { "exempt": "decorative" } }
+          }
         },
         "bg-strong": {
           "$value": "{brand.color.highlight.400}",
@@ -280,7 +423,12 @@
         },
         "fg-on-strong": {
           "$value": "{brand.color.neutral.900}",
-          "$description": "Text and icons on status.highlight.bg-strong."
+          "$description": "Text and icons on status.highlight.bg-strong.",
+          "$extensions": {
+            "dev.renon.triquetra": {
+              "contrast": { "min": 4.5, "on": ["status.highlight.bg-strong"] }
+            }
+          }
         }
       }
     }
