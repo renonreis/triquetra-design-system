@@ -20,7 +20,7 @@ _Steps derived from spec 0005 acceptance criteria. `/check verify` runs these; `
 - [x] `grep -n "badge" packages/react/src/index.ts` → `export * from './components/badge/index.js'`; `index.ts` of the component exports `Badge`, `BadgeProps`, `badgeVariants` and `BadgeVariants` → AC-6
 - [x] `git diff 1dd5f51 e847bc5 -- packages/react/tokens` → empty: no token and no contrast pair added → AC-8
 - [x] `cat .changeset/badge.md` → a `minor` entry for Badge → AC-12
-- [x] Open `docs/specs/0005-badge/parity/badge.md` → 554 rows all `match`, negative control DIFF in both modes → AC-11
+- [x] Open the parity table [`badge.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0005-badge/parity/badge.md) → 554 rows all `match`, negative control DIFF in both modes → AC-11
 
 ## Value sourcing
 

@@ -61,7 +61,7 @@ No slots, and Switch is not an overlay. The label is a `string` prop, drawn in a
 
 Cells, from the stories and the drawn `Switch` artboard on `Components` (`190-0`, read only):
 
-- **States:** `Default`, `Checked`, `Hover`, `CheckedHover`, `FocusVisible`, `Invalid`, `InvalidFocusVisible`, `Disabled`, `DisabledChecked` and `ReadOnly`. The drawn artboard also has four cells with no story of their own: checked with Tab focus, checked and invalid, checked and invalid with Tab focus, and off and read only. The `Library` draws them too, and the parity measures them on code by keyboard or URL args (see [parity/switch.md](../../0012-paper-components/parity/switch.md)).
+- **States:** `Default`, `Checked`, `Hover`, `CheckedHover`, `FocusVisible`, `Invalid`, `InvalidFocusVisible`, `Disabled`, `DisabledChecked` and `ReadOnly`. The drawn artboard also has four cells with no story of their own: checked with Tab focus, checked and invalid, checked and invalid with Tab focus, and off and read only. The `Library` draws them too, and the parity measures them on code by keyboard or URL args (see [the parity table](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0012-paper-components/parity/switch.md)).
 - **Sizes:** sm, md and lg, off and on.
 - **Examples:** `InField`, the switch with `invalid` and `required` as `Field.Root` passes them.
 - **Copy:** eyebrow "Components / 07", description, section notes, Props rows and captions.

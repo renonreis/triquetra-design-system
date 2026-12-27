@@ -59,7 +59,7 @@ Picks, each with the runner up:
 
 ## Parity
 
-Measured on PR B (AC-12): [`parity/icons-emphasis.md`](parity/icons-emphasis.md), 1230 rows, all `match`, negative control DIFF in both modes. Verification steps: [`verify.md`](verify.md).
+Measured on PR B (AC-12): [`icons-emphasis.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0011-icons-status-emphasis/parity/icons-emphasis.md), 1230 rows, all `match`, negative control DIFF in both modes. Verification steps: [`verify.md`](verify.md).
 
 ## Paper run ledger summary
 

@@ -68,7 +68,7 @@ State precedence was read from the order of the compiled CSS rules in the publis
 ## Findings
 
 - **Cells:** 18 per mode: States (7 rows × placeholder and with value), Sizes (sm, md, lg) and Autoresize.
-  - Five cells per mode are synthesized, as on the drawn `2XD-0`. They are measured on a story page with the DOM value set or cleared (see [parity](../../0012-paper-components/parity/textarea.md)).
+  - Five cells per mode are synthesized, as on the drawn `2XD-0`. They are measured on a story page with the DOM value set or cleared (see [parity](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0012-paper-components/parity/textarea.md)).
   - `InField` and `InFieldInvalid` are not drawn here: their label, required indicator, helper and error are Field parts, which the Field run draws with `Ca6` in its slot. Their controls are measured against the rest and invalid placeholder cells.
 - **Parity:** 708 rows, all `ok`; the negative control gives one DIFF per mode.
 - **`create_artboard` placement:** it ignores `left` and `top` and puts the artboard in "the best empty spot". Both artboards landed at (3040, 3000), the Input column's dark slot. Each was moved to its slot with `update_styles` right after it was created, before any other run wrote there.

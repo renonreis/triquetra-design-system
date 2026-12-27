@@ -70,7 +70,7 @@ A read only review by another model (Gemini 3.8 Flash) found 9 points. You chose
 
 ## Parity tables
 
-Filled during the build (AC-11): [`parity/radio-group.md`](parity/radio-group.md), light and dark, with spec 0002's columns.
+Filled during the build (AC-11): [`radio-group.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0004-radio-group/parity/radio-group.md), light and dark, with spec 0002's columns. 1692 rows, all `match`, negative control DIFF in both modes.
 
 ## Run ledger summary
 

@@ -213,15 +213,15 @@ No component needs an artboard to ship. When the maintainer asks for one, agents
   1. Baseline: pin `main` at a SHA, `tokens:paper:diff` on a fresh `get_tokens` export must exit 0, save `get_basic_info` and `get_jsx` of the existing artboards, and measure the code values in Storybook (computed styles, light and dark).
   2. Show the maintainer the write plan (SHA, baseline, artboard content, state inventory, placement, expected calls) and wait for an explicit OK.
   3. Read the baseline again before the first write; if `main` or Paper changed, start over at step 1.
-  4. Draw a pilot (one light artboard), audit its token bindings, fill its parity table, and wait for the maintainer's review. Read the baseline again before continuing.
-  5. Draw the rest, fill a parity table per component (`rationale.md` of the spec) and resolve every difference: artboard fixed, `code fix` (own PR with a `patch` changeset), or `design change` / `deviation` (maintainer approval plus a follow up).
+  4. Draw a pilot (one light artboard), audit its token bindings, fill its parity table (a working file, never committed), and wait for the maintainer's review. Read the baseline again before continuing.
+  5. Draw the rest, fill a parity table per component the same way and resolve every difference: artboard fixed, `code fix` (own PR with a `patch` changeset), or `design change` / `deviation` (maintainer approval plus a follow up). The result goes in the PR that closes the run, as a summary: how many values were compared, the negative control and each difference with its resolution. Don't paste the full table: most are over GitHub's limit of 65,536 characters.
   6. Scope audit: inventory, `get_jsx` and positions of the existing artboards and `contentHash.tokens` equal the baseline. Then `finish_working_on_nodes` with the run's artboard IDs only (never without IDs).
 - **Stops:** on any tool error, timeout or unclear result, stop writing, reconcile read only against the ledger and report. Deleting the run's nodes is its own approved step, only on roots the ledger proves are the run's. A stopped run restarts at step 1 with a new approval.
 - **Design first** ([spec 0003](docs/specs/0003-textarea/index.md)): a run may also draw a component before its code exists. Then the rules above change in four places, and only there:
   - Scope and gates: a spec the maintainer confirmed and merged is enough (status `Proposed`), in place of an accepted spec.
   - Step 1: the values come from the spec's design values; states shared with an existing component are measured on that component's stories in Storybook, light and dark.
   - Steps 4 and 5: no parity table yet. Before the scope audit in step 6, the maintainer reviews both artboards; any change is drawn, read back and written into the spec.
-  - Parity is measured on the code PR. After the run closes, a difference is fixed in code, or in Paper only under a new approved write plan.
+  - Parity is measured on the code PR, and its summary goes there. After the run closes, a difference is fixed in code, or in Paper only under a new approved write plan.
 - **Never** edit or delete a node the run did not create, write to another page or file, or replay an old plan.
 
 ## Paper components (frozen)

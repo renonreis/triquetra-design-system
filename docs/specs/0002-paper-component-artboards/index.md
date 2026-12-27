@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-20
 **Status**: Accepted
+**Amended**: 2026-12-26, a parity table stays out of the repo, and the PR gets a summary of it (_Where the result goes_). Before, `rationale.md` held the tables.
 
 ## Summary
 
@@ -22,7 +23,7 @@ Checkbox, Switch, Select and Tabs shipped without Paper artboards, so Paper (the
 - **AC-3**: Each light artboard has a sibling named `<Component> · Dark` with the same structure and copy, whose every color reference is a `-dark` token (`var(--tq-color-…-dark)`), including the artboard fill (`--tq-color-bg-canvas-dark`), and whose shadows use the dark literals. The binding audit (AC-4) finds no light color token on a dark artboard and no `-dark` token on a light one.
 - **AC-4**: Binding rules hold on all eight artboards: every color is a semantic `--tq-color-*` token (never a `--tq-brand-*` role, never a literal); "no paint" is `transparent` or `none`, never a color; radius uses `--tq-radius-*`; padding and gap use `--tq-space-*`; font family, size, weight and named line heights use `--tq-font-*`. Literals are allowed only for the values under _Allowed literals_, and each literal equals what Storybook renders. Proof is the binding audit: the authored styles of every node in each artboard (from `get_jsx`, including SVG strokes, text runs and composite values such as box shadows) are checked for token references, and the computed values are checked separately against the parity table.
 - **AC-5**: Writes follow the procedure: the baseline is pinned and rechecked before the first write and after the pilot; the Checkbox light artboard is the pilot, reviewed by the maintainer before anything else is drawn; the run stops on any tool error or ambiguous result. Only `create_artboard`, `write_html`, `update_styles`, `set_text_content`, `duplicate_nodes`, `rename_nodes`, `move_nodes`, `delete_nodes` and `finish_working_on_nodes` are used, each only on node IDs in the run ledger (or, for `write_html` and `create_artboard`, with a parent in the ledger or the page `p-4-0`), checked before every call.
-- **AC-6**: `rationale.md` holds a parity table per component. Each row: story and checkpoint, mode, part, Paper node ID, property, code value (measured in Storybook), Paper value (`get_computed_styles`), result (`match`, `artboard fixed`, `code fix`, `design change`, `deviation`). Values are normalized before comparing (_Normalization_).
+- **AC-6**: Each component is compared in a parity table, and the PR has its summary (_Where the result goes_). Each row: story and checkpoint, mode, part, Paper node ID, property, code value (measured in Storybook), Paper value (`get_computed_styles`), result (`match`, `artboard fixed`, `code fix`, `design change`, `deviation`). Values are normalized before comparing (_Normalization_).
 - **AC-7**: Every non `match` row is resolved. `artboard fixed`: redrawn and read back. `code fix`: its own PR with a `patch` changeset and Docker baselines; the row stays open until that PR merges, then the affected cells are measured again in both modes and the row records the merged SHA and the new readings. `design change` and `deviation`: the maintainer's approval and a tracked follow up (Follow-up or scope item) are recorded in the row. The feature is `done` only when no row is open.
 - **AC-8**: After the run, the scope audit shows that nothing outside the run's nodes changed: the page and artboard inventory (`get_basic_info`) differs only by the eight new artboards; `get_jsx` of `IB-0`, `O0-0` and `R7-0` (structure, text and styles) and their positions equal the before state; and `contentHash.tokens` equals the baseline. The audit cannot see inside the Overview and Foundations pages' artboards beyond their inventory; those are protected by the ledger check in AC-5, and the report says so.
 
@@ -34,7 +35,7 @@ An agent draws the artboards under a narrow, approved write exception; the code 
 
 ## Feature design
 
-**Data model and API surface**: none in code. The artifacts are Paper artboards, the run ledger and the parity tables in `rationale.md`; the only repo changes are `AGENTS.md`, spec 0001's invariant line, the scope, this spec and any `code fix` PRs.
+**Data model and API surface**: none in code. The artifacts are Paper artboards, the run ledger and the parity tables (AC-6); the only repo changes are `AGENTS.md`, spec 0001's invariant line, the scope, this spec and any `code fix` PRs.
 
 ### State inventory (from the stories)
 
@@ -125,6 +126,8 @@ Drawn as an outline when Paper renders outline and offset. Otherwise as box shad
 
 **Normalization**: lengths in px rounded to 0.5; colors compared as OKLCH with each component rounded to 3 decimals and alpha to 2 (the token value from `tokens.json` when the Paper side is a token reference); font family by first family name; shadows layer by layer; `transparent` equals any color at alpha 0.
 
+**Where the result goes**: a parity table is a working file. It stays in the session workspace, like the run ledger, and is never committed. The PR that closes the run (the code PR, when the artboard came first) carries its summary: how many values were compared, the negative control (the value changed and what the comparison reported) and each row that is not `match`, with its resolution (AC-7). The full table doesn't fit there: 19 of the first 28 are over GitHub's limit of 65,536 characters. Those 28 were committed before this rule. They are in the Git history, linked from their specs' `rationale.md`.
+
 ### Artboard content (AC-2)
 
 Fixed in the write plan before any write, from these sources:
@@ -154,7 +157,7 @@ Fixed in the write plan before any write, from these sources:
 3. **Before the first write**, read the baseline again; if `main` moved for these components or tokens, or Paper changed, stop and go back to step 1.
 4. **Pilot.** Draw `Checkbox` light, section by section, with a `get_screenshot` review after each section (the Paper guide checkpoints). Run the binding audit, including a round trip: a token bound value written, read back with `get_jsx`, still a `var(--tq-…)` reference, with no unexpected `ignoredStyles`. Record whether spacing tokens hold on width and height. Fill its parity table. Show the maintainer and wait.
 5. **After pilot approval**, read the baseline again (as step 3). Then draw `Checkbox · Dark`, then Switch, Select and Tabs light, then their dark siblings, then the dark row placement pass.
-6. Fill every parity table; classify and resolve each difference (AC-7).
+6. Fill every parity table; classify and resolve each difference (AC-7). The summary goes in the PR (AC-6).
 7. **Scope audit** (AC-8), then `finish_working_on_nodes` with the run's artboard IDs only (never without IDs, which would release every indicator).
 
 **Run ledger**: every write call's target and every returned node ID with its parent, kept in the session workspace during the run and summarized in `rationale.md` at the end (artboard IDs). Before each call, the agent checks the target is in the ledger (or is `p-4-0` for `create_artboard`).
@@ -206,7 +209,7 @@ Tracer Bullet: the exception first (nothing can be written without it), then one
 4. Baseline recheck, then `Checkbox · Dark` by duplicate and swap; dark and literal audits, satisfies **AC-3**, **AC-4**
 5. Switch, Select, Tabs light, then their dark siblings, then the dark row placement, with their parity tables, satisfies **AC-2**, **AC-3**, **AC-4**, **AC-6**
 6. Resolve every difference: artboard fixes in Paper; code fixes as separate PRs with `patch` changesets and Docker baselines, measured again after merge; design changes and deviations recorded with approval and follow up, satisfies **AC-7**
-7. Scope audit, `finish_working_on_nodes` with the run's IDs, commit the parity tables and ledger summary, tick the scope, satisfies **AC-6**, **AC-8**
+7. Scope audit, `finish_working_on_nodes` with the run's IDs, commit the ledger summary, put the parity summary in the PR, tick the scope, satisfies **AC-6**, **AC-8**
 
 ## Consequences
 

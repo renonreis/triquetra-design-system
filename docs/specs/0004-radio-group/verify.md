@@ -21,7 +21,7 @@ _Steps derived from spec 0004 acceptance criteria. `/check verify` runs these; `
 - [x] `pnpm test:visual:docker` (alone, no other Storybook build running) → all pass, 28 RadioGroup baselines, no other baseline changed → AC-8, AC-10
 - [x] `grep -n "radio-group" packages/react/src/index.ts` and `pnpm test:package` → `RadioGroup`, its five prop types, `radioGroupVariants` and `RadioGroupVariants` are public and the packed tarball type checks → AC-6
 - [x] `ls .changeset` on the release PR, or the published changelog → a `minor` entry for RadioGroup → AC-12
-- [x] Open `docs/specs/0004-radio-group/parity/radio-group.md` → 1692 rows all `match`, negative control DIFF in both modes → AC-11
+- [x] Open the parity table [`radio-group.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0004-radio-group/parity/radio-group.md) → 1692 rows all `match`, negative control DIFF in both modes → AC-11
 
 ## Value sourcing
 

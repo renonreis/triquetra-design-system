@@ -19,7 +19,7 @@ _Steps derived from spec 0006 acceptance criteria. `/check verify` runs these; `
 - [x] `grep -n "alert" packages/react/src/index.ts` → `export * from './components/alert/index.js'`; `index.ts` of the component exports `Alert`, the five part prop types, `alertVariants` and `AlertVariants` → AC-6
 - [x] `git diff origin/main -- packages/react/tokens` → empty: no token and no contrast pair added → AC-8
 - [x] `cat .changeset/alert.md` → a `minor` entry for Alert → AC-12
-- [x] Open `docs/specs/0006-alert/parity/alert.md` → 504 rows all `match`, negative control DIFF in both modes → AC-11
+- [x] Open the parity table [`alert.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0006-alert/parity/alert.md) → 504 rows all `match`, negative control DIFF in both modes → AC-11
 
 ## Value sourcing
 

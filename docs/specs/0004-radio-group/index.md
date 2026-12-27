@@ -27,7 +27,7 @@ Radio Group lets a user pick exactly one option from a short list. It wraps Ark 
 - **AC-8**: Styles follow _Design values_: the control matches Checkbox's control in every shared state (border, background, hover, focus ring, invalid, disabled, read only, checked fill and checked hover) except the round shape; the dot is `action.primary.fg` and shows only when checked; sizes, label and orientation layout as listed. Checkbox's rendering does not change.
 - **AC-9**: `radio-group.stories.tsx` (meta tagged `visual`) has the 14 visual stories and the `KeyboardSelection` interaction story in _Stories_, run in light and dark with the a11y addon in `error` mode. `radio-group.test.tsx` (Vitest, jsdom) covers ref forwarding for every part, prop spreading, size context, names (group and radios), click selection, controlled and uncontrolled value with `onValueChange`, `invalid`, `required`, `disabled` (group and item), `readOnly`, form submission by `name`, and `axe` for default, checked, invalid, disabled, read only, horizontal and `InForm`.
 - **AC-10**: 28 new baselines (14 visual stories × light and dark) are generated in the Playwright Docker image, then `pnpm test:visual:docker` passes in compare only mode with no other baseline changed. The Docker suite never runs while another Storybook build runs (they share `storybook-static`).
-- **AC-11**: `rationale.md` links a parity table (`parity/radio-group.md`, light and dark) for the 14 cells per mode in _Parity_, measured on the code PR's Storybook, with spec 0002's columns and _Normalization_ (OKLCH components rounded half up), plus a read only negative control. Every row is `match` or resolved before the PR merges: fixed in code and measured again in both modes, or `design change` / `deviation` with the maintainer's approval and a follow up.
+- **AC-11**: `rationale.md` links a parity table ([`radio-group.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0004-radio-group/parity/radio-group.md), light and dark) for the 14 cells per mode in _Parity_, measured on the code PR's Storybook, with spec 0002's columns and _Normalization_ (OKLCH components rounded half up), plus a read only negative control. Every row is `match` or resolved before the PR merges: fixed in code and measured again in both modes, or `design change` / `deviation` with the maintainer's approval and a follow up.
 - **AC-12**: The code PR carries a `minor` changeset (new public exports `RadioGroup` and its types and variants).
 
 ## Decision
@@ -216,7 +216,7 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 4. Code PR: `radio-group/` with variants and the five parts, export from `src/index.ts`, satisfies **AC-6**, **AC-7**, **AC-8**
 5. Same PR: stories (14 visual plus `KeyboardSelection`) and tests, satisfies **AC-7**, **AC-9**
 6. Same PR: 28 Docker baselines, then the Docker suite in compare only mode, alone, satisfies **AC-8**, **AC-10**
-7. Same PR: parity table `parity/radio-group.md` with negative control, every row resolved, satisfies **AC-11**
+7. Same PR: parity table [`radio-group.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0004-radio-group/parity/radio-group.md) with negative control, every row resolved, satisfies **AC-11**
 8. Same PR: `minor` changeset; merge when the required checks are green, satisfies **AC-12**
 
 ## Consequences

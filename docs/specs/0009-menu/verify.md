@@ -21,7 +21,7 @@ _Steps derived from spec 0009 acceptance criteria._
 - [x] Menu stories (`vitest run` in `apps/storybook`) → 24 pass (12 stories × light and dark), 3 runs in a row → AC-11
 - [x] CI `Visual regression` (Playwright Docker image) → the 8 Menu baselines taken from its `visual-report` and reviewed, then 306 pass in compare mode, no other baseline changed → AC-10, AC-12
 - [x] `git diff origin/main -- packages/react/tokens` → empty → AC-10
-- [x] `docs/specs/0009-menu/parity/menu.md` → 650 of 652 rows `match`, negative control DIFF in both modes; the 2 `groups` start edge rows (0.5 px sub-pixel snap) accepted as a `deviation` by the maintainer on 2026-12-17 → AC-13
+- [x] Open the parity table [`menu.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0009-menu/parity/menu.md) → 650 of 652 rows `match`, negative control DIFF in both modes; the 2 `groups` start edge rows (0.5 px sub-pixel snap) accepted as a `deviation` by the maintainer on 2026-12-17 → AC-13
 - [x] `.changeset/menu.md` → a `minor` entry → AC-14
 
 ## Acceptance criteria coverage

@@ -78,7 +78,7 @@ The audit read `CaD`'s code, the text from `get_jsx_component`, the same as the 
 
 ## Findings
 
-- **Parity:** [parity/alert.md](../../0012-paper-components/parity/alert.md) has 1008 rows (504 light, 504 dark), all `ok` on the first measurement, so no component rewrite was needed. The negative control (Default border swapped to the tone's bg) reported DIFF on the four border sides in both modes.
+- **Parity:** [the table](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0012-paper-components/parity/alert.md) has 1008 rows (504 light, 504 dark), all `ok` on the first measurement, so no component rewrite was needed. The negative control (Default border swapped to the tone's bg) reported DIFF on the four border sides in both modes.
 - **Placement:** `create_artboard` ignores `left` and `top` and puts a new artboard in the "best empty spot". Both artboards landed at (6080, 3000), which is column 4's dark slot. Each was moved to column 9 right away with `update_styles` (`left`, `top`, `height: fit-content`). For a moment it sat in another run's column; no node of another run was touched.
 - **SVG fill:** Paper drops `fill` on the `<svg>` element but keeps it on the `<path>`. The component sets it on both, and the token reaches the path.
 - **Exports:** a 1x PNG export of `p-4-0` artboards writes to `~/Downloads` with a `(n)` suffix, which parallel runs share. The run hashed each file right after its own export call returned its path. Two baseline exports (`2XD-0`, `TK-0`) timed out on the first try and succeeded on retry. No write failed.

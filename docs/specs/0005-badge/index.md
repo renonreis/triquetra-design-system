@@ -27,7 +27,7 @@ Badge is a small static label for status and counts, such as "Active", "Failed" 
 - **AC-8**: Styles follow _Design values_ for every tone and size, in light and dark. No token is added or changed, and no contrast pair is added: every text and background pair used is already in `contrast.test.ts`.
 - **AC-9**: `badge.stories.tsx` (meta tagged `visual`) has the 7 visual stories in _Stories_, run in light and dark with the a11y addon in `error` mode. `badge.test.tsx` (Vitest, jsdom) covers ref forwarding, prop spreading (`id`, `data-*`, `aria-hidden`), `className` merge, the default tone and size, the static contract of AC-7 (no role, not focusable, accessible text includes the `sr-only` context), and `axe` for 7 cases: each of the five tones at `md`, neutral at `sm`, and the count markup of the `Count` story.
 - **AC-10**: 14 new baselines (7 visual stories × light and dark) are generated in the Playwright Docker image, then `pnpm test:visual:docker` passes in compare only mode with no other baseline changed. The Docker suite never runs while another Storybook build runs (they share `storybook-static`).
-- **AC-11**: `rationale.md` links a parity table (`parity/badge.md`, light and dark) for the 18 badges per mode in the 7 cells of _Parity_ (one row per badge and property), measured on the code PR's Storybook, with spec 0002's columns and _Normalization_ (OKLCH components rounded half up; hue ignored when chroma rounds to 0), plus a read only negative control. Every row is `match` or resolved before the PR merges: fixed in code and measured again in both modes, or `design change` / `deviation` with the maintainer's approval and a follow up.
+- **AC-11**: `rationale.md` links a parity table ([`badge.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0005-badge/parity/badge.md), light and dark) for the 18 badges per mode in the 7 cells of _Parity_ (one row per badge and property), measured on the code PR's Storybook, with spec 0002's columns and _Normalization_ (OKLCH components rounded half up; hue ignored when chroma rounds to 0), plus a read only negative control. Every row is `match` or resolved before the PR merges: fixed in code and measured again in both modes, or `design change` / `deviation` with the maintainer's approval and a follow up.
 - **AC-12**: The code PR carries a `minor` changeset (new public exports `Badge`, `BadgeProps`, `badgeVariants` and `BadgeVariants`).
 
 ## Decision
@@ -192,7 +192,7 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 4. Code PR: `badge/` with variants and the component, export from `src/index.ts`, satisfies **AC-6**, **AC-7**, **AC-8**
 5. Same PR: 7 visual stories and the tests, satisfies **AC-7**, **AC-9**
 6. Same PR: 14 Docker baselines, then the Docker suite in compare only mode, alone, satisfies **AC-8**, **AC-10**
-7. Same PR: scripted parity table `parity/badge.md` with negative control, every row resolved, satisfies **AC-11**
+7. Same PR: scripted parity table [`badge.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0005-badge/parity/badge.md) with negative control, every row resolved, satisfies **AC-11**
 8. Same PR: `minor` changeset; merge when the required checks are green, satisfies **AC-12**
 
 ## Consequences

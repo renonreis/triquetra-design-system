@@ -71,7 +71,7 @@ Not applied: dropping the style context. Tooltip has no variants either and uses
 
 ## Parity tables
 
-[`parity/popover.md`](parity/popover.md): 538 rows, all `match`, negative control DIFF in both modes (AC-13).
+[`popover.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0008-popover/parity/popover.md): 538 rows, all `match`, negative control DIFF in both modes (AC-13).
 
 ## Run ledger summary
 

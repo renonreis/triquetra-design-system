@@ -73,7 +73,7 @@ Cells (8 per mode):
 
 ## Findings
 
-- **Parity:** 774 rows, all `ok`; the negative control gives exactly one DIFF per mode ([parity](../../0012-paper-components/parity/field.md)).
+- **Parity:** 774 rows, all `ok`; the negative control gives exactly one DIFF per mode ([parity](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0012-paper-components/parity/field.md)).
 - **`create_artboard` landed in the column at once.** Both artboards were placed at (10640, 0) and (10640, 3000), with no move needed this time. The light artboard is 1915 px tall, so the dark one stays at y 3000.
 - **A props type with `& { style?: React.CSSProperties }` is refused** by `write_jsx_component` ("Write props inline"). The first call failed and created nothing; the retry without it created `CaS`. `export_jsx_component` adds that `style` intersection on its own, so the saved exports carry it, but the source must not.
 - **The `Validation` story is an interaction story.** Its `play` submits the empty form, then types a valid address, so its screenshot ends valid and focused. The cell draws the state the story is about, submitted and empty (invalid, error shown), and the measurement cleared the value after `play` to reach it. `Default`'s `play` also leaves the input focused; the measurement blurred it, as the Input run did.
