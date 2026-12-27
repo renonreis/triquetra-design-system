@@ -31,7 +31,7 @@ Menu is a list of actions that opens from a button: items, separators, labelled 
 - **AC-10**: Styles follow _Design values_ in light and dark. No token and no contrast pair is added: `fg.default` on `bg.surface` and `bg.subtle`, and `fg.muted` on `bg.surface`, are already tested.
 - **AC-11**: `menu.stories.tsx` (meta tagged `visual`) has the 4 visual and 8 interaction stories in _Stories_, run in light and dark with the a11y addon in `error` mode. `menu.test.tsx` covers the scenarios in _Critical test scenarios_, including `axe` closed and open.
 - **AC-12**: 8 new baselines (4 visual stories × light and dark) from the Playwright Docker image, then `pnpm test:visual:docker` passes in compare only mode with no other baseline changed. The Docker suite runs alone.
-- **AC-13**: `rationale.md` links `parity/menu.md` (4 cells per mode, _Parity_), measured on the code PR's Storybook, plus a read only negative control. Every row is `match` or resolved before the merge.
+- **AC-13**: `rationale.md` links the parity table [`menu.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0009-menu/parity/menu.md) (4 cells per mode, _Parity_), measured on the code PR's Storybook, plus a read only negative control. Every row is `match` or resolved before the merge.
 - **AC-14**: The code PR carries a `minor` changeset.
 
 ## Decision
@@ -246,7 +246,7 @@ Tracer Bullet with design first.
 - [ ] Shortcut text, when a product needs it (`aria-keyshortcuts`, platform symbols; spec 0011 leaves it out)
 - [ ] A destructive item tone (`status.negative` text, its contrast pair on `bg.subtle`)
 - [ ] `Menu.Arrow` and motion with the shared overlay follow ups (spec 0007)
-- [ ] Parity: compare the start edge offset with a 1 px tolerance, like trigger widths, so a sub-pixel snap of the list is not a `DIFF` (the `groups` deviation in [parity/menu.md](parity/menu.md#differences))
+- [ ] Parity: compare the start edge offset with a 1 px tolerance, like trigger widths, so a sub-pixel snap of the list is not a `DIFF` (the `groups` deviation in [the parity table](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0009-menu/parity/menu.md#differences))
 
 ## Rationale
 

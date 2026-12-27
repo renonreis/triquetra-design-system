@@ -29,7 +29,7 @@ The maintainer asked for one component per thread, so each run is one component,
 - **AC-2**: Each run follows `AGENTS.md` _Paper components_ (run) and spec 0012's _Component rules_, with the changes in _Parallel runs_ below. Its gates are: this spec merged; `tokens:paper:diff` on a fresh `get_tokens` export exits 0 at the run's pinned `main` SHA; the standing approval below.
 - **AC-3**: For each component in _Rollout list_: one Paper component named after the namespace export, linked as _Compound parts_ says, plus its part components. Each has a row in [0012's registry](../0012-paper-components/registry.md), and its export is saved in `../0012-paper-components/components/<name>.tsx` (part components in `<name>-<part>.tsx`).
 - **AC-4**: For each component: `Library` artboards `<Component>` and `<Component> · Dark` at the column _Placement_ gives. Every cell is an instance whose look comes only from props and slots, and `get_tree_summary` shows no `[override]` inside an instance.
-- **AC-5**: For each component: a binding audit (spec 0012 AC-5), an API table and a list of its part components in `runs/<name>.md`. A parity table in `../0012-paper-components/parity/<name>.md` covers every story cell in both modes against Storybook at the pinned SHA, with a negative control that reports a DIFF.
+- **AC-5**: For each component: a binding audit (spec 0012 AC-5), an API table and a list of its part components in `runs/<name>.md`. A parity table ([`<name>.md`](https://github.com/renonreis/triquetra-design-system/tree/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0012-paper-components/parity)) covers every story cell in both modes against Storybook at the pinned SHA, with a negative control that reports a DIFF.
 - **AC-6**: For each run: the scope audit of _Parallel runs_ passes, and `finish_working_on_nodes` is called with the run's artboard IDs only.
 - **AC-7**: When every component has its row and artboards, the `Components` page is renamed `Archive · Drawn artboards` and moved after a divider, but only with the maintainer's explicit approval. Nothing is deleted.
 
@@ -141,7 +141,7 @@ These rules change spec 0012's _Procedure_ and `AGENTS.md` (run), and only in th
 - **Code:** a run never changes `packages/` or `apps/`. Paper draws what the code renders. A code bug seen on the way is recorded in `runs/<name>.md` as a follow up.
 - **Repo files:** each run opens its own docs PR (branch `feat/paper-<name>`) with only these files:
   - `docs/specs/0012-paper-components/components/<name>*.tsx` (the exports, unformatted);
-  - `docs/specs/0012-paper-components/parity/<name>.md`;
+  - the parity table, `<name>.md` in [spec 0012's parity folder](https://github.com/renonreis/triquetra-design-system/tree/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0012-paper-components/parity);
   - `docs/specs/0013-paper-catalog-rollout/runs/<name>.md` (the API table, part components, binding audit, overlay or slot notes, findings, rule proposals and ledger summary);
   - its rows in `docs/specs/0012-paper-components/registry.md`.
 

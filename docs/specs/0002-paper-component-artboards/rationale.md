@@ -53,14 +53,14 @@ Filled during the build, one table per component (AC-6), with these columns:
 | Story and checkpoint | Mode | Part | Paper node | Property | Code value | Paper value | Result | Notes (SHA, approval, follow up) |
 | -------------------- | ---- | ---- | ---------- | -------- | ---------- | ----------- | ------ | -------------------------------- |
 
-The full tables are long (6,808 rows), so each component has its own file under [`parity/`](parity/), with a light and a dark section. Summary:
+The full tables are long (6,808 rows), so each component has its own file, with a light and a dark section. They left `main` on 2026-12-26 and [stay in the Git history](https://github.com/renonreis/triquetra-design-system/tree/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0002-paper-component-artboards/parity). Summary:
 
-| Component | Table                                    | Light rows | Dark rows | Result      | Negative control                  |
-| --------- | ---------------------------------------- | ---------- | --------- | ----------- | --------------------------------- |
-| Checkbox  | [parity/checkbox.md](parity/checkbox.md) | 452        | 452       | all `match` | 1 DIFF caught (one token swapped) |
-| Switch    | [parity/switch.md](parity/switch.md)     | 380        | 380       | all `match` | 20 DIFF light, 1 DIFF dark        |
-| Select    | [parity/select.md](parity/select.md)     | 1,065      | 1,065     | all `match` | 4 of 4 caught light, 2 of 2 dark  |
-| Tabs      | [parity/tabs.md](parity/tabs.md)         | 1,507      | 1,507     | all `match` | 77 DIFF light, 46 DIFF dark       |
+| Component | Table                                                                                                                                                                          | Light rows | Dark rows | Result      | Negative control                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------- | ----------- | --------------------------------- |
+| Checkbox  | [checkbox.md](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0002-paper-component-artboards/parity/checkbox.md) | 452        | 452       | all `match` | 1 DIFF caught (one token swapped) |
+| Switch    | [switch.md](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0002-paper-component-artboards/parity/switch.md)     | 380        | 380       | all `match` | 20 DIFF light, 1 DIFF dark        |
+| Select    | [select.md](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0002-paper-component-artboards/parity/select.md)     | 1,065      | 1,065     | all `match` | 4 of 4 caught light, 2 of 2 dark  |
+| Tabs      | [tabs.md](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0002-paper-component-artboards/parity/tabs.md)         | 1,507      | 1,507     | all `match` | 77 DIFF light, 46 DIFF dark       |
 
 Every measured row is `match`. The `/check verify` literal audit (2026-11-20) found one `deviation`, outside the tables because it is layout, not a measured style:
 

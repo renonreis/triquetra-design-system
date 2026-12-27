@@ -29,7 +29,7 @@ Tooltip is a short text hint that appears next to a control when you hover it wi
 - **AC-8**: Styles follow _Design values_ in light and dark. No token is added or changed, and no contrast pair is added: `fg.inverse` on `bg.inverse` is already in `contrast.test.ts`.
 - **AC-9**: `tooltip.stories.tsx` (meta tagged `visual`) has the 5 visual stories and the 1 interaction story in _Stories_, run in light and dark with the a11y addon in `error` mode. `tooltip.test.tsx` (Vitest, jsdom) covers: nothing rendered while closed; keyboard focus opens it with `role="tooltip"` and `aria-describedby`; Escape closes it; hover opens it only after the delay and leaving closes it; `disabled` never opens; the four defaults of AC-6 and a caller override of each; ref forwarding and prop spreading (`id`, `data-*`) on `Trigger` and `Content`; `className` merge on `Trigger` and `Content`; `asChild` on `Trigger` with a `Button`; the content lands in `document.body`, outside the story container; and `axe` for the closed state and the open state.
 - **AC-10**: 10 new baselines (5 visual stories × light and dark) are generated in the Playwright Docker image, then `pnpm test:visual:docker` passes in compare only mode with no other baseline changed. The Docker suite never runs while another Storybook build runs (they share `storybook-static`).
-- **AC-11**: `rationale.md` links a parity table (`parity/tooltip.md`, light and dark) for the 5 cells per mode in _Parity_ (one row per part and property), measured on the code PR's Storybook, with spec 0002's columns and spec 0005's _Normalization_, plus a read only negative control. Every row is `match` or resolved before the PR merges: fixed in code and measured again in both modes, or `design change` / `deviation` with the maintainer's approval and a follow up.
+- **AC-11**: `rationale.md` links a parity table ([`tooltip.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0007-tooltip/parity/tooltip.md), light and dark) for the 5 cells per mode in _Parity_ (one row per part and property), measured on the code PR's Storybook, with spec 0002's columns and spec 0005's _Normalization_, plus a read only negative control. Every row is `match` or resolved before the PR merges: fixed in code and measured again in both modes, or `design change` / `deviation` with the maintainer's approval and a follow up.
 - **AC-12**: The code PR carries a `minor` changeset (new public exports `Tooltip`, the three part prop types and `tooltipVariants`).
 
 ## Decision
@@ -200,7 +200,7 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 4. Code PR: `tooltip/` with variants and the three parts on the _Overlay pattern_, export from `src/index.ts`, satisfies **AC-6**, **AC-7**, **AC-8**
 5. Same PR: 5 visual stories, the interaction story and the tests, satisfies **AC-7**, **AC-9**
 6. Same PR: 10 Docker baselines, then the Docker suite in compare only mode, alone, satisfies **AC-8**, **AC-10**
-7. Same PR: scripted parity table `parity/tooltip.md` with negative control, every row resolved, satisfies **AC-11**
+7. Same PR: scripted parity table [`tooltip.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0007-tooltip/parity/tooltip.md) with negative control, every row resolved, satisfies **AC-11**
 8. Same PR: `minor` changeset; merge when the required checks are green, satisfies **AC-12**
 
 ## Consequences

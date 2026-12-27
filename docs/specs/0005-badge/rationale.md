@@ -70,7 +70,7 @@ A read only review by another model (Gemini 3.8 Flash) found 6 gaps and 3 small 
 
 ## Parity tables
 
-Filled during the build (AC-11): [`parity/badge.md`](parity/badge.md), light and dark, with spec 0002's columns.
+Filled during the build (AC-11): [`badge.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0005-badge/parity/badge.md), light and dark, with spec 0002's columns. 554 rows, all `match`, negative control DIFF in both modes.
 
 ## Run ledger summary
 

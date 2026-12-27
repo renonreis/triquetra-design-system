@@ -79,7 +79,7 @@ Not applied: removing the duplicate focus ring classes under `asChild` (harmless
 
 ## Parity tables
 
-Filled during the build (AC-11): [`parity/tooltip.md`](parity/tooltip.md), light and dark, with spec 0002's columns.
+Filled during the build (AC-11): [`tooltip.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0007-tooltip/parity/tooltip.md), light and dark, with spec 0002's columns. 280 rows, all `match`, negative control DIFF in both modes.
 
 ## Run ledger summary
 

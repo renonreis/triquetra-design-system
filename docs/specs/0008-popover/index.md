@@ -31,7 +31,7 @@ Popover is a floating panel that opens next to a button when you click it and ho
 - **AC-10**: Styles follow _Design values_ in light and dark. No token and no contrast pair is added: `fg.default` and `fg.muted` on `bg.surface` are already tested.
 - **AC-11**: `popover.stories.tsx` (meta tagged `visual`) has the 4 visual and 7 interaction stories in _Stories_, run in light and dark with the a11y addon in `error` mode. `popover.test.tsx` covers the scenarios in _Critical test scenarios_, including `axe` closed and open.
 - **AC-12**: 8 new baselines (4 visual stories × light and dark) from the Playwright Docker image, then `pnpm test:visual:docker` passes in compare only mode with no other baseline changed. The Docker suite runs alone.
-- **AC-13**: `rationale.md` links `parity/popover.md` (4 cells per mode, _Parity_), measured on the code PR's Storybook, plus a read only negative control. Every row is `match` or resolved before the merge.
+- **AC-13**: `rationale.md` links the parity table [`popover.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0008-popover/parity/popover.md) (4 cells per mode, _Parity_), measured on the code PR's Storybook, plus a read only negative control. Every row is `match` or resolved before the merge.
 - **AC-14**: The code PR carries a `minor` changeset.
 
 ## Decision

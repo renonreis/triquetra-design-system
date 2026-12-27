@@ -44,7 +44,7 @@ What was drawn, on both artboards, between `Sizes and count` and `Props`:
 
 ## Findings
 
-- **`WithIcon` cannot be drawn.** `Ca4`'s `children` is a `string`, and it has no slot for the `svg` child that code sizes to 12 px (`sm`) or 16 px (`md`). A cell made only of props and slots can't show it, so the cell was not drawn and has no parity rows. The code values are recorded in [parity/badge.md](../../0012-paper-components/parity/badge.md).
+- **`WithIcon` cannot be drawn.** `Ca4`'s `children` is a `string`, and it has no slot for the `svg` child that code sizes to 12 px (`sm`) or 16 px (`md`). A cell made only of props and slots can't show it, so the cell was not drawn and has no parity rows. The code values are recorded in [the parity table](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0012-paper-components/parity/badge.md).
   - Follow up: a Badge component sync that gives `Ca4` a place for an icon. See the rule proposal below.
 - **The Badge `DocHeader` description is stale.** Both artboards still say "the tone only reinforces it", but the 0.9.0 JSDoc says the tone, `emphasis`, dot and icon reinforce the text. That header existed before this run, so it is outside its ledger.
   - Follow up: update the description in a later run or sync.

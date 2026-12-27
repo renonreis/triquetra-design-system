@@ -72,7 +72,7 @@ A read only review by another model (Gemini 4 Hydrogen on Antigravity; the engin
 
 ## Parity
 
-Measured on the code PR (AC-13): [`parity/menu.md`](parity/menu.md).
+Measured on the code PR (AC-13): [`menu.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0009-menu/parity/menu.md), 652 rows, 650 `match`, 2 `DIFF`, both accepted as a `deviation` (the `groups` start edge offset, [_Differences_](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0009-menu/parity/menu.md#differences)), negative control DIFF in both modes.
 
 ## Run ledger summary
 

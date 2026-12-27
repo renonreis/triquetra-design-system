@@ -82,7 +82,7 @@ Artboard audit:
 
 ## Findings
 
-- **Parity:** 2172 rows (1086 light, 1086 dark) over 28 cells, all `ok`; the negative control reported one DIFF per mode (`parity/select.md`).
+- **Parity:** 2172 rows (1086 light, 1086 dark) over 28 cells, all `ok`; the negative control reported one DIFF per mode ([parity](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0012-paper-components/parity/select.md)).
 - **Precedence read from code, drawn as is:**
   - Hover's border (`enabled:hover:border-fg-muted`) also wins over `data-invalid` and `data-readonly` (two extra probes). An invalid Select under the pointer loses its red border.
   - The placeholder color (`data-placeholder-shown:text-fg-muted`) wins over `disabled:text-fg-disabled`, so a disabled empty Select keeps `fg.muted` placeholder text, while its label and chevron turn `fg.disabled`.

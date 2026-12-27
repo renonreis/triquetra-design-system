@@ -22,7 +22,7 @@ _Steps derived from spec 0003 acceptance criteria. `/check verify` runs these; `
 - [x] `pnpm test:visual:docker` (alone, no other Storybook build running) → 218 passed, 24 Textarea baselines, no other baseline changed → AC-8, AC-11
 - [x] `grep -n "Textarea" packages/react/src/index.ts packages/react/src/components/field/index.ts` and `pnpm test:package` → `Textarea`, `TextareaProps`, `textareaVariants`, `TextareaVariants`, `FieldTextareaProps` are public and the packed tarball type checks → AC-6, AC-7
 - [x] `ls .changeset` on the release PR, or the published changelog → a `minor` entry for Textarea → AC-13
-- [x] Open `docs/specs/0003-textarea/parity/textarea.md` → 632 rows all `match`, negative control DIFF in both modes → AC-12
+- [x] Open the parity table [`textarea.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0003-textarea/parity/textarea.md) → 632 rows all `match`, negative control DIFF in both modes → AC-12
 
 ## Value sourcing
 

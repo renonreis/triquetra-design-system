@@ -28,7 +28,7 @@ Textarea is a multi line text field that looks and behaves like Input and works 
 - **AC-9**: By default the user can drag to resize vertically only, never below the size's minimum height. With `autoresize`, set at mount, the height follows the content as the user types (growing and shrinking, never below the `rows` height), and manual resize is off. Toggling `autoresize` after mount is not supported.
 - **AC-10**: `textarea.stories.tsx` (meta tagged `visual`) has the 12 visual stories and the interaction story in _Stories_, run in light and dark with the a11y addon in `error` mode; browser checks for growth, shrink, minimum height and resize mode run in story `play` functions. `textarea.test.tsx` (Vitest, jsdom) covers prop forwarding, the ref, `rows`, multi line typing and Field wiring (label, helper, error, required, disabled, read only, and every row of the _Invalid truth table_, asserting `aria-invalid` directly), plus `axe` for default, with value, invalid, disabled, read only and inside Field (valid and invalid).
 - **AC-11**: 24 new baselines (12 visual stories × light and dark) are generated in the Playwright Docker image, then `pnpm test:visual:docker` passes in compare only mode with no other baseline changed.
-- **AC-12**: `rationale.md` links a parity table (`parity/textarea.md`, light and dark) for the 20 cells per mode in _Parity_, measured on the code PR's Storybook, with spec 0002's columns and _Normalization_, plus a read only negative control. Every row is `match` or resolved before the PR merges: fixed in code and measured again in both modes, or `design change` / `deviation` with the maintainer's approval and a follow up (a Paper fix needs its own approved write plan).
+- **AC-12**: `rationale.md` links a parity table ([`textarea.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0003-textarea/parity/textarea.md), light and dark) for the 20 cells per mode in _Parity_, measured on the code PR's Storybook, with spec 0002's columns and _Normalization_, plus a read only negative control. Every row is `match` or resolved before the PR merges: fixed in code and measured again in both modes, or `design change` / `deviation` with the maintainer's approval and a follow up (a Paper fix needs its own approved write plan).
 - **AC-13**: The code PR carries a `minor` changeset (new public exports `Textarea` and `Field.Textarea`).
 
 ## Decision
@@ -208,7 +208,7 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 5. Code PR: move Input's base classes into one shared constant (same array, same order), add `textarea/` with variants and component, add `Field.Textarea` and its type export, export from `src/index.ts`, satisfies **AC-6**, **AC-7**, **AC-8**, **AC-9**
 6. Same PR: stories (12 visual plus `AutoresizeGrows`) and tests, satisfies **AC-9**, **AC-10**
 7. Same PR: 24 Docker baselines, then the Docker suite in compare only mode, satisfies **AC-8**, **AC-11**
-8. Same PR: parity table `parity/textarea.md` with negative control, every row resolved, satisfies **AC-12**
+8. Same PR: parity table [`textarea.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0003-textarea/parity/textarea.md) with negative control, every row resolved, satisfies **AC-12**
 9. Same PR: `minor` changeset; merge when the required checks are green, satisfies **AC-13**
 
 ## Consequences

@@ -68,7 +68,7 @@ A read only review by another model (GPT 6.2 Sol) found 16 points. You chose to 
 
 ## Parity tables
 
-Filled during the build (AC-12): [`parity/textarea.md`](parity/textarea.md), light and dark, with spec 0002's columns.
+Filled during the build (AC-12): [`textarea.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0003-textarea/parity/textarea.md), light and dark, with spec 0002's columns. 632 rows, all `match` (316 per mode), negative control DIFF in both modes.
 
 ## Run ledger summary
 

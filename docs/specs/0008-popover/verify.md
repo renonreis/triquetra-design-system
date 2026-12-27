@@ -21,7 +21,7 @@ _Steps derived from spec 0008 acceptance criteria. `/check verify` runs these; `
 - [x] `pnpm test` → every story passes in light and dark with the a11y addon in `error` → AC-11
 - [x] `pnpm test:visual:docker` (alone) → 292 pass, 8 Popover baselines, no other baseline changed → AC-10, AC-12
 - [x] `git diff origin/main -- packages/react/tokens` → empty → AC-10
-- [x] `docs/specs/0008-popover/parity/popover.md` → every row `match`, negative control DIFF in both modes → AC-13
+- [x] Open the parity table [`popover.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0008-popover/parity/popover.md) → every row `match`, negative control DIFF in both modes → AC-13
 - [x] `.changeset/popover.md` → a `minor` entry → AC-14
 
 ## Acceptance criteria coverage

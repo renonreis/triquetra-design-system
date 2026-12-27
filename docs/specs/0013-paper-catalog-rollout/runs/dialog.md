@@ -105,7 +105,7 @@ None. Dialog's parts each appear once per dialog (Header, Title, Description, Bo
   - `set_text_content` on the run's own two captions.
 - **Audits:**
   - `get_tree_summary` (depth 10) of both artboards shows no `[override]`.
-  - [Parity](../../0012-paper-components/parity/dialog.md): 620 rows, all `ok`. The negative control reports one DIFF per mode.
+  - [Parity](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0012-paper-components/parity/dialog.md): 620 rows, all `ok`. The negative control reports one DIFF per mode.
 - **Scope audit at the close:**
   - **`Components` (`p-4-0`):** the 27 artboards were re-exported at 1x, and all 27 sha256 hashes equal the baseline.
   - **Other pages:** inventories and positions are unchanged on `Overview`, `Brand` and `Foundations`.
