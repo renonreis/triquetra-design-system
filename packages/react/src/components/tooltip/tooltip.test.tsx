@@ -171,6 +171,8 @@ describe('Tooltip', () => {
     const styles = tooltipVariants();
     expect(styles.positioner()).toBe('z-50 min-w-0!');
     expect(styles.content()).toContain('bg-bg-inverse');
+    // The brand font: the merge once took `font-regular` for another font and dropped it.
+    expect(styles.content()).toContain('font-body');
     expect(styles.trigger()).toContain('focus-visible:outline-2');
   });
 

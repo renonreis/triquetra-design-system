@@ -52,6 +52,24 @@ export default tseslint.config(
     },
   },
   {
+    // The `tv` of the library does not know our tokens, so a class of the app would not replace ours.
+    files: ['packages/react/src/**'],
+    ignores: ['packages/react/src/tv.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['tailwind-variants', 'tailwind-merge'],
+              message: 'Import `tv` and `VariantProps` from src/tv.ts.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // Storybook meta, tool configs and Next.js route files require default exports.
     files: [
       '**/*.stories.tsx',

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { compile } from 'tailwindcss';
 import { describe, expect, it } from 'vitest';
 import resolved from '../src/styles/generated/tokens.json' with { type: 'json' };
+import { tv } from '../src/tv.js';
 
 /** The utility of each semantic group and the property it sets (the table in AGENTS.md). */
 const UTILITIES: Record<string, [utility: string, property: string]> = {
@@ -22,10 +23,12 @@ const UTILITIES: Record<string, [utility: string, property: string]> = {
 const tokens = Object.keys(resolved['triquetra/default/light']).map((path) => {
   const [group, entry] = Object.entries(UTILITIES).find(([g]) => path.startsWith(`${g}.`)) ?? [];
   if (!group || !entry) throw new Error(`${path}: add its group to UTILITIES.`);
-  const [utility, property] = entry;
+  const [prefix, property] = entry;
   return {
     path,
-    utility: `${utility}-${path.slice(group.length + 1).replaceAll('.', '-')}`,
+    group,
+    prefix,
+    utility: `${prefix}-${path.slice(group.length + 1).replaceAll('.', '-')}`,
     declaration: `${property}: var(--tq-${path.replaceAll('.', '-')});`,
   };
 });
@@ -40,5 +43,16 @@ describe('Tailwind utilities (spec 0001)', () => {
   it.each(tokens)('$path gives $utility', ({ utility, declaration }) => {
     const rule = new RegExp(`^\\.${utility} \\{[^}]*\\}`, 'm').exec(css)?.[0];
     expect(rule).toContain(declaration);
+  });
+});
+
+// The merge drops a class only when it knows that another one sets the same property. With both, the
+// order of the CSS decides, not the app.
+describe('Merge with the classes of the app (src/tv.ts)', () => {
+  it.each(tokens)('replaces $utility', ({ group, prefix, utility }) => {
+    const [other = `${prefix}-10`] = tokens
+      .filter((token) => token.group === group && token.utility !== utility)
+      .map((token) => token.utility);
+    expect(tv({ base: utility })({ class: other })).toBe(other);
   });
 });

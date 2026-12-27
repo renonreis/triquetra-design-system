@@ -1,4 +1,4 @@
-import { tv, type VariantProps } from 'tailwind-variants';
+import { tv, type VariantProps } from '../../tv.js';
 
 /**
  * Classes shared by every text control (Input, Textarea): border, colors, focus ring and the

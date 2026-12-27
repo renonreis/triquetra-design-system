@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants';
+import { tv } from '../../tv.js';
 
 export const fieldVariants = tv({
   slots: {

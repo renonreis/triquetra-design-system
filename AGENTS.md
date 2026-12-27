@@ -115,6 +115,7 @@ packages/
         <name>.stories.tsx        # Storybook stories (run by apps/storybook, also as tests)
         <name>.test.tsx           # behavior + axe tests
         index.ts
+      tv.ts                       # `tv()` that knows the names of our tokens
       styles/
         generated/                # tokens.css, theme.css (Tailwind @theme), tokens.json, fonts.css + fonts/. NEVER edit by hand
         index.css                 # Tailwind entry: imports generated tokens + theme
@@ -257,6 +258,7 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 
 - Wrap an **Ark UI** primitive when one exists (Field, Dialog, Menu…). Use `ark.<element>` for simple elements. Do not reimplement focus management, keyboard handling or ARIA that Ark already provides.
 - All styling goes through `tv()` in `<name>.variants.ts`. Use **semantic token utilities only**: no hex values, no arbitrary values (`bg-[#…]`, `p-[13px]`), no primitive palette classes. `scripts/class-rules.test.ts` fails on those and on a class that generates no CSS, such as a token name with a typo.
+- Import `tv` from `src/tv.ts`, never from `tailwind-variants` (ESLint fails): only ours knows the names of the tokens, so a class of the app replaces the one of the component. `tokens/utilities.test.ts` fails when a new token is missing there.
 - **Never use `dark:` in components.** Modes switch through tokens, not through class variants.
 - Style Ark state with its data attributes (`data-[disabled]:`, `data-[invalid]:`, `data-[state=open]:`), not with JS-computed class names.
 - Merge user classes through `tv`'s built-in `class`/`className` handling (tailwind-merge). Don't concatenate strings.
