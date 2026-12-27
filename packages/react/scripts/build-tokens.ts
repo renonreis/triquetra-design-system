@@ -250,6 +250,9 @@ function paperSources(d: Dictionary, layer: Layer): SourceToken[] {
 const block = (selectors: string[], body: string, extra = '') =>
   `${selectors.join(',\n')} {\n${extra}${body}\n}\n`;
 
+const media = (query: string, css: string) =>
+  `@media (${query}) {\n${css.replace(/^/gm, '  ').trimEnd()}\n}\n`;
+
 // ───────────────────────────── build ─────────────────────────────
 
 async function build() {
@@ -321,12 +324,20 @@ async function build() {
         );
       } else {
         css.push(`/* theme: ${theme} · mode: dark */\n${block(explicit, body, scheme)}`);
-        css.push(
-          `@media (prefers-color-scheme: dark) {\n${block(implicit, body, scheme).replace(/^/gm, '  ').trimEnd()}\n}\n`,
-        );
+        css.push(media('prefers-color-scheme: dark', block(implicit, body, scheme)));
       }
     }
   }
+
+  // With reduced motion, no transition takes time, so no component has to remember it. Last in the
+  // file, to win over the durations of any theme: both selectors weigh the same.
+  const still = [...semanticNames.values()]
+    .filter((token) => token.$type === 'duration')
+    .map((token) => `  --${token.name}: 0ms;`)
+    .join('\n');
+  css.push(
+    `/* reduced motion */\n${media('prefers-reduced-motion: reduce', block([':root', '[data-theme]'], still))}`,
+  );
 
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, 'tokens.css'), css.join('\n'));

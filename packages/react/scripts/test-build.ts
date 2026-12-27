@@ -15,7 +15,7 @@ const FIXTURES = join(import.meta.dirname, '__fixtures__');
 export const BUILD_TIMEOUT = 30_000;
 
 /** tokens.json: every token of each `brand/theme/mode`. */
-type Values = Record<string, Record<string, { value: unknown }>>;
+type Values = Record<string, Record<string, { value: unknown; type: string }>>;
 
 export const readTree = (path: string) => JSON.parse(readFileSync(path, 'utf8')) as TokenTree;
 
@@ -63,12 +63,14 @@ function merge(tree: TokenTree, changes: TokenTree): TokenTree {
 
 /**
  * The build with a second brand, `acme`, and a second theme, `campaign`, so tests can switch both.
- * Two things to keep when you change them:
+ * Three things to keep when you change them:
  *
  * - `acme` sorts before `triquetra`. With a brand after it, tests would pass on a build that writes
  *   the brands in alphabetical order, where the last one wins.
  * - Both change a color and a base token, and `acme` also changes base tokens that `campaign` does
  *   not. The CSS writes each of these cases in a different block.
+ * - `campaign` changes a duration. Without it, tests would pass on a build where a theme takes back
+ *   the time that reduced motion removes.
  */
 export function buildMatrix() {
   const { status, stderr, css, values } = buildCopy((tokens) => {

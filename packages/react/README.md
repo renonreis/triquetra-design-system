@@ -33,6 +33,8 @@ Set `data-mode="light|dark"` (and optionally `data-brand` and `data-theme`) on `
 
 `data-mode` alone also switches the mode of a part of the page; to switch its brand or theme, set the three attributes on the same element, and on every element inside it that sets any of them. Dialog, Menu, Popover, Select and Tooltip open in `body`, so they follow `<html>`, not the part that opens them.
 
+When the system asks for reduced motion, the duration tokens are zero in every theme, so no transition takes time. The spinner of a loading `Button` still turns.
+
 | Entry point                        | Contents                                                                     |
 | ---------------------------------- | ---------------------------------------------------------------------------- |
 | `@renonreis/triquetra`             | Components and their prop types                                              |

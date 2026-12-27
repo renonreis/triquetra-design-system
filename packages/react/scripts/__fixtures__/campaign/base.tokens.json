@@ -3,5 +3,11 @@
   "radius": {
     "$type": "dimension",
     "control": { "$value": "{primitive.radius.full}" }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": { "$value": "{primitive.duration.300}" }
+    }
   }
 }
