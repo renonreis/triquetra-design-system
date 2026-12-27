@@ -235,7 +235,7 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 ## Follow-up
 
 - [ ] Character counter and `maxLength` display for Textarea (out of scope here)
-- [ ] Consider Textarea in `apps/sample` for an SSR smoke check of `autoresize`
+- [x] Consider Textarea in `apps/sample` for an SSR smoke check of `autoresize`: the signup form has an optional "Message" field, covered by the smoke tests
 
 ## Rationale
 

@@ -1,8 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+// Browser errors of the current test, collected from before the page loads.
+let errors: string[];
+
 test.beforeEach(async ({ page }) => {
-  const errors: string[] = [];
+  errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());
@@ -72,6 +75,33 @@ test('validates the email field', async ({ page }) => {
   await email.fill('ada@example.com');
   await page.getByRole('button', { name: 'Subscribe' }).click();
   await expect(page.getByRole('status')).toContainText('ada@example.com');
+});
+
+test('subscribes with an empty message', async ({ page }) => {
+  const message = page.getByRole('textbox', { name: 'Message', exact: true });
+  await expect(message).toHaveValue('');
+  await expect(message).not.toHaveAttribute('required');
+
+  await page.getByRole('textbox', { name: 'Email' }).fill('ada@example.com');
+  await page.getByRole('button', { name: 'Subscribe' }).click();
+  await expect(message).toBeDisabled();
+  await expect(page.getByRole('status')).toContainText('ada@example.com');
+});
+
+test('grows the message field with its content, without browser errors', async ({ page }) => {
+  const message = page.getByRole('textbox', { name: 'Message', exact: true });
+  const heightOf = () => message.evaluate((el) => el.getBoundingClientRect().height);
+  const before = await heightOf();
+
+  await message.click();
+  for (let line = 1; line <= 6; line++) {
+    await page.keyboard.type(`Line ${String(line)}`);
+    await page.keyboard.press('Enter');
+  }
+  await expect(message).toHaveValue(/Line 1\n[^]*Line 6\n/);
+  await expect.poll(heightOf).toBeGreaterThan(before);
+  // Hydration errors, and errors caused by typing, would show up here.
+  expect(errors).toEqual([]);
 });
 
 test('confirms in a dialog and restores focus', async ({ page }) => {

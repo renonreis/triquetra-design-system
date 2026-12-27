@@ -73,6 +73,10 @@ function SignupForm() {
         <Field.HelperText>We only use it to send release notes.</Field.HelperText>
         <Field.ErrorText>Enter a valid email address.</Field.ErrorText>
       </Field.Root>
+      <Field.Root disabled={status === 'submitting'}>
+        <Field.Label>Message</Field.Label>
+        <Field.Textarea name="message" autoresize />
+      </Field.Root>
       <Button type="submit" variant="primary" loading={status === 'submitting'}>
         Subscribe
       </Button>
