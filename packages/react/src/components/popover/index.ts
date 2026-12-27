@@ -1,5 +1,6 @@
 export {
   Popover,
+  type PopoverAnchorProps,
   type PopoverBodyProps,
   type PopoverCloseTriggerProps,
   type PopoverContentProps,
