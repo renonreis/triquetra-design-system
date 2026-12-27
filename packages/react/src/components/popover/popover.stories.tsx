@@ -6,7 +6,7 @@ import { Field } from '../field/index.js';
 import { Select, createListCollection } from '../select/index.js';
 import { Popover, type PopoverRootProps } from './popover.js';
 
-const Example = (props: PopoverRootProps) => (
+const example = (props: PopoverRootProps) => (
   <Popover.Root {...props}>
     <Popover.Trigger asChild>
       <Button variant="neutral">Share</Button>
@@ -55,7 +55,7 @@ const meta = {
       </div>
     ),
   ],
-  render: (args) => <Example {...args} />,
+  render: example,
 } satisfies Meta<typeof Popover.Root>;
 
 export default meta;
@@ -69,7 +69,7 @@ export const Top: Story = {
   play: waitForPlacement('top'),
 };
 
-const FormExample = (props: PopoverRootProps) => (
+const formExample = (props: PopoverRootProps) => (
   <Popover.Root {...props}>
     <Popover.Trigger asChild>
       <Button variant="neutral">Rename</Button>
@@ -98,11 +98,11 @@ const FormExample = (props: PopoverRootProps) => (
 
 export const WithForm: Story = {
   args: { open: true },
-  render: (args) => <FormExample {...args} />,
+  render: formExample,
   play: waitForPlacement('bottom'),
 };
 
-const BodyExample = (props: PopoverRootProps) => (
+const bodyExample = (props: PopoverRootProps) => (
   <Popover.Root {...props}>
     <Popover.Trigger asChild>
       <Button variant="neutral">About quotas</Button>
@@ -118,7 +118,7 @@ const BodyExample = (props: PopoverRootProps) => (
 /** Without a title, `Popover.Content` takes an `aria-label`. */
 export const BodyOnly: Story = {
   args: { open: true },
-  render: (args) => <BodyExample {...args} />,
+  render: bodyExample,
   play: waitForPlacement('bottom'),
 };
 
@@ -153,7 +153,7 @@ export const Interaction: Story = {
 /** With nothing focusable inside, focus moves to the panel itself. */
 export const NoFocusable: Story = {
   tags: ['!visual'],
-  render: (args) => <BodyExample {...args} />,
+  render: bodyExample,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'About quotas' });
     await userEvent.click(trigger);
@@ -170,7 +170,7 @@ export const TabOrder: Story = {
   tags: ['!visual'],
   render: (args) => (
     <div className="flex gap-4">
-      <Example {...args} />
+      {example(args)}
       <Button variant="ghost">Next</Button>
     </div>
   ),
@@ -192,7 +192,7 @@ export const OutsideClick: Story = {
   tags: ['!visual'],
   render: (args) => (
     <div className="flex gap-4">
-      <Example {...args} />
+      {example(args)}
       <Button variant="ghost">Elsewhere</Button>
     </div>
   ),
@@ -273,7 +273,7 @@ export const Nested: Story = {
   },
 };
 
-const LongExample = (props: PopoverRootProps) => (
+const longExample = (props: PopoverRootProps) => (
   <Popover.Root {...props}>
     <Popover.Trigger asChild>
       <Button variant="neutral">Terms</Button>
@@ -295,7 +295,7 @@ const LongExample = (props: PopoverRootProps) => (
 /** A panel taller than the space left stays inside the viewport and scrolls. */
 export const Overflow: Story = {
   tags: ['!visual'],
-  render: (args) => <LongExample {...args} />,
+  render: longExample,
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Terms' }));
     const panel = await screen.findByRole('dialog', { name: 'Terms' });

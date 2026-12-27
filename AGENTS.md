@@ -272,6 +272,7 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 - Each component needs:
   - `*.test.tsx`: behavior with Testing Library (query by role and accessible name, not by test-id or class) plus `expect(await axe(container)).toHaveNoViolations()` for every meaningful state.
   - `*.stories.tsx`: one story per variant and state (default, hover via `pseudo`, disabled, invalid, loading…), rendered in **light and dark** modes. Stories are run as tests and checked with the a11y addon in `error` mode.
+  - The docs page shows the code of each story, and people and agents copy it. Share markup between stories with a plain function (`render: example`, `{example(args)}`), never with a component: the code would show only its name. `apps/storybook/.storybook/story-code.ts` writes that code, and `tests/docs` fails when an example has a syntax error or a component the package does not export.
   - Visual snapshots: Playwright screenshots the stories tagged `visual`.
 - Visual snapshots are OS- and architecture-sensitive. Generate and update them **only in the Playwright Docker image** (`linux/amd64`, the same as CI):
   - `pnpm test:visual:docker` compares against the committed baselines in `apps/storybook/tests/visual/__screenshots__/`.

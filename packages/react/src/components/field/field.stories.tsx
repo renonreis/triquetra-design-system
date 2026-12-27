@@ -60,6 +60,8 @@ export const ReadOnly: Story = { args: { readOnly: true } };
 
 export const Validation: Story = {
   // Interaction story: its play function types, so a screenshot would race it.
+  // The docs page shows this code as it is, with the state.
+  parameters: { docs: { source: { type: 'code' } } },
   render: function Render() {
     const [value, setValue] = useState('');
     const [submitted, setSubmitted] = useState(false);
