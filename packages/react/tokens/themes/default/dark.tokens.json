@@ -42,7 +42,7 @@
         "$description": "Primary text and icons."
       },
       "muted": {
-        "$value": "{brand.color.neutral.200}",
+        "$value": "{brand.color.neutral.300}",
         "$description": "Secondary text, placeholders, helper text."
       },
       "inverse": {
@@ -54,7 +54,7 @@
         "$description": "Disabled text (exempt from contrast rules)."
       },
       "link": {
-        "$value": "{brand.color.primary.300}",
+        "$value": "{brand.color.secondary.300}",
         "$description": "Links."
       }
     },
@@ -68,7 +68,7 @@
         "$description": "Control borders (3:1 non-text contrast)."
       },
       "focus": {
-        "$value": "{brand.color.primary.400}",
+        "$value": "{brand.color.secondary.400}",
         "$description": "Focus rings."
       },
       "negative": {
@@ -79,10 +79,10 @@
     "action": {
       "primary": {
         "bg": {
-          "$value": "{brand.color.primary.400}"
+          "$value": "{brand.color.primary.0}"
         },
         "bg-hover": {
-          "$value": "{brand.color.primary.300}"
+          "$value": "{brand.color.primary.100}"
         },
         "bg-active": {
           "$value": "{brand.color.primary.200}"
