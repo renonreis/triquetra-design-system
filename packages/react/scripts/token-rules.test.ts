@@ -166,7 +166,7 @@ describe('token reach and parity (spec 0001)', () => {
     const light = named('light', { color: { $type: 'color', fg: { $value: 1 } } });
     const dark = ($type?: string) => named('dark', file({ 'color.fg': { $value: 1, $type } }));
     expect(checkTypes(light, dark('color'))).toEqual([]);
-    expect(checkTypes(light, dark())).toEqual([]); // contract.test.ts rejects a token with no $type.
+    expect(checkTypes(light, dark())).toEqual([]); // checkGrammar rejects a token with no $type.
     expect(checkTypes(light, dark('dimension'))).toEqual([
       '"color.fg" has the $type "color" in light but "dimension" in dark.',
     ]);
@@ -241,18 +241,20 @@ describe('token build (spec 0001)', () => {
   /** tokens.json: every token of each `brand/theme/mode`. */
   type Values = Record<string, Record<string, { value: unknown } | undefined> | undefined>;
 
-  /** Runs the real build with tokens set in theme files: `{ 'default/dark': { 'space.4': … } }`. */
-  function buildWith(themeFiles: Record<string, Record<string, unknown>>) {
+  /**
+   * Runs the real build with tokens set in some files, by path from tokens/themes:
+   * `{ 'default/dark': { 'color.fg.muted': … } }`.
+   */
+  function buildWith(files: Record<string, Record<string, unknown>>) {
     // A copy of the build inside the package, so it resolves the same node_modules.
     const dir = mkdtempSync(join(ROOT, '.token-rules-'));
     try {
-      for (const f of ['build-tokens.ts', 'paper-tokens.ts', 'token-contrast.ts', 'token-rules.ts'])
-        cpSync(join(ROOT, 'scripts', f), join(dir, 'scripts', f));
-      cpSync(join(ROOT, 'tokens'), join(dir, 'tokens'), {
-        recursive: true,
-        filter: (path) => !path.endsWith('.test.ts'),
-      });
-      for (const [name, tokens] of Object.entries(themeFiles)) {
+      for (const folder of ['scripts', 'tokens'])
+        cpSync(join(ROOT, folder), join(dir, folder), {
+          recursive: true,
+          filter: (path) => !path.endsWith('.test.ts'),
+        });
+      for (const [name, tokens] of Object.entries(files)) {
         const path = join(dir, `tokens/themes/${name}.tokens.json`);
         mkdirSync(dirname(path), { recursive: true });
         writeFileSync(path, JSON.stringify(file(tokens, existsSync(path) ? readTree(path) : {})));
@@ -267,11 +269,11 @@ describe('token build (spec 0001)', () => {
     }
   }
 
-  /** The same tokens in both mode files of a theme. */
-  const inBothModes = (theme: string, tokens: Record<string, unknown>) => ({
-    [`${theme}/light`]: tokens,
-    [`${theme}/dark`]: tokens,
-  });
+  /** The same colors in both mode files of a theme. */
+  function inBothModes(theme: string, colors: Record<string, unknown>) {
+    const tokens = { color: { $type: 'color' }, ...colors };
+    return { [`${theme}/light`]: tokens, [`${theme}/dark`]: tokens };
+  }
 
   // The first two used to fail only by way of the Paper payload and its tests.
   it.each([
@@ -288,7 +290,18 @@ describe('token build (spec 0001)', () => {
   const themes = (name: string) => `tokens/themes/${name}.tokens.json`;
   const neutral = alias('brand.color.neutral.900');
 
-  it.each<[error: string, themeFiles: Parameters<typeof buildWith>[0], message: string]>([
+  it.each<[error: string, files: Parameters<typeof buildWith>[0], message: string]>([
+    // The next one used to fail only in the Paper payload, before contract.test.ts could run.
+    [
+      'a dimension in em',
+      { '../primitives/dimension': { 'primitive.space.4': { value: 1, unit: 'em' } } },
+      'tokens/primitives/dimension.tokens.json: primitive.space.4.unit: expected one of ["px","rem"], got "em"',
+    ],
+    [
+      'a name out of the pattern',
+      inBothModes('default', { 'color.bg.Card': neutral }),
+      `${themes('default/light')}: $.color.bg: unknown key "Card"`,
+    ],
     [
       'an alias to a token that does not exist',
       { 'default/light': { 'color.fg.default': alias('brand.color.neutral.950') } },
@@ -361,8 +374,8 @@ describe('token build (spec 0001)', () => {
       }),
       `"color.fg.muted" does not have the same $extensions in ${themes('campaign/light')} and ${themes('default/light')}.`,
     ],
-  ])('stops the build on %s', (_, themeFiles, message) => {
-    const run = buildWith(themeFiles);
+  ])('stops the build on %s', (_, files, message) => {
+    const run = buildWith(files);
     expect(run.status).toBe(1);
     expect(run.stderr).toContain(message);
     expect(run.stderr).not.toContain('Paper payload');
@@ -408,8 +421,8 @@ describe('token build (spec 0001)', () => {
       'triquetra/campaign/light',
       ['bg.canvas', 'bg.surface', 'bg.subtle', 'bg.muted'].map((bg) => `fg.default on ${bg}`),
     ],
-  ])('finds %s', (_, themeFiles, name, expected) => {
-    const run = buildWith(themeFiles);
+  ])('finds %s', (_, files, name, expected) => {
+    const run = buildWith(files);
     expect(run.status, run.stderr).toBe(0);
     const values = run.values[name] ?? {};
     const failing = contrastPairs(light).filter((pair) => measure(values, pair) < pair.min);

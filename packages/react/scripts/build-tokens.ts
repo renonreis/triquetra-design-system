@@ -23,6 +23,7 @@ import StyleDictionary from 'style-dictionary';
 import type { Config, TransformedToken } from 'style-dictionary/types';
 import { formattedVariables, getReferences, usesReferences } from 'style-dictionary/utils';
 import { buildPaperPayload, isCodeOnly, type Layer, type SourceToken } from './paper-tokens.ts';
+import { checkGrammar } from './schema-check.ts';
 import { checkContrast } from './token-contrast.ts';
 import {
   checkDescriptions,
@@ -90,6 +91,10 @@ function validate() {
   if (!BRANDS.includes(DEFAULT_BRAND)) errors.push(`Default brand "${DEFAULT_BRAND}" is missing.`);
   if (!THEMES.includes(DEFAULT_THEME)) errors.push(`Default theme "${DEFAULT_THEME}" is missing.`);
 
+  // Every file follows the grammar of the contract. Brands and themes: in the loops below.
+  const contract = readJson(join(TOKENS, 'contract.schema.json'));
+  for (const file of PRIMITIVES) report(file, checkGrammar(contract, 'primitive', readJson(file)));
+
   // The default theme is the complete one, so its status roles are the ones to check in every file.
   const defaultTheme = (layer: 'base' | Mode) => readTokens(themeFile(DEFAULT_THEME, layer));
   const statusRoles = MODES.flatMap((mode) => statusRolesIn(defaultTheme(mode)));
@@ -101,6 +106,7 @@ function validate() {
   // Every brand defines the same roles as the default brand.
   const reference = tokenFile(brandFile(DEFAULT_BRAND));
   for (const brand of BRANDS) {
+    report(brandFile(brand), checkGrammar(contract, 'brand', readJson(brandFile(brand))));
     report(brandFile(brand), checkTargets(readJson(brandFile(brand)), statusRoles));
     const roles = tokenFile(brandFile(brand));
     errors.push(
@@ -132,6 +138,7 @@ function validate() {
     for (const layer of ['base', ...MODES] as const) {
       const file = themeFile(theme, layer);
       if (!existsSync(file)) continue;
+      report(file, checkGrammar(contract, 'theme', readJson(file)));
       report(file, checkTargets(readJson(file), statusRoles, layer !== 'base'));
       if (theme === DEFAULT_THEME) {
         report(file, checkUtilities(readJson(file)));

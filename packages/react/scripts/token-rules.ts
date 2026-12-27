@@ -182,7 +182,7 @@ export const checkPaths = (a: TokenFile, b: TokenFile): string[] =>
     .filter((path) => !b.tokens.has(path))
     .map((path) => `"${path}" exists in ${a.name} but not in ${b.name}.`);
 
-/** Tokens with one `$type` in `a` and another in `b`. With none, they fail in contract.test.ts. */
+/** Tokens with one `$type` in `a` and another in `b`. With none, they fail in `checkGrammar`. */
 export const checkTypes = (a: TokenFile, b: TokenFile): string[] =>
   [...a.tokens].flatMap(([path, { type }]) => {
     const other = b.tokens.get(path)?.type;
