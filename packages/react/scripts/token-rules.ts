@@ -1,9 +1,11 @@
 /**
- * Alias rules across the token layers (spec 0001). Pure functions, no I/O.
+ * Rules across the token files (spec 0001). Pure functions, no I/O.
  *
- * `tokens/contract.schema.json` checks the shape of one file. These rules check where each token
- * points, so a wrong alias stops the build in `validate()`, not later in the Paper payload.
+ * `tokens/contract.schema.json` checks the shape of one file. These rules check the rest: where each
+ * token points, whether it reaches the code, whether it says when to use it and whether two files
+ * agree. `validate()` runs them, so a wrong token stops the build, not later in the Paper payload.
  */
+import { isDeepStrictEqual } from 'node:util';
 
 export type TokenTree = Record<string, unknown>;
 
@@ -25,21 +27,67 @@ const TARGETS: Record<string, string[]> = {
   'motion.easing': ['primitive.easing.'],
 };
 
+/** The Tailwind theme namespace of each semantic group. A token in no listed group fails. */
+const NAMESPACES: Record<string, string> = {
+  color: 'color',
+  shadow: 'shadow',
+  space: 'spacing',
+  radius: 'radius',
+  'size.container': 'container',
+  'font.family': 'font',
+  'font.weight': 'font-weight',
+  'font.size': 'text',
+  'font.line-height': 'leading',
+  // Missing from the list in Tailwind's docs: utilities.test.ts proves it still works.
+  'motion.duration': 'transition-duration',
+  'motion.easing': 'ease',
+};
+
 /** The only tokens above the primitives that may hold a literal value. */
 const LITERALS = [/^color\.bg\.overlay$/, /^shadow\./];
 
 /** The only groups that may change between light and dark. */
 const PER_MODE = ['color', 'shadow'];
 
-/** The tokens of a file, as `[path, $value]`. */
-function tokensIn(tree: TokenTree, prefix: string[] = []): [string, unknown][] {
-  return Object.entries(tree).flatMap(([key, child]): [string, unknown][] => {
-    if (key.startsWith('$') || typeof child !== 'object' || child === null) return [];
+/** What a token says besides its value. Light and dark say the same. */
+const METADATA = ['$description', '$extensions', '$deprecated'];
+
+/** A token as written, its group and the `$type` it has: its own, or the one of the nearest group. */
+export interface TokenNode {
+  token: TokenTree;
+  group: TokenTree;
+  type?: string;
+}
+
+/** The tokens of a file, by path (`color.bg.surface`). */
+export function tokensIn(
+  tree: TokenTree,
+  prefix: string[] = [],
+  inherited?: string,
+): Map<string, TokenNode> {
+  const typeOf = (node: TokenTree, above?: string) =>
+    typeof node.$type === 'string' ? node.$type : above;
+  const tokens = new Map<string, TokenNode>();
+  const groupType = typeOf(tree, inherited);
+  for (const [key, child] of Object.entries(tree)) {
+    if (key.startsWith('$') || typeof child !== 'object' || child === null) continue;
     const node = child as TokenTree;
     const path = [...prefix, key];
-    return '$value' in node ? [[path.join('.'), node.$value]] : tokensIn(node, path);
-  });
+    if ('$value' in node) {
+      tokens.set(path.join('.'), { token: node, group: tree, type: typeOf(node, groupType) });
+    } else {
+      for (const [p, t] of tokensIn(node, path, groupType)) tokens.set(p, t);
+    }
+  }
+  return tokens;
 }
+
+/** The entry of a table by group for a token: `font.size.sm` → `['font.size', …]`. */
+const entryOf = <T>(
+  table: Record<string, T>,
+  path: string,
+): [group: string, entry: T] | undefined =>
+  Object.entries(table).find(([group]) => path.startsWith(`${group}.`));
 
 /**
  * The roles that carry a meaning: the ones with a `color.status` group. A color named after one
@@ -47,7 +95,9 @@ function tokensIn(tree: TokenTree, prefix: string[] = []): [string, unknown][] {
  * a theme with overrides only may hold `color.border.negative` and no `color.status` group.
  */
 export const statusRolesIn = (tree: TokenTree): string[] => [
-  ...new Set(tokensIn(tree).flatMap(([path]) => /^color\.status\.([^.]+)\./.exec(path)?.[1] ?? [])),
+  ...new Set(
+    [...tokensIn(tree).keys()].flatMap((path) => /^color\.status\.([^.]+)\./.exec(path)?.[1] ?? []),
+  ),
 ];
 
 /** Every alias in a `$value`: the value itself, or a field of a composite one (a shadow color). */
@@ -60,10 +110,10 @@ const aliasesIn = (value: unknown) =>
  */
 export function checkTargets(tree: TokenTree, statusRoles: string[], perMode = false): string[] {
   const errors: string[] = [];
-  const tokens = new Map(tokensIn(tree));
-  for (const [path, value] of tokens) {
-    const group = Object.keys(TARGETS).find((g) => path.startsWith(`${g}.`));
-    const allowed = TARGETS[group ?? ''];
+  const tokens = tokensIn(tree);
+  for (const [path, { token }] of tokens) {
+    const value = token.$value;
+    const [group, allowed] = entryOf(TARGETS, path) ?? [];
     if (!group || !allowed) {
       errors.push(`"${path}" is in a group with no target rule.`);
       continue;
@@ -90,3 +140,66 @@ export function checkTargets(tree: TokenTree, statusRoles: string[], perMode = f
   }
   return errors;
 }
+
+/** The Tailwind theme key that gives a semantic token its utilities: `font.size.sm` → `--text-sm`. */
+export function themeKey(path: string): string | undefined {
+  const [group, namespace] = entryOf(NAMESPACES, path) ?? [];
+  if (!group || !namespace) return undefined;
+  return `--${namespace}-${path.slice(group.length + 1).replaceAll('.', '-')}`;
+}
+
+/** Checks that every token of a theme file reaches a Tailwind utility. */
+export const checkUtilities = (tree: TokenTree): string[] =>
+  [...tokensIn(tree).keys()]
+    .filter((path) => !themeKey(path))
+    .map(
+      (path) =>
+        `"${path}" has no Tailwind utility. Map its group in NAMESPACES (scripts/token-rules.ts).`,
+    );
+
+/**
+ * Checks that every token of a theme file says when to use it. A color or a shadow says it itself;
+ * in a scale, such as `space`, its group may say it for all the steps.
+ */
+export const checkDescriptions = (tree: TokenTree): string[] =>
+  [...tokensIn(tree)].flatMap(([path, { token, group }]) => {
+    const says = ({ $description: text }: TokenTree) => typeof text === 'string' && text.trim();
+    const isScale = !/^(color|shadow)\./.test(path);
+    if (says(token) || (isScale && says(group))) return [];
+    const where = isScale ? ", its own or its group's" : '';
+    return [`"${path}" needs a $description${where}. Say when to use it.`];
+  });
+
+/** A file to compare with another one: its name in the messages and its tokens (`tokensIn`). */
+export interface TokenFile {
+  name: string;
+  tokens: Map<string, TokenNode>;
+}
+
+/** Tokens that `a` has and `b` does not. Call it both ways when the files mirror each other. */
+export const checkPaths = (a: TokenFile, b: TokenFile): string[] =>
+  [...a.tokens.keys()]
+    .filter((path) => !b.tokens.has(path))
+    .map((path) => `"${path}" exists in ${a.name} but not in ${b.name}.`);
+
+/** Tokens with one `$type` in `a` and another in `b`. With none, they fail in `checkGrammar`. */
+export const checkTypes = (a: TokenFile, b: TokenFile): string[] =>
+  [...a.tokens].flatMap(([path, { type }]) => {
+    const other = b.tokens.get(path)?.type;
+    return type && other && type !== other
+      ? [`"${path}" has the $type "${type}" in ${a.name} but "${other}" in ${b.name}.`]
+      : [];
+  });
+
+/**
+ * Tokens that say one thing in `a` and another in `b`. With `overrides`, `a` is a theme on top of
+ * `b`: it may leave out what it does not change, and what it repeats is the same.
+ */
+export const checkMetadata = (a: TokenFile, b: TokenFile, overrides = false): string[] =>
+  [...a.tokens].flatMap(([path, { token }]) => {
+    const other = b.tokens.get(path)?.token;
+    if (!other) return [];
+    return METADATA.filter((key) => !(overrides && token[key] === undefined))
+      .filter((key) => !isDeepStrictEqual(token[key], other[key]))
+      .map((key) => `"${path}" does not have the same ${key} in ${a.name} and ${b.name}.`);
+  });

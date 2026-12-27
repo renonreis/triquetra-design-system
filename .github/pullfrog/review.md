@@ -7,7 +7,7 @@ Request changes when the PR:
 - Reimplements focus management, keyboard handling or ARIA that an Ark UI primitive already provides.
 - Misses a visible `focus-visible:` ring using `color.border.focus`.
 - Adds or changes a component without `*.test.tsx` (Testing Library by role/name plus axe for every meaningful state) and `*.stories.tsx` (one story per variant and state), or changes behavior without updating tests.
-- Edits tokens in a way that breaks DTCG 2025.10, light/dark parity, brand role parity, or makes a semantic color point straight at a `primitive.*`; or adds a semantic fg/bg pair without adding it to `packages/react/tokens/contrast.test.ts`.
+- Edits tokens in a way that breaks DTCG 2025.10, light/dark parity, brand role parity, or makes a semantic color point straight at a `primitive.*`; or puts a color on a background its token doesn't declare (`$extensions`, `contrast.on`), or declares `exempt` on a color people have to read.
 - Skips, disables or `.only`s tests, lowers axe rules or contrast thresholds, or updates visual snapshots without explaining the diff.
 - Edits `packages/react/src/styles/generated/` or any `dist/`, commits secrets or `.env` files, or commits a non-pnpm lockfile.
 - Uses a relative import without the `.js` extension in `packages/react/src`, a default export (other than Storybook meta), or a public export not routed through `packages/react/src/index.ts`.

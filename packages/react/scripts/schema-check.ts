@@ -3,6 +3,7 @@
  * keywords `tokens/contract.schema.json` uses and fails on any other keyword, so the schema
  * cannot silently grow a rule nobody enforces. No dependency.
  */
+import { tokensIn, type TokenTree } from './token-rules.ts';
 
 type Schema = Record<string, unknown>;
 
@@ -117,6 +118,25 @@ export function check(root: Schema, schema: Schema, value: unknown, at = '$'): s
         }
       }
     }
+  }
+  return errors;
+}
+
+/**
+ * Checks one token file against the contract: its shape, then the `$value` of each token for the
+ * `$type` it has. The build and contract.test.ts run it on every file.
+ */
+export function checkGrammar(
+  contract: Schema,
+  kind: 'primitive' | 'brand' | 'theme',
+  file: TokenTree,
+): string[] {
+  const { value: types } = contract.$defs as { value: Schema };
+  const errors = check(contract, { $ref: `#/$defs/files/${kind}` }, file);
+  for (const [path, { token, type }] of tokensIn(file)) {
+    if (!type) errors.push(`${path}: no $type (own or inherited)`);
+    else if (type in types)
+      errors.push(...check(contract, { $ref: `#/$defs/value/${type}` }, token.$value, path));
   }
   return errors;
 }

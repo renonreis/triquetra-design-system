@@ -96,11 +96,13 @@ packages/
         base.tokens.json          # mode-agnostic semantics (space, radius, size, font, motion)
         light.tokens.json         # semantic colors + shadows, light mode
         dark.tokens.json          # semantic colors + shadows, dark mode (same paths as light)
-      contrast.test.ts            # WCAG contrast checks on semantic pairs
+      contrast.test.ts            # measures the contrast pairs the colors declare (WCAG)
       contract.schema.json        # token contract: per file grammar (spec 0001)
       contract.test.ts            # checks every token file against the contract
+      utilities.test.ts           # compiles theme.css: every token gives its utility
     scripts/build-tokens.ts       # Style Dictionary build + validation (Brand × Theme × Mode)
-    scripts/token-rules.ts        # where each token may point (pure), run by the validation
+    scripts/token-rules.ts        # rules across the token files (pure), run by the validation
+    scripts/token-contrast.ts     # contrast pairs the colors declare (pure): rule and measure
     scripts/paper-tokens.ts       # Paper payload and diff (pure); paper-tokens-diff.ts is the CLI
     scripts/build-fonts.ts        # copies Geist Sans (@fontsource-variable/geist) and writes fonts.css
     src/
@@ -146,20 +148,29 @@ Themes: `default` is complete and mandatory. Another theme (for example `black-f
 Rules:
 
 - Follow DTCG 2025.10:
-  - `$value`, `$type`, `$description` and `$extensions`
+  - `$value`, `$type`, `$description`, `$extensions` and `$deprecated`
   - aliases written as `{group.token}`
   - structured `color` values in OKLCH (`colorSpace` + `components`, plus a `hex` fallback on primitives)
   - `dimension` and `duration` values as `{ value, unit }`
   - files named `*.tokens.json`
 - Naming: lowercase, dot-separated groups in JSON. They become `--tq-<path>` CSS variables, for example `--tq-color-bg-surface`.
 - The token build (`tokens:build` in `packages/react`) **fails** when:
-  - light and dark don't define the same token paths
-  - a brand is missing a role or defines an extra one
+  - a file breaks the grammar of `tokens/contract.schema.json`: names, `$` keys, the shape of each value
+  - light and dark don't define the same token paths, or give a token another `$type`, `$description`, `$extensions` or `$deprecated`
+  - a brand is missing a role, defines an extra one or changes its `$type`
+  - another theme defines a token that `default` doesn't have, or gives it another `$type`, `$description`, `$extensions` or `$deprecated` (it may leave out the last three)
+  - an alias points to a token that doesn't exist, or back to itself
   - a token points outside the source of its own group (`scripts/token-rules.ts`), such as a semantic color at a `primitive.*` instead of a brand role, or a radius at a spacing primitive
   - a token above the primitives holds a literal value (only `color.bg.overlay` and `shadow.*` may)
   - a mode file holds anything other than colors and shadows
   - a color named after a status role (`status.negative.fg`, `border.negative`) uses another role (`neutral` is allowed)
-- `packages/react/tokens/contrast.test.ts` checks WCAG 2.2 AA for every brand × theme × mode: 4.5:1 for text pairs and 3:1 for control borders and focus. When you add a semantic fg/bg pair, add it there. Fix the token, never the threshold.
+  - a semantic token has no Tailwind utility (map its group in `NAMESPACES`, `scripts/token-rules.ts`)
+  - a color or a shadow has no `$description`, or a token of a scale has none and its group doesn't either
+  - a color declares no contrast, or a background that doesn't exist (see below)
+- `$description` says when to use the token, in one short sentence, not which color it is.
+- Every color of the `default` theme declares in `$extensions` where it is read: `{ "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["bg.canvas", "bg.surface"] } } }`. `min` is 4.5 for text and 3 for control borders and focus; `on` takes paths with no `color.` and no braces. A color nobody has to read says why instead: `{ "exempt": "disabled" }` or `{ "exempt": "decorative" }`. Only the background of another color may declare nothing.
+- `packages/react/tokens/contrast.test.ts` measures those pairs (WCAG 2.2 AA) for every brand × theme × mode, always the ones of `default`. When a component puts a color on a new background, add the background to the token. Fix the token, never the minimum.
+- To retire a token, set `$deprecated` on it: `true`, or what to use instead. Not on a group: the build would not pass it to the tokens inside. Consumers get it as `deprecated` in `tokens.json`.
 - Runtime selection uses `data-brand`, `data-theme` and `data-mode="light|dark"`, usually all on `<html>`. With no attribute set, the defaults are the default brand, the default theme and `prefers-color-scheme`. `data-mode` can be nested to switch a subtree. `data-brand` and `data-theme` must sit on the same element as `data-mode` or on an ancestor of it.
 - Tailwind utilities map 1:1 to semantic tokens (`packages/react/src/styles/generated/theme.css`). The default Tailwind theme is disabled (`--*: initial`), so palette classes such as `bg-blue-500` don't exist:
 
@@ -178,15 +189,17 @@ Rules:
   | `font.weight.medium`      | `font-medium`          |
   | `font.family.mono`        | `font-mono`            |
   | `font.line-height.tight`  | `leading-tight`        |
+  | `motion.duration.fast`    | `duration-fast`        |
+  | `motion.easing.standard`  | `ease-standard`        |
 
 - After editing tokens, run `pnpm --filter @renonreis/triquetra tokens:build` (`dev`, `test`, `build` and `prepare` already run it). Commit only the source JSON. Generated files are git-ignored.
-- **Contract** ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): the token files are the contract a future token manager reads and writes. `tokens/contract.schema.json` holds the per file grammar and `contract.test.ts` checks every file against it; the rules across files stay in `validate()`. Change the schema and the spec together.
+- **Contract** ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): the token files are the contract a future token manager reads and writes. `tokens/contract.schema.json` holds the per file grammar, and `scripts/token-rules.ts` and `scripts/token-contrast.ts` the rules across files. `validate()` runs them all. Change the schema and the spec together.
 - Published entry points:
   - `styles.css`: everything compiled (includes the font)
   - `fonts.css`: `@font-face` for Geist Sans, the brand sans font (files in `dist/fonts/`, SIL OFL 1.1)
   - `tokens.css`: CSS variables only
   - `theme.css`: the Tailwind v4 `@theme`, for apps that use Tailwind themselves
-  - `tokens.json`: resolved values
+  - `tokens.json`: resolved values, with each token's own `description` and `deprecated`
 
 ## Paper token sync
 

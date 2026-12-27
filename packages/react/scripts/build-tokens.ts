@@ -23,7 +23,21 @@ import StyleDictionary from 'style-dictionary';
 import type { Config, TransformedToken } from 'style-dictionary/types';
 import { formattedVariables, getReferences, usesReferences } from 'style-dictionary/utils';
 import { buildPaperPayload, isCodeOnly, type Layer, type SourceToken } from './paper-tokens.ts';
-import { checkTargets, statusRolesIn, type TokenTree } from './token-rules.ts';
+import { checkGrammar } from './schema-check.ts';
+import { checkContrast } from './token-contrast.ts';
+import {
+  checkDescriptions,
+  checkMetadata,
+  checkPaths,
+  checkTargets,
+  checkTypes,
+  checkUtilities,
+  statusRolesIn,
+  themeKey,
+  type TokenFile,
+  tokensIn,
+  type TokenTree,
+} from './token-rules.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const TOKENS = join(ROOT, 'tokens');
@@ -59,70 +73,85 @@ function readJson(file: string): TokenTree {
   return JSON.parse(readFileSync(file, 'utf8')) as TokenTree;
 }
 
-/** Lists token paths (`a.b.c`) with their inherited `$type`. */
-function tokenPaths(tree: TokenTree, prefix: string[] = [], type?: string): Map<string, string> {
-  const out = new Map<string, string>();
-  const groupType = typeof tree.$type === 'string' ? tree.$type : type;
-  for (const [key, child] of Object.entries(tree)) {
-    if (key.startsWith('$') || typeof child !== 'object' || child === null) continue;
-    const node = child as TokenTree;
-    const path = [...prefix, key];
-    if ('$value' in node) {
-      out.set(path.join('.'), typeof node.$type === 'string' ? node.$type : (groupType ?? ''));
-    } else {
-      for (const [p, t] of tokenPaths(node, path, groupType)) out.set(p, t);
-    }
-  }
-  return out;
-}
+/** The tokens of a file. A file that does not exist holds none. */
+const readTokens = (file: string): TokenTree => (existsSync(file) ? readJson(file) : {});
 
-/** Every token points at the source of its own group (token-rules.ts). */
-function checkFile(file: string, statusRoles: string[], perMode = false) {
-  for (const error of checkTargets(readJson(file), statusRoles, perMode))
-    errors.push(`${relative(ROOT, file)}: ${error}`);
+/** A token file to compare with another one. */
+const tokenFile = (file: string): TokenFile => ({
+  name: relative(ROOT, file),
+  tokens: tokensIn(readTokens(file)),
+});
+
+/** Reports what a rule found in one file. */
+function report(file: string, found: string[]) {
+  for (const error of found) errors.push(`${relative(ROOT, file)}: ${error}`);
 }
 
 function validate() {
   if (!BRANDS.includes(DEFAULT_BRAND)) errors.push(`Default brand "${DEFAULT_BRAND}" is missing.`);
   if (!THEMES.includes(DEFAULT_THEME)) errors.push(`Default theme "${DEFAULT_THEME}" is missing.`);
 
+  // Every file follows the grammar of the contract. Brands and themes: in the loops below.
+  const contract = readJson(join(TOKENS, 'contract.schema.json'));
+  for (const file of PRIMITIVES) report(file, checkGrammar(contract, 'primitive', readJson(file)));
+
   // The default theme is the complete one, so its status roles are the ones to check in every file.
-  const statusRoles = MODES.map((mode) => themeFile(DEFAULT_THEME, mode))
-    .filter((file) => existsSync(file))
-    .flatMap((file) => statusRolesIn(readJson(file)));
+  const defaultTheme = (layer: 'base' | Mode) => readTokens(themeFile(DEFAULT_THEME, layer));
+  const statusRoles = MODES.flatMap((mode) => statusRolesIn(defaultTheme(mode)));
+
+  // Light is enough: dark declares the same pairs (checkMetadata).
+  const undeclared = checkContrast(defaultTheme('base'), defaultTheme('light'));
+  report(themeFile(DEFAULT_THEME, 'light'), undeclared);
 
   // Every brand defines the same roles as the default brand.
-  const reference = tokenPaths(readJson(brandFile(DEFAULT_BRAND)));
+  const reference = tokenFile(brandFile(DEFAULT_BRAND));
   for (const brand of BRANDS) {
-    checkFile(brandFile(brand), statusRoles);
-    const paths = tokenPaths(readJson(brandFile(brand)));
-    for (const p of reference.keys())
-      if (!paths.has(p)) errors.push(`Brand "${brand}" is missing "${p}".`);
-    for (const p of paths.keys())
-      if (!reference.has(p))
-        errors.push(`Brand "${brand}" defines "${p}", unknown to "${DEFAULT_BRAND}".`);
+    report(brandFile(brand), checkGrammar(contract, 'brand', readJson(brandFile(brand))));
+    report(brandFile(brand), checkTargets(readJson(brandFile(brand)), statusRoles));
+    const roles = tokenFile(brandFile(brand));
+    errors.push(
+      ...checkPaths(reference, roles),
+      ...checkPaths(roles, reference),
+      ...checkTypes(reference, roles),
+    );
   }
 
   for (const theme of THEMES) {
     // Light and dark are always in parity.
     const [light, dark] = MODES.map((m) =>
-      existsSync(themeFile(theme, m)) ? tokenPaths(readJson(themeFile(theme, m))) : null,
+      existsSync(themeFile(theme, m)) ? tokenFile(themeFile(theme, m)) : null,
     );
     if (theme === DEFAULT_THEME && (!light || !dark)) {
       errors.push(`Theme "${theme}" needs both light.tokens.json and dark.tokens.json.`);
     }
     if (light && dark) {
-      for (const p of light.keys())
-        if (!dark.has(p)) errors.push(`Theme "${theme}": "${p}" exists in light but not in dark.`);
-      for (const p of dark.keys())
-        if (!light.has(p)) errors.push(`Theme "${theme}": "${p}" exists in dark but not in light.`);
+      errors.push(
+        ...checkPaths(light, dark),
+        ...checkPaths(dark, light),
+        ...checkTypes(light, dark),
+        ...checkMetadata(light, dark),
+      );
     } else if (light ?? dark) {
       errors.push(`Theme "${theme}" defines one mode file without the other.`);
     }
 
     for (const layer of ['base', ...MODES] as const) {
       const file = themeFile(theme, layer);
-      if (existsSync(file)) checkFile(file, statusRoles, layer !== 'base');
+      if (!existsSync(file)) continue;
+      report(file, checkGrammar(contract, 'theme', readJson(file)));
+      report(file, checkTargets(readJson(file), statusRoles, layer !== 'base'));
+      if (theme === DEFAULT_THEME) {
+        report(file, checkUtilities(readJson(file)));
+        report(file, checkDescriptions(readJson(file)));
+      } else {
+        // Overrides only: every token exists in the same layer of the default theme.
+        const [overrides, defaults] = [tokenFile(file), tokenFile(themeFile(DEFAULT_THEME, layer))];
+        errors.push(
+          ...checkPaths(overrides, defaults),
+          ...checkTypes(overrides, defaults),
+          ...checkMetadata(overrides, defaults, true),
+        );
+      }
     }
   }
 }
@@ -138,7 +167,8 @@ const isPrimitive = (token: TransformedToken) => token.filePath.includes('/token
 
 async function transformed(include: string[], source: string[]) {
   const config: Config = {
-    log: { verbosity: 'silent', warnings: 'disabled' },
+    // `verbose` names the token in an alias error. A build with no error still prints nothing.
+    log: { verbosity: 'verbose', warnings: 'disabled' },
     usesDtcg: true,
     include,
     source,
@@ -309,28 +339,8 @@ async function build() {
 
 /** Tailwind v4 theme: disables the default theme and exposes semantic tokens only. */
 function tailwindTheme(tokens: TransformedToken[]): string {
-  const lines: string[] = [];
-  const v = (t: TransformedToken) => `var(--${t.name})`;
-  for (const t of tokens) {
-    const [group, ...rest] = t.path;
-    const key = rest.join('-');
-    if (group === 'color') lines.push(`  --color-${key}: ${v(t)};`);
-    else if (group === 'shadow') lines.push(`  --shadow-${key}: ${v(t)};`);
-    else if (group === 'radius') lines.push(`  --radius-${key}: ${v(t)};`);
-    else if (group === 'space') lines.push(`  --spacing-${key}: ${v(t)};`);
-    else if (group === 'size' && rest[0] === 'container')
-      lines.push(`  --container-${rest.slice(1).join('-')}: ${v(t)};`);
-    else if (group === 'font') {
-      const [kind, ...name] = rest;
-      const n = name.join('-');
-      if (kind === 'family') lines.push(`  --font-${n}: ${v(t)};`);
-      if (kind === 'weight') lines.push(`  --font-weight-${n}: ${v(t)};`);
-      if (kind === 'size') lines.push(`  --text-${n}: ${v(t)};`);
-      if (kind === 'line-height') lines.push(`  --leading-${n}: ${v(t)};`);
-    } else if (group === 'motion' && rest[0] === 'easing') {
-      lines.push(`  --ease-${rest.slice(1).join('-')}: ${v(t)};`);
-    }
-  }
+  // Every token has a key: validate() stops the build otherwise.
+  const lines = tokens.map((t) => `  ${String(themeKey(t.path.join('.')))}: var(--${t.name});`);
   return `/* Generated by scripts/build-tokens.ts. Do not edit. */
 
 /* Only Triquetra semantic tokens are available as utilities. */
@@ -363,12 +373,14 @@ ${lines.join('\n')}
 async function resolvedValues() {
   const out: Record<
     string,
-    Record<string, { value: unknown; type: string; description?: string }>
+    Record<string, { value: unknown; type: string; description?: unknown; deprecated?: unknown }>
   > = {};
   for (const brand of BRANDS) {
     for (const theme of THEMES) {
       for (const mode of MODES) {
         const layers = [themeFile(DEFAULT_THEME, 'base'), themeFile(DEFAULT_THEME, mode)];
+        // An override replaces the whole token, so what a token says comes from the default theme.
+        const defaults = new Map(layers.flatMap((f) => [...tokenFile(f).tokens]));
         if (theme !== DEFAULT_THEME) layers.push(themeFile(theme, 'base'), themeFile(theme, mode));
         const d = await transformed(
           [...PRIMITIVES, brandFile(brand)],
@@ -377,10 +389,13 @@ async function resolvedValues() {
         const entry: (typeof out)[string] = {};
         for (const t of d.allTokens) {
           if (!t.isSource) continue;
-          entry[t.path.join('.')] = {
+          const path = t.path.join('.');
+          const { $description, $deprecated } = defaults.get(path)?.token ?? {};
+          entry[path] = {
             value: t.$value,
             type: String(t.$type),
-            ...(t.$description ? { description: t.$description } : {}),
+            description: $description,
+            deprecated: $deprecated,
           };
         }
         out[`${brand}/${theme}/${mode}`] = entry;

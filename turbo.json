@@ -7,6 +7,8 @@
         "tokens/**",
         "scripts/build-tokens.ts",
         "scripts/paper-tokens.ts",
+        "scripts/schema-check.ts",
+        "scripts/token-contrast.ts",
         "scripts/token-rules.ts",
         "scripts/build-fonts.ts",
         "package.json"

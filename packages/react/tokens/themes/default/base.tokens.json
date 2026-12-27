@@ -39,10 +39,12 @@
     "24": {
       "$value": "{primitive.space.24}"
     },
-    "$type": "dimension"
+    "$type": "dimension",
+    "$description": "Padding, gaps and control sizes, on a 4px grid."
   },
   "radius": {
     "$type": "dimension",
+    "$description": "Corners by kind of element; none for square edges, full for pills and circles.",
     "none": {
       "$value": "{primitive.radius.none}"
     },
@@ -65,6 +67,7 @@
   "font": {
     "family": {
       "$type": "fontFamily",
+      "$description": "Body for text and controls, heading for titles, mono for code.",
       "body": {
         "$value": "{brand.font.family.sans}"
       },
@@ -77,6 +80,7 @@
     },
     "weight": {
       "$type": "fontWeight",
+      "$description": "Regular for text, medium for labels and controls, semibold for titles, bold for strong emphasis.",
       "regular": {
         "$value": "{primitive.font.weight.regular}"
       },
@@ -92,6 +96,7 @@
     },
     "size": {
       "$type": "dimension",
+      "$description": "xs for captions and helper text, sm for controls, md for body text, lg and up for titles.",
       "xs": {
         "$value": "{primitive.font.size.12}"
       },
@@ -119,6 +124,7 @@
     },
     "line-height": {
       "$type": "number",
+      "$description": "Tight for titles, snug for short text, normal for paragraphs.",
       "tight": {
         "$value": "{primitive.font.line-height.tight}"
       },
@@ -133,6 +139,7 @@
   "motion": {
     "duration": {
       "$type": "duration",
+      "$description": "Fast for small color changes, normal for most transitions, slow for large surfaces.",
       "fast": {
         "$value": "{primitive.duration.100}"
       },
@@ -145,6 +152,7 @@
     },
     "easing": {
       "$type": "cubicBezier",
+      "$description": "Standard for most transitions, emphasized for the ones that must draw attention.",
       "standard": {
         "$value": "{primitive.easing.standard}"
       },
