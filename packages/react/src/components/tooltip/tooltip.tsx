@@ -21,7 +21,7 @@ function Root({
         lazyMount={lazyMount}
         unmountOnExit={unmountOnExit}
         interactive={interactive}
-        positioning={{ placement: 'top', ...positioning }}
+        positioning={{ placement: 'top', fitViewport: true, ...positioning }}
         {...props}
       />
     </TooltipStylesContext.Provider>
@@ -77,9 +77,9 @@ const Content = forwardRef<HTMLDivElement, TooltipContentProps>(function Tooltip
 export const Tooltip = {
   /**
    * Holds the state. Ark UI handles the delays (400 ms open, 150 ms close), Escape,
-   * `role="tooltip"` and `aria-describedby` on the trigger. Defaults: placement `top`, hoverable
-   * content (`interactive`, WCAG 1.4.13), and nothing in the DOM while closed (`lazyMount`,
-   * `unmountOnExit`). Every default can be overridden.
+   * `role="tooltip"` and `aria-describedby` on the trigger. Defaults: placement `top`, no wider
+   * than the space left in the viewport (`fitViewport`), hoverable content (`interactive`, WCAG
+   * 1.4.13), and nothing in the DOM while closed (`lazyMount`, `unmountOnExit`). Every default can be overridden.
    */
   Root,
   /**
