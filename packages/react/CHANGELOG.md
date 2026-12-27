@@ -1,5 +1,16 @@
 # @renonreis/triquetra
 
+## 0.13.0
+
+### Minor Changes
+
+- 945263c: `Alert.Actions` holds one or two buttons under the description, inside `Alert.Content`. It sets their spacing, and they wrap on a narrow screen instead of overflowing. In an alert with `emphasis="strong"`, the focus ring of those buttons takes the color of the alert's text, because the usual blue almost disappears on the fill. The buttons look the same as anywhere else, and alerts without `Alert.Actions` do not change.
+  
+  If you wrapped a button in a `div` inside the alert, as the comment on `Alert` said, replace that `div` with `Alert.Actions`. The types say which `variant` to use and which button goes first. The contrast of `color.border.focus` and `color.fg.default` on the soft status backgrounds is now tested in light and dark; no token changes its value.
+- 38ab673: A theme can change the corners of `Button` alone, such as for pill buttons, and leave every other component as it is. The new token `component.button.radius` comes with its CSS variable (`--tq-component-button-radius`) and Tailwind utility (`rounded-button`). It points at `radius.control`, so no component changes its look, and a theme that changes only `radius.control` still changes `Button`.
+  
+  If your own CSS sets `--tq-radius-control` on a part of the page (any element other than `<html>`, `body` too), add `--tq-component-button-radius: var(--tq-radius-control)` next to it. Without it, the buttons inside keep the corners of the page.
+
 ## 0.12.0
 
 ### Minor Changes
