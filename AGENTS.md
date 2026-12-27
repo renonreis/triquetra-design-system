@@ -103,6 +103,7 @@ packages/
     scripts/build-tokens.ts       # Style Dictionary build + validation (Brand × Theme × Mode)
     scripts/token-rules.ts        # rules across the token files (pure), run by the validation
     scripts/token-contrast.ts     # contrast pairs the colors declare (pure): rule and measure
+    scripts/class-rules.ts        # rules for the classes of a component; its test checks every component
     scripts/paper-tokens.ts       # Paper payload and diff (pure); paper-tokens-diff.ts is the CLI
     scripts/build-fonts.ts        # copies Geist Sans (@fontsource-variable/geist) and writes fonts.css
     src/
@@ -248,7 +249,7 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 ## Component conventions
 
 - Wrap an **Ark UI** primitive when one exists (Field, Dialog, Menu…). Use `ark.<element>` for simple elements. Do not reimplement focus management, keyboard handling or ARIA that Ark already provides.
-- All styling goes through `tv()` in `<name>.variants.ts`. Use **semantic token utilities only**: no hex values, no arbitrary values (`bg-[#…]`, `p-[13px]`), no primitive palette classes.
+- All styling goes through `tv()` in `<name>.variants.ts`. Use **semantic token utilities only**: no hex values, no arbitrary values (`bg-[#…]`, `p-[13px]`), no primitive palette classes. `scripts/class-rules.test.ts` fails on those and on a class that generates no CSS, such as a token name with a typo.
 - **Never use `dark:` in components.** Modes switch through tokens, not through class variants.
 - Style Ark state with its data attributes (`data-[disabled]:`, `data-[invalid]:`, `data-[state=open]:`), not with JS-computed class names.
 - Merge user classes through `tv`'s built-in `class`/`className` handling (tailwind-merge). Don't concatenate strings.
