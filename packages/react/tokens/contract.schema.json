@@ -155,7 +155,7 @@
           }
         },
         "patternProperties": {
-          "^(color|shadow|space|radius|font|motion|size)$": {
+          "^(color|shadow|space|radius|font|motion|size|border-width|z-index)$": {
             "$ref": "#/$defs/group"
           }
         },

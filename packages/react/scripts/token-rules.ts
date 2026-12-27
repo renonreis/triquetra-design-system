@@ -25,6 +25,8 @@ const TARGETS: Record<string, string[]> = {
   'font.line-height': ['primitive.font.line-height.'],
   'motion.duration': ['primitive.duration.'],
   'motion.easing': ['primitive.easing.'],
+  'border-width': ['primitive.border-width.'],
+  'z-index': ['primitive.z-index.'],
 };
 
 /** The Tailwind theme namespace of each semantic group. A token in no listed group fails. */
@@ -41,6 +43,8 @@ const NAMESPACES: Record<string, string> = {
   // Missing from the list in Tailwind's docs: utilities.test.ts proves it still works.
   'motion.duration': 'transition-duration',
   'motion.easing': 'ease',
+  'border-width': 'border-width',
+  'z-index': 'z-index',
 };
 
 /** The only tokens above the primitives that may hold a literal value. */

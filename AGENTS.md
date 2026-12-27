@@ -93,7 +93,7 @@ packages/
       primitives/                 # `primitive.*`: raw values (palettes 0–900, scales)
       brands/<brand>.tokens.json  # `brand.*`: roles mapped to primitives (same paths in every brand)
       themes/<theme>/
-        base.tokens.json          # mode-agnostic semantics (space, radius, size, font, motion)
+        base.tokens.json          # mode-agnostic semantics (space, radius, size, font, motion, focus width, layer)
         light.tokens.json         # semantic colors + shadows, light mode
         dark.tokens.json          # semantic colors + shadows, dark mode (same paths as light)
       contrast.test.ts            # measures the contrast pairs the colors declare (WCAG)
@@ -200,6 +200,8 @@ Rules:
   | `font.line-height.tight`  | `leading-tight`        |
   | `motion.duration.fast`    | `duration-fast`        |
   | `motion.easing.standard`  | `ease-standard`        |
+  | `border-width.focus`      | `border-focus`         |
+  | `z-index.overlay`         | `z-overlay`            |
 
 - After editing tokens, run `pnpm --filter @renonreis/triquetra tokens:build` (`dev`, `test`, `build` and `prepare` already run it). Commit only the source JSON. Generated files are git-ignored.
 - **Contract** ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): the token files are the contract a future token manager reads and writes. `tokens/contract.schema.json` holds the per file grammar, and `scripts/token-rules.ts` and `scripts/token-contrast.ts` the rules across files. `validate()` runs them all. Change the schema and the spec together.
@@ -207,12 +209,12 @@ Rules:
   - `styles.css`: everything compiled (includes the font)
   - `fonts.css`: `@font-face` for Geist Sans, the brand sans font (files in `dist/fonts/`, SIL OFL 1.1)
   - `tokens.css`: CSS variables only
-  - `theme.css`: the Tailwind v4 `@theme`, for apps that use Tailwind themselves
+  - `theme.css`: the Tailwind v4 `@theme` and the `focus-ring` utility, for apps that use Tailwind themselves
   - `tokens.json`: resolved values, with each token's own `description` and `deprecated`
 
 ## Paper token sync
 
-Paper mirrors the tokens of the default brand and theme ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): brand roles, base semantics and light colors under their CSS names, dark colors under the same names plus `-dark` (Paper has no modes). `shadow.*` and `motion.*` stay in code only until Paper supports those types. `tokens:build` writes the payload to `src/styles/generated/paper-tokens.json`.
+Paper mirrors the tokens of the default brand and theme ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): brand roles, base semantics and light colors under their CSS names, dark colors under the same names plus `-dark` (Paper has no modes). `shadow.*`, `motion.*`, `border-width.*` and `z-index.*` stay in code only until Paper supports those types. `tokens:build` writes the payload to `src/styles/generated/paper-tokens.json`.
 
 - **When:** at each release: after the `chore: release` PR is merged, when the release changes `packages/react/tokens/`. Paper follows the last published version, never a branch. On demand, also before a Paper artboards run that needs tokens merged to `main` but not yet released; the run's gate stays the same (Paper equals its pinned base).
 - **How** (agent, with the Paper MCP, file `01M7R4TP595GEKCEE8SHQCTJMX`):

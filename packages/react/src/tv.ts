@@ -17,7 +17,9 @@ export const tv = createTV({
         'font-weight': ['regular'],
       },
       classGroups: {
+        'border-w': [{ border: ['focus'] }],
         duration: [{ duration: ['fast', 'normal', 'slow'] }],
+        z: [{ z: ['overlay'] }],
       },
     },
   }),

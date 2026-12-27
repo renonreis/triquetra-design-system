@@ -1,0 +1,10 @@
+{
+  "primitive": {
+    "z-index": {
+      "$type": "number",
+      "50": {
+        "$value": 50
+      }
+    }
+  }
+}

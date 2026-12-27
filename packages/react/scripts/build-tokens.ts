@@ -13,7 +13,7 @@
  *
  * Outputs (src/styles/generated/, git-ignored):
  *   tokens.css   CSS custom properties
- *   theme.css    Tailwind v4 `@theme` mapping semantic tokens to utilities
+ *   theme.css    Tailwind v4 `@theme` mapping semantic tokens to utilities, and `focus-ring`
  *   tokens.json  resolved values per brand/theme/mode (docs and tests)
  *   paper-tokens.json  Paper payload for the default brand and theme (spec 0001)
  */
@@ -369,6 +369,11 @@ function tailwindTheme(tokens: TransformedToken[]): string {
   --default-transition-duration: var(--${PREFIX}-motion-duration-normal);
   --default-transition-timing-function: var(--${PREFIX}-motion-easing-standard);
 ${lines.join('\n')}
+}
+
+/* The focus ring of the components: focus-visible:focus-ring. */
+@utility focus-ring {
+  @apply outline-(length:--${PREFIX}-border-width-focus) outline-offset-2 outline-border-focus;
 }
 `;
 }

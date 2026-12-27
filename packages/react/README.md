@@ -88,7 +88,7 @@ Instead of `styles.css`, import the font, the tokens and the theme into your own
 
 The `body` rule is up to you here: `styles.css` has it, but `tokens.css` and `theme.css` only define variables. Without it, the page keeps the browser's white background and black text, also in dark mode. The same in classes: `<body class="bg-bg-canvas font-body text-fg-default antialiased">`.
 
-`theme.css` replaces Tailwind's default theme: only Triquetra's semantic utilities exist (`bg-bg-surface`, `text-fg-muted`, `p-4`…). See [`apps/sample`](https://github.com/renonreis/triquetra-design-system/tree/main/apps/sample) for a complete Next.js example.
+`theme.css` replaces Tailwind's default theme: only Triquetra's semantic utilities exist (`bg-bg-surface`, `text-fg-muted`, `p-4`…). Import it without `layer()`: it defines a utility, `focus-ring`, and Tailwind stops the build when one is inside a layer. See [`apps/sample`](https://github.com/renonreis/triquetra-design-system/tree/main/apps/sample) for a complete Next.js example.
 
 Documentation and live examples: [triquetra.renon.dev](https://triquetra.renon.dev).
 

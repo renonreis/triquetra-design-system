@@ -18,6 +18,8 @@ const UTILITIES: Record<string, [utility: string, property: string]> = {
   'font.line-height': ['leading', 'line-height'],
   'motion.duration': ['duration', 'transition-duration'],
   'motion.easing': ['ease', 'transition-timing-function'],
+  'border-width': ['border', 'border-width'],
+  'z-index': ['z', 'z-index'],
 };
 
 const tokens = Object.keys(resolved['triquetra/default/light']).map((path) => {
