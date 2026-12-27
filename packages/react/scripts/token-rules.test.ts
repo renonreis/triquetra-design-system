@@ -10,19 +10,35 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { checkTargets, statusRolesIn, type TokenTree } from './token-rules.ts';
+import {
+  checkPaths,
+  checkTargets,
+  checkTypes,
+  checkUtilities,
+  statusRolesIn,
+  tokensIn,
+  type TokenTree,
+} from './token-rules.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const alias = (path: string) => `{${path}}`;
 const literal = { colorSpace: 'oklch', components: [0.2, 0.01, 250] };
 const readTree = (path: string) => JSON.parse(readFileSync(path, 'utf8')) as TokenTree;
 
-/** Sets tokens in a token file, new by default: `file({ 'radius.sm': '{primitive.radius.sm}' })`. */
+/**
+ * Sets tokens in a token file, new by default: `file({ 'radius.sm': '{primitive.radius.sm}' })`.
+ * Instead of a `$value`, a token may take `$` keys (`{ $type: 'color' }`), or `undefined` to go away.
+ */
 function file(tokens: Record<string, unknown>, tree: TokenTree = {}): TokenTree {
-  for (const [path, $value] of Object.entries(tokens)) {
-    let node = tree;
-    for (const key of path.split('.')) node = (node[key] ??= {}) as TokenTree;
-    node.$value = $value;
+  const isKeys = (change: unknown): change is TokenTree =>
+    typeof change === 'object' && Object.keys(change ?? {}).some((key) => key.startsWith('$'));
+  for (const [path, change] of Object.entries(tokens)) {
+    const groups = path.split('.');
+    const name = groups.pop() ?? '';
+    let group = tree;
+    for (const key of groups) group = (group[key] ??= {}) as TokenTree;
+    const keys = isKeys(change) ? change : { $value: change };
+    group[name] = change === undefined ? undefined : { ...(group[name] as TokenTree), ...keys };
   }
   return tree;
 }
@@ -117,9 +133,40 @@ describe('token targets (spec 0001)', () => {
       expect.stringContaining('"opacity.disabled" is in a group with no target rule'),
     ]);
   });
+});
 
-  /** Runs the real build with the given tokens set in theme files, such as `default/light`. */
-  function buildWith(themeFiles: string[], tokens: Record<string, unknown>) {
+describe('token reach and parity (spec 0001)', () => {
+  const named = (name: string, tree: TokenTree) => ({ name, tokens: tokensIn(tree) });
+
+  it('rejects a token with no Tailwind utility and says where to map it', () => {
+    expect(checkUtilities(file({ 'opacity.disabled': 0.5, 'motion.duration.fast': 1 }))).toEqual([
+      '"opacity.disabled" has no Tailwind utility. Map its group in NAMESPACES (scripts/token-rules.ts).',
+    ]);
+  });
+
+  it('finds the tokens one file has and the other does not', () => {
+    const [light, dark] = [
+      named('light', file({ 'color.fg.default': 1, 'color.fg.muted': 1 })),
+      named('dark', file({ 'color.fg.default': 1 })),
+    ];
+    expect(checkPaths(light, dark)).toEqual(['"color.fg.muted" exists in light but not in dark.']);
+    expect(checkPaths(dark, light)).toEqual([]);
+  });
+
+  it('compares the $type a token has, its own or from a group', () => {
+    const light = named('light', { color: { $type: 'color', fg: { $value: 1 } } });
+    const dark = ($type?: string) => named('dark', file({ 'color.fg': { $value: 1, $type } }));
+    expect(checkTypes(light, dark('color'))).toEqual([]);
+    expect(checkTypes(light, dark())).toEqual([]); // contract.test.ts rejects a token with no $type.
+    expect(checkTypes(light, dark('dimension'))).toEqual([
+      '"color.fg" has the $type "color" in light but "dimension" in dark.',
+    ]);
+  });
+});
+
+describe('token build (spec 0001)', () => {
+  /** Runs the real build with tokens set in theme files: `{ 'default/dark': { 'space.4': … } }`. */
+  function buildWith(themeFiles: Record<string, Record<string, unknown>>) {
     // A copy of the build inside the package, so it resolves the same node_modules.
     const dir = mkdtempSync(join(ROOT, '.token-rules-'));
     try {
@@ -129,7 +176,7 @@ describe('token targets (spec 0001)', () => {
         recursive: true,
         filter: (path) => !path.endsWith('.test.ts'),
       });
-      for (const name of themeFiles) {
+      for (const [name, tokens] of Object.entries(themeFiles)) {
         const path = join(dir, `tokens/themes/${name}.tokens.json`);
         mkdirSync(dirname(path), { recursive: true });
         writeFileSync(path, JSON.stringify(file(tokens, existsSync(path) ? readTree(path) : {})));
@@ -142,21 +189,103 @@ describe('token targets (spec 0001)', () => {
     }
   }
 
+  /** The same tokens in both mode files of a theme. */
+  const inBothModes = (theme: string, tokens: Record<string, unknown>) => ({
+    [`${theme}/light`]: tokens,
+    [`${theme}/dark`]: tokens,
+  });
+
   // The first two used to fail only by way of the Paper payload and its tests.
   it.each([
     ['default/base', 'radius.control', 'primitive.space.4', 'may not point to'],
     ['default/light', 'font.size.md', 'primitive.font.size.16', 'may not change per mode'],
     ['default/light', 'color.status.notice.fg', 'brand.color.primary.700', 'must use the "notice"'],
   ])('stops the build on a wrong token in %s.tokens.json: %s', (name, path, target, message) => {
-    const run = buildWith([name], { [path]: alias(target) });
+    const run = buildWith({ [name]: { [path]: alias(target) } });
     expect(run.status).toBe(1);
     expect(run.stderr).toContain('Token validation failed');
     expect(run.stderr).toContain(`${name}.tokens.json: "${path}" ${message}`);
   });
 
+  const themes = (name: string) => `tokens/themes/${name}.tokens.json`;
+  const neutral = alias('brand.color.neutral.900');
+
+  it.each<[error: string, themeFiles: Parameters<typeof buildWith>[0], message: string]>([
+    [
+      'an alias to a token that does not exist',
+      { 'default/light': { 'color.fg.default': alias('brand.color.neutral.950') } },
+      '{color.fg.default} tries to reference {brand.color.neutral.950}, which is not defined.',
+    ],
+    [
+      'a circular alias',
+      {
+        'default/light': {
+          'color.fg.default': alias('color.fg.muted'),
+          'color.fg.muted': alias('color.fg.default'),
+        },
+      },
+      'Circular definition cycle for {color.fg.default} => {color.fg.default}, {color.fg.muted}',
+    ],
+    [
+      'a token missing from dark',
+      { 'default/dark': { 'color.fg.muted': undefined } },
+      `"color.fg.muted" exists in ${themes('default/light')} but not in ${themes('default/dark')}.`,
+    ],
+    [
+      'a token only dark has',
+      { 'default/dark': { 'color.fg.extra': neutral } },
+      `"color.fg.extra" exists in ${themes('default/dark')} but not in ${themes('default/light')}.`,
+    ],
+    [
+      'a token with no utility',
+      { 'default/base': { 'opacity.disabled': alias('primitive.space.4') } },
+      `${themes('default/base')}: "opacity.disabled" has no Tailwind utility.`,
+    ],
+    [
+      'a $type that changes per mode',
+      { 'default/dark': { 'color.fg.default': { $type: 'dimension' } } },
+      `"color.fg.default" has the $type "color" in ${themes('default/light')} but "dimension" in ${themes('default/dark')}.`,
+    ],
+    [
+      'a $type a theme changes',
+      inBothModes('campaign', { 'color.fg.default': { $value: neutral, $type: 'dimension' } }),
+      `"color.fg.default" has the $type "dimension" in ${themes('campaign/dark')} but "color" in ${themes('default/dark')}.`,
+    ],
+    [
+      'a token only a theme has',
+      inBothModes('campaign', { 'color.action.promo.bg': neutral }),
+      `"color.action.promo.bg" exists in ${themes('campaign/light')} but not in ${themes('default/light')}.`,
+    ],
+  ])('stops the build on %s', (_, themeFiles, message) => {
+    const run = buildWith(themeFiles);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain(message);
+    expect(run.stderr).not.toContain('Paper payload');
+  });
+
+  it('compares every brand with the default one, paths and $type', () => {
+    const run = buildWith({
+      '../brands/acme': {
+        'brand.color.primary.600': { $value: alias('primitive.color.red.600'), $type: 'dimension' },
+        'brand.color.promo.600': alias('primitive.color.red.600'),
+      },
+    });
+    const [acme, triquetra] = [
+      'tokens/brands/acme.tokens.json',
+      'tokens/brands/triquetra.tokens.json',
+    ];
+    expect(run.status).toBe(1);
+    for (const message of [
+      `"brand.color.primary.700" exists in ${triquetra} but not in ${acme}.`,
+      `"brand.color.promo.600" exists in ${acme} but not in ${triquetra}.`,
+      `"brand.color.primary.600" has the $type "color" in ${triquetra} but "dimension" in ${acme}.`,
+    ])
+      expect(run.stderr).toContain(message);
+  });
+
   it('protects the status roles in a theme with overrides only', () => {
     const campaign = (target: string) =>
-      buildWith(['campaign/light', 'campaign/dark'], { 'color.border.negative': alias(target) });
+      buildWith(inBothModes('campaign', { 'color.border.negative': alias(target) }));
     expect(campaign('brand.color.negative.700').status).toBe(0);
     const run = campaign('brand.color.primary.600');
     expect(run.status).toBe(1);

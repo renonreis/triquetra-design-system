@@ -23,7 +23,17 @@ import StyleDictionary from 'style-dictionary';
 import type { Config, TransformedToken } from 'style-dictionary/types';
 import { formattedVariables, getReferences, usesReferences } from 'style-dictionary/utils';
 import { buildPaperPayload, isCodeOnly, type Layer, type SourceToken } from './paper-tokens.ts';
-import { checkTargets, statusRolesIn, type TokenTree } from './token-rules.ts';
+import {
+  checkPaths,
+  checkTargets,
+  checkTypes,
+  checkUtilities,
+  statusRolesIn,
+  themeKey,
+  type TokenFile,
+  tokensIn,
+  type TokenTree,
+} from './token-rules.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const TOKENS = join(ROOT, 'tokens');
@@ -59,27 +69,15 @@ function readJson(file: string): TokenTree {
   return JSON.parse(readFileSync(file, 'utf8')) as TokenTree;
 }
 
-/** Lists token paths (`a.b.c`) with their inherited `$type`. */
-function tokenPaths(tree: TokenTree, prefix: string[] = [], type?: string): Map<string, string> {
-  const out = new Map<string, string>();
-  const groupType = typeof tree.$type === 'string' ? tree.$type : type;
-  for (const [key, child] of Object.entries(tree)) {
-    if (key.startsWith('$') || typeof child !== 'object' || child === null) continue;
-    const node = child as TokenTree;
-    const path = [...prefix, key];
-    if ('$value' in node) {
-      out.set(path.join('.'), typeof node.$type === 'string' ? node.$type : (groupType ?? ''));
-    } else {
-      for (const [p, t] of tokenPaths(node, path, groupType)) out.set(p, t);
-    }
-  }
-  return out;
-}
+/** A token file to compare with another one. A file that does not exist holds no token. */
+const tokenFile = (file: string): TokenFile => ({
+  name: relative(ROOT, file),
+  tokens: tokensIn(existsSync(file) ? readJson(file) : {}),
+});
 
-/** Every token points at the source of its own group (token-rules.ts). */
-function checkFile(file: string, statusRoles: string[], perMode = false) {
-  for (const error of checkTargets(readJson(file), statusRoles, perMode))
-    errors.push(`${relative(ROOT, file)}: ${error}`);
+/** Reports what a rule (token-rules.ts) found in one file. */
+function report(file: string, found: string[]) {
+  for (const error of found) errors.push(`${relative(ROOT, file)}: ${error}`);
 }
 
 function validate() {
@@ -92,37 +90,46 @@ function validate() {
     .flatMap((file) => statusRolesIn(readJson(file)));
 
   // Every brand defines the same roles as the default brand.
-  const reference = tokenPaths(readJson(brandFile(DEFAULT_BRAND)));
+  const reference = tokenFile(brandFile(DEFAULT_BRAND));
   for (const brand of BRANDS) {
-    checkFile(brandFile(brand), statusRoles);
-    const paths = tokenPaths(readJson(brandFile(brand)));
-    for (const p of reference.keys())
-      if (!paths.has(p)) errors.push(`Brand "${brand}" is missing "${p}".`);
-    for (const p of paths.keys())
-      if (!reference.has(p))
-        errors.push(`Brand "${brand}" defines "${p}", unknown to "${DEFAULT_BRAND}".`);
+    report(brandFile(brand), checkTargets(readJson(brandFile(brand)), statusRoles));
+    const roles = tokenFile(brandFile(brand));
+    errors.push(
+      ...checkPaths(reference, roles),
+      ...checkPaths(roles, reference),
+      ...checkTypes(reference, roles),
+    );
   }
 
   for (const theme of THEMES) {
     // Light and dark are always in parity.
     const [light, dark] = MODES.map((m) =>
-      existsSync(themeFile(theme, m)) ? tokenPaths(readJson(themeFile(theme, m))) : null,
+      existsSync(themeFile(theme, m)) ? tokenFile(themeFile(theme, m)) : null,
     );
     if (theme === DEFAULT_THEME && (!light || !dark)) {
       errors.push(`Theme "${theme}" needs both light.tokens.json and dark.tokens.json.`);
     }
     if (light && dark) {
-      for (const p of light.keys())
-        if (!dark.has(p)) errors.push(`Theme "${theme}": "${p}" exists in light but not in dark.`);
-      for (const p of dark.keys())
-        if (!light.has(p)) errors.push(`Theme "${theme}": "${p}" exists in dark but not in light.`);
+      errors.push(
+        ...checkPaths(light, dark),
+        ...checkPaths(dark, light),
+        ...checkTypes(light, dark),
+      );
     } else if (light ?? dark) {
       errors.push(`Theme "${theme}" defines one mode file without the other.`);
     }
 
     for (const layer of ['base', ...MODES] as const) {
       const file = themeFile(theme, layer);
-      if (existsSync(file)) checkFile(file, statusRoles, layer !== 'base');
+      if (!existsSync(file)) continue;
+      report(file, checkTargets(readJson(file), statusRoles, layer !== 'base'));
+      if (theme === DEFAULT_THEME) {
+        report(file, checkUtilities(readJson(file)));
+      } else {
+        // Overrides only: every token exists in the same layer of the default theme.
+        const [overrides, defaults] = [tokenFile(file), tokenFile(themeFile(DEFAULT_THEME, layer))];
+        errors.push(...checkPaths(overrides, defaults), ...checkTypes(overrides, defaults));
+      }
     }
   }
 }
@@ -138,7 +145,8 @@ const isPrimitive = (token: TransformedToken) => token.filePath.includes('/token
 
 async function transformed(include: string[], source: string[]) {
   const config: Config = {
-    log: { verbosity: 'silent', warnings: 'disabled' },
+    // `verbose` names the token in an alias error. A build with no error still prints nothing.
+    log: { verbosity: 'verbose', warnings: 'disabled' },
     usesDtcg: true,
     include,
     source,
@@ -309,28 +317,8 @@ async function build() {
 
 /** Tailwind v4 theme: disables the default theme and exposes semantic tokens only. */
 function tailwindTheme(tokens: TransformedToken[]): string {
-  const lines: string[] = [];
-  const v = (t: TransformedToken) => `var(--${t.name})`;
-  for (const t of tokens) {
-    const [group, ...rest] = t.path;
-    const key = rest.join('-');
-    if (group === 'color') lines.push(`  --color-${key}: ${v(t)};`);
-    else if (group === 'shadow') lines.push(`  --shadow-${key}: ${v(t)};`);
-    else if (group === 'radius') lines.push(`  --radius-${key}: ${v(t)};`);
-    else if (group === 'space') lines.push(`  --spacing-${key}: ${v(t)};`);
-    else if (group === 'size' && rest[0] === 'container')
-      lines.push(`  --container-${rest.slice(1).join('-')}: ${v(t)};`);
-    else if (group === 'font') {
-      const [kind, ...name] = rest;
-      const n = name.join('-');
-      if (kind === 'family') lines.push(`  --font-${n}: ${v(t)};`);
-      if (kind === 'weight') lines.push(`  --font-weight-${n}: ${v(t)};`);
-      if (kind === 'size') lines.push(`  --text-${n}: ${v(t)};`);
-      if (kind === 'line-height') lines.push(`  --leading-${n}: ${v(t)};`);
-    } else if (group === 'motion' && rest[0] === 'easing') {
-      lines.push(`  --ease-${rest.slice(1).join('-')}: ${v(t)};`);
-    }
-  }
+  // Every token has a key: validate() stops the build otherwise.
+  const lines = tokens.map((t) => `  ${String(themeKey(t.path.join('.')))}: var(--${t.name});`);
   return `/* Generated by scripts/build-tokens.ts. Do not edit. */
 
 /* Only Triquetra semantic tokens are available as utilities. */
