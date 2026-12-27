@@ -3,8 +3,8 @@
  *
  * The token source in `tokens/` is the source of truth. Paper receives a generated mirror of the
  * default brand and theme: brand roles, base semantics, light colors, and dark colors under the
- * same names plus `-dark` (Paper has no modes; it collapses `--` in names, so one hyphen). Shadow and motion have no Paper type and stay in
- * code only.
+ * same names plus `-dark` (Paper has no modes; it collapses `--` in names, so one hyphen). The
+ * groups with no Paper type stay in code only (`CODE_ONLY_GROUPS`).
  */
 import { parse } from 'culori';
 
@@ -58,7 +58,7 @@ export interface PaperToken {
 }
 
 /** Groups with no Paper type. Kept in code only (technical debt until Paper supports them). */
-export const CODE_ONLY_GROUPS = ['shadow', 'motion'];
+export const CODE_ONLY_GROUPS = ['shadow', 'motion', 'border-width', 'z-index'];
 
 export const isCodeOnly = (path: string[]) => CODE_ONLY_GROUPS.includes(path[0] ?? '');
 

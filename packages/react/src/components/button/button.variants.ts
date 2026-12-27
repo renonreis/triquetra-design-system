@@ -1,12 +1,12 @@
-import { tv, type VariantProps } from 'tailwind-variants';
+import { tv, type VariantProps } from '../../tv.js';
 
 export const buttonVariants = tv({
   slots: {
     root: [
       'relative inline-flex shrink-0 items-center justify-center gap-2',
       'rounded-control font-body font-medium whitespace-nowrap select-none',
-      'transition-colors duration-150',
-      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',
+      'transition-colors duration-fast',
+      'focus-visible:focus-ring',
       'disabled:cursor-not-allowed disabled:bg-bg-disabled disabled:text-fg-disabled',
       'aria-busy:cursor-progress',
     ],

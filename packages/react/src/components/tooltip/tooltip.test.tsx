@@ -159,7 +159,7 @@ describe('Tooltip', () => {
     expect(triggerRef.current).toBe(button);
     expect(button).toHaveAttribute('id', 't');
     expect(button).toHaveAttribute('data-testid', 'trigger');
-    expect(button).toHaveClass('mt-2', 'focus-visible:outline-border-focus');
+    expect(button).toHaveClass('mt-2', 'focus-visible:focus-ring');
     const tooltip = screen.getByRole('tooltip');
     expect(contentRef.current).toBe(tooltip);
     expect(tooltip).toHaveAttribute('data-extra', 'yes');
@@ -169,9 +169,11 @@ describe('Tooltip', () => {
 
   it('exposes the three slots in tooltipVariants (AC-6, AC-8)', () => {
     const styles = tooltipVariants();
-    expect(styles.positioner()).toBe('z-50 min-w-0!');
+    expect(styles.positioner()).toBe('z-overlay min-w-0!');
     expect(styles.content()).toContain('bg-bg-inverse');
-    expect(styles.trigger()).toContain('focus-visible:outline-2');
+    // The brand font: the merge once took `font-regular` for another font and dropped it.
+    expect(styles.content()).toContain('font-body');
+    expect(styles.trigger()).toContain('focus-visible:focus-ring');
   });
 
   it('has no axe violations closed and open (AC-9)', async () => {
@@ -216,7 +218,7 @@ describe('Tooltip', () => {
     );
     const button = screen.getByRole('button', { name: 'Help' });
     expect(button.tagName).toBe('BUTTON');
-    expect(button).toHaveClass('focus-visible:outline-border-focus');
+    expect(button).toHaveClass('focus-visible:focus-ring');
     await user.tab();
     expect(button).toHaveFocus();
     expect(button).toHaveAccessibleDescription('More about exports');

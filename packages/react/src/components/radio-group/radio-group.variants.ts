@@ -1,4 +1,4 @@
-import { tv, type VariantProps } from 'tailwind-variants';
+import { tv, type VariantProps } from '../../tv.js';
 
 export const radioGroupVariants = tv({
   slots: {
@@ -20,9 +20,9 @@ export const radioGroupVariants = tv({
     control: [
       'group/radio-control inline-flex shrink-0 items-center justify-center',
       'rounded-full border border-border-strong bg-bg-surface text-action-primary-fg',
-      'transition-colors duration-150',
+      'transition-colors duration-fast',
       'data-hover:border-fg-muted',
-      'data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-border-focus',
+      'data-focus-visible:focus-ring',
       'data-[state=checked]:border-action-primary-bg data-[state=checked]:bg-action-primary-bg',
       'data-[state=checked]:data-hover:border-action-primary-bg-hover data-[state=checked]:data-hover:bg-action-primary-bg-hover',
       'data-invalid:border-border-negative data-invalid:data-focus-visible:outline-border-negative',

@@ -30,6 +30,17 @@ test('applies Triquetra styles to components', async ({ page }) => {
   expect(radius).not.toBe('0px');
 });
 
+test('a button focused with the keyboard has the focus ring', async ({ page }) => {
+  // The ring is a utility of `theme.css`. Without it, the browser draws a thinner one of its own.
+  const button = page.getByRole('button', { name: 'System' });
+  await page.getByRole('link', { name: '@renonreis/triquetra' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  await expect(button).toHaveCSS('outline-style', 'solid');
+  await expect(button).toHaveCSS('outline-width', '2px');
+  await expect(button).toHaveCSS('outline-offset', '2px');
+});
+
 test('a button rendered as a link reacts to the pointer', async ({ page }) => {
   // The pseudo-states addon draws this in Storybook; only a real pointer proves it.
   const link = page.getByRole('link', { name: 'Open the Storybook' });

@@ -13,7 +13,7 @@
  *
  * Outputs (src/styles/generated/, git-ignored):
  *   tokens.css   CSS custom properties
- *   theme.css    Tailwind v4 `@theme` mapping semantic tokens to utilities
+ *   theme.css    Tailwind v4 `@theme` mapping semantic tokens to utilities, and `focus-ring`
  *   tokens.json  resolved values per brand/theme/mode (docs and tests)
  *   paper-tokens.json  Paper payload for the default brand and theme (spec 0001)
  */
@@ -250,6 +250,9 @@ function paperSources(d: Dictionary, layer: Layer): SourceToken[] {
 const block = (selectors: string[], body: string, extra = '') =>
   `${selectors.join(',\n')} {\n${extra}${body}\n}\n`;
 
+const media = (query: string, css: string) =>
+  `@media (${query}) {\n${css.replace(/^/gm, '  ').trimEnd()}\n}\n`;
+
 // ───────────────────────────── build ─────────────────────────────
 
 async function build() {
@@ -321,12 +324,20 @@ async function build() {
         );
       } else {
         css.push(`/* theme: ${theme} · mode: dark */\n${block(explicit, body, scheme)}`);
-        css.push(
-          `@media (prefers-color-scheme: dark) {\n${block(implicit, body, scheme).replace(/^/gm, '  ').trimEnd()}\n}\n`,
-        );
+        css.push(media('prefers-color-scheme: dark', block(implicit, body, scheme)));
       }
     }
   }
+
+  // With reduced motion, no transition takes time, so no component has to remember it. Last in the
+  // file, to win over the durations of any theme: both selectors weigh the same.
+  const still = [...semanticNames.values()]
+    .filter((token) => token.$type === 'duration')
+    .map((token) => `  --${token.name}: 0ms;`)
+    .join('\n');
+  css.push(
+    `/* reduced motion */\n${media('prefers-reduced-motion: reduce', block([':root', '[data-theme]'], still))}`,
+  );
 
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, 'tokens.css'), css.join('\n'));
@@ -369,6 +380,11 @@ function tailwindTheme(tokens: TransformedToken[]): string {
   --default-transition-duration: var(--${PREFIX}-motion-duration-normal);
   --default-transition-timing-function: var(--${PREFIX}-motion-easing-standard);
 ${lines.join('\n')}
+}
+
+/* The focus ring of the components: focus-visible:focus-ring. */
+@utility focus-ring {
+  @apply outline-(length:--${PREFIX}-border-width-focus) outline-offset-2 outline-border-focus;
 }
 `;
 }

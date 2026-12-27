@@ -45,12 +45,12 @@ describe('Card', () => {
   it('forwards refs and merges className', () => {
     const ref = createRef<HTMLDivElement>();
     render(
-      <Card.Root ref={ref} className="mt-4">
+      <Card.Root ref={ref} className="mt-4 rounded-none">
         x
       </Card.Root>,
     );
-    expect(ref.current).toHaveClass('mt-4');
-    expect(ref.current).toHaveClass('rounded-surface');
+    expect(ref.current).toHaveClass('mt-4', 'rounded-none', 'bg-bg-surface');
+    expect(ref.current).not.toHaveClass('rounded-surface');
   });
 
   it('throws a helpful error when a part is used outside Card.Root', () => {

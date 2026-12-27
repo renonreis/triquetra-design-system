@@ -355,7 +355,7 @@ describe('Menu', () => {
     for (const [name, ref] of Object.entries(refs)) {
       expect(ref.current).toHaveAttribute('data-extra', name);
     }
-    expect(refs.trigger.current).toHaveClass('mt-2', 'focus-visible:outline-border-focus');
+    expect(refs.trigger.current).toHaveClass('mt-2', 'focus-visible:focus-ring');
     expect(refs.content.current).toHaveClass('w-md', 'max-w-md', 'bg-bg-surface');
     expect(refs.content.current).not.toHaveClass('max-w-xs');
     expect(refs.group.current).toHaveClass('gap-2');
@@ -390,7 +390,7 @@ describe('Menu', () => {
     expect(styles.itemGroup()).toContain('gap-1');
     expect(styles.itemGroupLabel()).toContain('text-fg-muted');
     expect(styles.separator()).toContain('-mx-1');
-    expect(styles.trigger()).toContain('focus-visible:outline-2');
+    expect(styles.trigger()).toContain('focus-visible:focus-ring');
   });
 
   it('throws outside Menu.Root, as Ark does (AC-6)', () => {

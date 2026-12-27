@@ -316,7 +316,7 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Fieldset component** (from spec 0004): Fieldset on Ark Fieldset for `Checkbox.Group` and `RadioGroup` (legend, helper, error, required marker) · needs a decision
 - **Interactive or removable tag** (from spec 0005): its own component with a focus ring and a remove button · needs a decision
 - **Dismissible alert and actions area** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern, and `Alert.Actions` for one or two buttons · needs a decision
-- **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with `motion-safe:` and the `motion.*` tokens, and a z index token scale when two overlay layers conflict · needs a decision
+- **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with the `motion.*` tokens, and a z index scale when two overlay layers conflict (today the layer is one token, `z-index.overlay`) · needs a decision
 - **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger, a destructive item tone (`status.negative` text and its contrast pair on `bg.subtle`); shortcut text (the trigger chevron and item icons move to feature 12) · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 

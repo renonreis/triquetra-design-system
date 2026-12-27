@@ -20,6 +20,9 @@ const palettes = new Set([
 ]);
 const PALETTE_COLOR = new RegExp(`-(${[...palettes].join('|')})-\\d+(/|$)`);
 
+/** Utilities that take any number, even with the default theme off. */
+const LOOSE_NUMBER = /^[!-]*(duration|delay|z|outline)-\d/;
+
 /** Splits `data-[state=open]:p-1` into variants and utility, leaving `:` inside brackets alone. */
 const splitClass = (name: string) => {
   const parts = name.match(/(?:\[[^\]]*\]|\([^)]*\)|[^:])+/g) ?? [name];
@@ -49,6 +52,9 @@ export function classProblem(name: string): string | undefined {
   // Brackets in a variant select a state (`data-[state=open]:`), except in a breakpoint.
   if (/[[(]/.test(utility) || variants.some((variant) => /^(min|max)-\[/.test(variant))) {
     return `"${name}" is an arbitrary value. Use the utility of a token, such as "p-3".`;
+  }
+  if (LOOSE_NUMBER.test(utility)) {
+    return `"${name}" is a number no token controls. Use "duration-fast", "z-overlay" or "focus-ring".`;
   }
   if (PALETTE_COLOR.test(utility)) {
     return `"${name}" is a palette color. Use a semantic one, such as "bg-bg-surface".`;

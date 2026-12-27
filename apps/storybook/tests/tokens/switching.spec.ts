@@ -43,13 +43,22 @@ test.beforeAll(() => {
 const tag = (name: string, attributes: Attributes) =>
   `<${name}${AXES.map((axis) => (attributes[axis] ? ` data-${axis}="${attributes[axis]}"` : '')).join('')}>`;
 
+/** Opens a page with a section in it, and returns their tags, to name them when a check fails. */
+async function open(page: Page, html: Attributes, section: Attributes = {}) {
+  const markup = tag('html', html) + tag('section', section);
+  await page.setContent(`<!doctype html>${markup}<style>${build.css}</style>`);
+  return markup;
+}
+
+const property = (path: string) => `--tq-${path.replaceAll('.', '-')}`;
+
 /** What a combination has in tokens.json, by CSS property. */
 function expected(brand: string, theme: string, mode: string) {
   const tokens = build.values[`${brand}/${theme}/${mode}`];
   if (!tokens) throw new Error(`tokens.json has no ${brand}/${theme}/${mode}.`);
   const properties: Record<string, string> = { 'color-scheme': mode };
   for (const [path, { value }] of Object.entries(tokens))
-    properties[`--tq-${path.replaceAll('.', '-')}`] = String(value).replace(/\s+/g, ' ');
+    properties[property(path)] = String(value).replace(/\s+/g, ' ');
   return properties;
 }
 
@@ -66,16 +75,29 @@ for (const [situation, pages] of Object.entries(situations)) {
   for (const system of MODES) {
     test(`${situation}, system in ${system}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: system });
-      for (const { html, section = {} } of pages) {
-        const markup = tag('html', html) + tag('section', section);
-        await page.setContent(`<!doctype html>${markup}<style>${build.css}</style>`);
+      for (const { html, section } of pages) {
+        const markup = await open(page, html, section);
         const properties = expected(
-          section.brand ?? html.brand ?? 'triquetra',
-          section.theme ?? html.theme ?? 'default',
-          section.mode ?? html.mode ?? system,
+          section?.brand ?? html.brand ?? 'triquetra',
+          section?.theme ?? html.theme ?? 'default',
+          section?.mode ?? html.mode ?? system,
         );
         expect(await computed(page, Object.keys(properties)), markup).toEqual(properties);
       }
     });
   }
 }
+
+test('with reduced motion, every duration is zero in all of them', async ({ page }) => {
+  const durations = Object.entries(build.values['triquetra/default/light'] ?? {})
+    .filter(([, { type }]) => type === 'duration')
+    .map(([path]) => property(path));
+  expect(durations).toContain('--tq-motion-duration-fast');
+  const zeros = Object.fromEntries(durations.map((name) => [name, '0ms']));
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const { html, section } of Object.values(situations).flat()) {
+    const markup = await open(page, html, section);
+    expect(await computed(page, durations), markup).toEqual(zeros);
+  }
+});

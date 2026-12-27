@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-20
 **Status**: Accepted
+**Amended**: 2026-12-27, two semantic root groups, `border-width` (the focus ring) and `z-index` (the layer of the overlays), with their primitives. Both stay in code only, like shadow and motion. Before, components wrote these numbers themselves, so no theme could change them.
 **Amended**: 2026-12-26, `validate()` also checks where each token points. Before, a radius pointing at a spacing primitive and a measure that changes per mode failed only by way of the Paper payload and its tests. On the same day the contract closed: every token reaches a utility and says when to use it, every color declares its contrast, `$deprecated` is accepted, and the two conventions review used to keep are now rules.
 
 ## Summary
@@ -38,7 +39,7 @@ The DTCG files stay the only place tokens are defined; Paper receives a generate
 
 ### Token contract (what the token manager reads and writes)
 
-**Files**: `tokens/primitives/*.tokens.json` (root group `primitive`), `tokens/brands/<brand>.tokens.json` (root group `brand`), `tokens/themes/<theme>/{base,light,dark}.tokens.json` (semantic root groups `color`, `shadow`, `space`, `radius`, `font`, `motion`, `size`). No other `*.tokens.json` locations.
+**Files**: `tokens/primitives/*.tokens.json` (root group `primitive`), `tokens/brands/<brand>.tokens.json` (root group `brand`), `tokens/themes/<theme>/{base,light,dark}.tokens.json` (semantic root groups `color`, `shadow`, `space`, `radius`, `font`, `motion`, `size`, `border-width`, `z-index`). No other `*.tokens.json` locations.
 
 **Per file grammar** (what `contract.schema.json` encodes, AC-1):
 
@@ -94,6 +95,8 @@ Generated inside `scripts/build-tokens.ts` (or a module it imports) from the Sty
 | `font.weight.*`        | `fontWeight` | `--tq-font-weight-…`       | number                             |
 | `font.line-height.*`   | `lineHeight` | `--tq-font-line-height-…`  | percent literal                    |
 | `shadow.*`, `motion.*` | none         | not sent                   | code only, owed (Follow-up)        |
+| `border-width.*`       | none         | not sent                   | code only                          |
+| `z-index.*`            | none         | not sent                   | code only                          |
 
 **Conversions** (from the terminal original value, not the CSS string): `dimension` in `rem` × 16 → px, in `px` unchanged, zero → `0px`; integer px without decimals. Color → `oklch(L% C H)` with L × 100 to at most 1 decimal, C to 3 decimals, H as written, and ` / A%` only when alpha < 1. `fontFamily` → the first array entry wrapped in double quotes (inner quotes escaped). `fontWeight` → number. `number` line height → percent string (`1.25` → `125%`, at most 1 decimal). Description → the token's own `$description` only (not group or primitive text); omitted when absent; the build fails when one exceeds 1024 characters.
 

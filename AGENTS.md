@@ -93,7 +93,7 @@ packages/
       primitives/                 # `primitive.*`: raw values (palettes 0–900, scales)
       brands/<brand>.tokens.json  # `brand.*`: roles mapped to primitives (same paths in every brand)
       themes/<theme>/
-        base.tokens.json          # mode-agnostic semantics (space, radius, size, font, motion)
+        base.tokens.json          # mode-agnostic semantics (space, radius, size, font, motion, focus width, layer)
         light.tokens.json         # semantic colors + shadows, light mode
         dark.tokens.json          # semantic colors + shadows, dark mode (same paths as light)
       contrast.test.ts            # measures the contrast pairs the colors declare (WCAG)
@@ -115,6 +115,7 @@ packages/
         <name>.stories.tsx        # Storybook stories (run by apps/storybook, also as tests)
         <name>.test.tsx           # behavior + axe tests
         index.ts
+      tv.ts                       # `tv()` that knows the names of our tokens
       styles/
         generated/                # tokens.css, theme.css (Tailwind @theme), tokens.json, fonts.css + fonts/. NEVER edit by hand
         index.css                 # Tailwind entry: imports generated tokens + theme
@@ -199,6 +200,8 @@ Rules:
   | `font.line-height.tight`  | `leading-tight`        |
   | `motion.duration.fast`    | `duration-fast`        |
   | `motion.easing.standard`  | `ease-standard`        |
+  | `border-width.focus`      | `border-focus`         |
+  | `z-index.overlay`         | `z-overlay`            |
 
 - After editing tokens, run `pnpm --filter @renonreis/triquetra tokens:build` (`dev`, `test`, `build` and `prepare` already run it). Commit only the source JSON. Generated files are git-ignored.
 - **Contract** ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): the token files are the contract a future token manager reads and writes. `tokens/contract.schema.json` holds the per file grammar, and `scripts/token-rules.ts` and `scripts/token-contrast.ts` the rules across files. `validate()` runs them all. Change the schema and the spec together.
@@ -206,12 +209,12 @@ Rules:
   - `styles.css`: everything compiled (includes the font)
   - `fonts.css`: `@font-face` for Geist Sans, the brand sans font (files in `dist/fonts/`, SIL OFL 1.1)
   - `tokens.css`: CSS variables only
-  - `theme.css`: the Tailwind v4 `@theme`, for apps that use Tailwind themselves
+  - `theme.css`: the Tailwind v4 `@theme` and the `focus-ring` utility, for apps that use Tailwind themselves
   - `tokens.json`: resolved values, with each token's own `description` and `deprecated`
 
 ## Paper token sync
 
-Paper mirrors the tokens of the default brand and theme ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): brand roles, base semantics and light colors under their CSS names, dark colors under the same names plus `-dark` (Paper has no modes). `shadow.*` and `motion.*` stay in code only until Paper supports those types. `tokens:build` writes the payload to `src/styles/generated/paper-tokens.json`.
+Paper mirrors the tokens of the default brand and theme ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): brand roles, base semantics and light colors under their CSS names, dark colors under the same names plus `-dark` (Paper has no modes). `shadow.*`, `motion.*`, `border-width.*` and `z-index.*` stay in code only until Paper supports those types. `tokens:build` writes the payload to `src/styles/generated/paper-tokens.json`.
 
 - **When:** at each release: after the `chore: release` PR is merged, when the release changes `packages/react/tokens/`. Paper follows the last published version, never a branch. On demand, also before a Paper artboards run that needs tokens merged to `main` but not yet released; the run's gate stays the same (Paper equals its pinned base).
 - **How** (agent, with the Paper MCP, file `01M7R4TP595GEKCEE8SHQCTJMX`):
@@ -256,7 +259,9 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 ## Component conventions
 
 - Wrap an **Ark UI** primitive when one exists (Field, Dialog, Menu…). Use `ark.<element>` for simple elements. Do not reimplement focus management, keyboard handling or ARIA that Ark already provides.
-- All styling goes through `tv()` in `<name>.variants.ts`. Use **semantic token utilities only**: no hex values, no arbitrary values (`bg-[#…]`, `p-[13px]`), no primitive palette classes. `scripts/class-rules.test.ts` fails on those and on a class that generates no CSS, such as a token name with a typo.
+- All styling goes through `tv()` in `<name>.variants.ts`. Use **semantic token utilities only**: no hex values, no arbitrary values (`bg-[#…]`, `p-[13px]`), no primitive palette classes, no number in `duration-`, `delay-`, `z-` or `outline-`. `scripts/class-rules.test.ts` fails on those and on a class that generates no CSS, such as a token name with a typo.
+- Import `tv` from `src/tv.ts`, never from `tailwind-variants` (ESLint fails): only ours knows the names of the tokens, so a class of the app replaces the one of the component. `tokens/utilities.test.ts` fails when a new token is missing there.
+- **Motion:** a change of color is `duration-fast`, what turns or slides is `duration-normal`, a large surface is `duration-slow`. Don't write `motion-reduce:` or `motion-safe:`: with reduced motion, the tokens are already zero.
 - **Never use `dark:` in components.** Modes switch through tokens, not through class variants.
 - Style Ark state with its data attributes (`data-[disabled]:`, `data-[invalid]:`, `data-[state=open]:`), not with JS-computed class names.
 - Merge user classes through `tv`'s built-in `class`/`className` handling (tailwind-merge). Don't concatenate strings.
@@ -266,8 +271,8 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 - Forward refs, spread remaining props onto the root element, and export prop types (`ButtonProps`).
 - **Document when to use it** in the comment of the exported component, the only copy: Storybook opens the docs page with it and the published types carry it. It starts with what the component is for, then `## When to use` and `## When not to use`, which names the alternative (`` Use `Select` ``: names in code marks become links). Add `## Which variant`, `## Which tone` or `## Which size` when there is a choice, and update the text when you add an option.
 - The comment of a part goes on its key in the exported object (`export const Card = { /** … */ Root }`), never on the inner `const`, which TypeScript leaves out of the types. `scripts/component-docs.test.ts` fails without these texts, and `pnpm test:package` checks them in the tarball.
-- Visible focus is mandatory (`focus-visible:` ring using `color.border.focus`).
-- Overlays (tooltip, popover, menu, select, dialog) follow the _Overlay pattern_ of [spec 0007](docs/specs/0007-tooltip/index.md): `Content` owns `Portal` → `Positioner` → content; `Root` defaults `lazyMount` and `unmountOnExit` to `true`; default positioning merges under the caller's (`{ ...defaults, ...positioning }`); every positioner uses `z-50`; visual stories open with the controlled `open` prop and wait for `data-placement` before the screenshot.
+- Visible focus is mandatory: `focus-visible:focus-ring`. Where the ring has to touch the element, add `focus-visible:outline-offset-0` or `focus-visible:-outline-offset-2`.
+- Overlays (tooltip, popover, menu, select, dialog) follow the _Overlay pattern_ of [spec 0007](docs/specs/0007-tooltip/index.md): `Content` owns `Portal` → `Positioner` → content; `Root` defaults `lazyMount` and `unmountOnExit` to `true`; default positioning merges under the caller's (`{ ...defaults, ...positioning }`); every positioner uses `z-overlay`; visual stories open with the controlled `open` prop and wait for `data-placement` before the screenshot.
 - Names: files `kebab-case`, components `PascalCase`, variants `camelCase`. Named exports only, no default exports (except Storybook meta).
 - Every public export goes through `packages/react/src/index.ts`. Adding a public export is a `minor` changeset. Removing or renaming one is a `major` changeset.
 

@@ -36,7 +36,7 @@ describe('Paper payload (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
     const expected = [
       ...paths(read('tokens/brands/triquetra.tokens.json') as Record<string, unknown>).map(css),
       ...theme('base')
-        .filter((p) => p[0] !== 'motion')
+        .filter(([group = '']) => !['motion', 'border-width', 'z-index'].includes(group))
         .map(css),
       ...theme('light')
         .filter((p) => p[0] === 'color')
@@ -70,7 +70,8 @@ describe('Paper payload (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
   });
 
   it('sends no code only token and carries descriptions', () => {
-    expect(payload.some((t) => /^--tq-(shadow|motion)-/.test(t.name))).toBe(false);
+    const codeOnly = /^--tq-(shadow|motion|border-width|z-index)-/;
+    expect(payload.some((t) => codeOnly.test(t.name))).toBe(false);
     expect(byName.get('--tq-color-bg-surface')?.description).toBe('Cards, inputs, panels.');
   });
 

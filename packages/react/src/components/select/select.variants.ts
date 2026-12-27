@@ -1,4 +1,4 @@
-import { tv, type VariantProps } from 'tailwind-variants';
+import { tv, type VariantProps } from '../../tv.js';
 
 export const selectVariants = tv({
   slots: {
@@ -11,9 +11,9 @@ export const selectVariants = tv({
     trigger: [
       'relative flex w-full min-w-0 items-center rounded-control border border-border-strong bg-bg-surface',
       'text-start font-body text-fg-default',
-      'transition-colors duration-150',
+      'transition-colors duration-fast',
       'enabled:hover:border-fg-muted',
-      'focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-border-focus',
+      'focus-visible:focus-ring focus-visible:outline-offset-0',
       'data-placeholder-shown:text-fg-muted',
       'data-invalid:border-border-negative data-invalid:focus-visible:outline-border-negative',
       'data-readonly:bg-bg-subtle',
@@ -22,20 +22,20 @@ export const selectVariants = tv({
     valueText: 'min-w-0 flex-1 truncate',
     indicator: [
       'pointer-events-none absolute inset-y-0 my-auto flex size-4 items-center justify-center text-fg-muted',
-      'transition-transform duration-150 data-[state=open]:rotate-180',
+      'transition-transform duration-normal data-[state=open]:rotate-180',
       'data-disabled:text-fg-disabled',
     ],
     clearTrigger: [
       'absolute inset-y-0 my-auto inline-flex size-6 items-center justify-center rounded-control text-fg-muted',
-      'transition-colors duration-150 hover:bg-bg-subtle hover:text-fg-default',
-      'focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-border-focus',
+      'transition-colors duration-fast hover:bg-bg-subtle hover:text-fg-default',
+      'focus-visible:focus-ring focus-visible:outline-offset-0',
     ],
     // Ark caps the positioner at the space left in the viewport; the list scrolls inside it.
-    positioner: 'z-50 flex flex-col',
+    positioner: 'z-overlay flex flex-col',
     content: [
       'flex min-h-0 flex-col gap-1 overflow-y-auto rounded-surface border border-border-default bg-bg-surface p-1',
       'font-body text-fg-default shadow-md',
-      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',
+      'focus-visible:focus-ring',
     ],
     itemGroup: 'flex flex-col gap-1',
     itemGroupLabel: 'px-2 py-1 text-xs font-medium text-fg-muted',

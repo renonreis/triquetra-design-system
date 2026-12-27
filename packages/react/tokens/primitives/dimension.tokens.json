@@ -168,6 +168,15 @@
           }
         }
       }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "2": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      }
     }
   }
 }
