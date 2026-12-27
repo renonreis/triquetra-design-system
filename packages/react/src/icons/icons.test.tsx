@@ -17,12 +17,14 @@ const SOURCES: Record<IconName, string> = {
   'checkbox-circle-line': 'System/checkbox-circle-line.svg',
   'alert-line': 'System/alert-line.svg',
   'close-circle-line': 'System/close-circle-line.svg',
+  'megaphone-line': 'Business/megaphone-line.svg',
+  'star-line': 'System/star-line.svg',
 };
 
 const names = Object.keys(ICON_PATHS) as IconName[];
 
 describe('icons (Remix Icon, spec 0011)', () => {
-  it('copies the eight icons the components draw', () => {
+  it('copies only the icons the components draw', () => {
     expect(names.toSorted()).toEqual(Object.keys(SOURCES).toSorted());
   });
 

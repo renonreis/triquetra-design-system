@@ -20,6 +20,8 @@ const USES: Record<IconName, string> = {
   'checkbox-circle-line': 'Alert positive',
   'alert-line': 'Alert warning',
   'close-circle-line': 'Alert negative',
+  'megaphone-line': 'Alert notice',
+  'star-line': 'Alert highlight',
 };
 
 /** The icons the components draw, from Remix Icon, at 16 and 20 px. */

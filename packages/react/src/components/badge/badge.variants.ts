@@ -25,6 +25,12 @@ export const badgeVariants = tv({
       informative: {
         root: 'border-status-informative-border bg-status-informative-bg text-status-informative-fg',
       },
+      notice: {
+        root: 'border-status-notice-border bg-status-notice-bg text-status-notice-fg',
+      },
+      highlight: {
+        root: 'border-status-highlight-border bg-status-highlight-bg text-status-highlight-fg',
+      },
     },
     size: {
       sm: { root: 'h-5 text-xs leading-4 [&>svg]:size-3' },
@@ -66,6 +72,20 @@ export const badgeVariants = tv({
       tone: 'informative',
       class: {
         root: 'border-status-informative-bg-strong bg-status-informative-bg-strong text-status-informative-fg-on-strong',
+      },
+    },
+    {
+      emphasis: 'strong',
+      tone: 'notice',
+      class: {
+        root: 'border-status-notice-bg-strong bg-status-notice-bg-strong text-status-notice-fg-on-strong',
+      },
+    },
+    {
+      emphasis: 'strong',
+      tone: 'highlight',
+      class: {
+        root: 'border-status-highlight-bg-strong bg-status-highlight-bg-strong text-status-highlight-fg-on-strong',
       },
     },
   ],

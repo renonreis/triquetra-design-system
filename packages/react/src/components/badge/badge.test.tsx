@@ -7,7 +7,15 @@ import { Icon } from '../../icons/icons.js';
 import { Badge, type BadgeProps } from './badge.js';
 import { badgeVariants } from './badge.variants.js';
 
-const TONES = ['neutral', 'positive', 'warning', 'negative', 'informative'] as const;
+const TONES = [
+  'neutral',
+  'positive',
+  'warning',
+  'negative',
+  'informative',
+  'notice',
+  'highlight',
+] as const;
 
 describe('Badge', () => {
   it('renders a span with its text, neutral and md by default (AC-6)', () => {
