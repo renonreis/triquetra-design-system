@@ -104,6 +104,7 @@ packages/
     scripts/token-rules.ts        # rules across the token files (pure), run by the validation
     scripts/token-contrast.ts     # contrast pairs the colors declare (pure): rule and measure
     scripts/class-rules.ts        # rules for the classes of a component; its test checks every component
+    scripts/component-docs.ts     # reads the comments of the components, and the rules they follow
     scripts/paper-tokens.ts       # Paper payload and diff (pure); paper-tokens-diff.ts is the CLI
     scripts/build-fonts.ts        # copies Geist Sans (@fontsource-variable/geist) and writes fonts.css
     src/
@@ -124,6 +125,7 @@ apps/
     src/brand/                    # brand guide and logo stories
     src/foundations/              # token documentation stories
     src/introduction.mdx
+    tests/docs/                   # Playwright checks on the built docs pages
     tests/visual/                 # Playwright specs + committed snapshots
     scripts/visual-docker.sh
   sample/                         # Next.js App Router app consuming the package (private)
@@ -257,6 +259,8 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 - Relative imports in `packages/react/src` use explicit `.js` extensions (`./button.js`, `../input/index.js`). The type build uses `NodeNext` and fails without them, so the published `.d.ts` files work under every `moduleResolution`.
 - The bundle starts with `'use client'` (Vite `banner`), so it can be imported from React Server Components. Server code can't access compound parts with a dot, so consumers use them inside their own client components. When a change affects SSR or RSC, check it with `pnpm test:e2e`.
 - Forward refs, spread remaining props onto the root element, and export prop types (`ButtonProps`).
+- **Document when to use it** in the comment of the exported component, the only copy: Storybook opens the docs page with it and the published types carry it. It starts with what the component is for, then `## When to use` and `## When not to use`, which names the alternative (`` Use `Select` ``: names in code marks become links). Add `## Which variant` or `## Which tone` when there is a choice, and update the text when you add an option.
+- The comment of a part goes on its key in the exported object (`export const Card = { /** … */ Root }`), never on the inner `const`, which TypeScript leaves out of the types. `scripts/component-docs.test.ts` fails without these texts, and `pnpm test:package` checks them in the tarball.
 - Visible focus is mandatory (`focus-visible:` ring using `color.border.focus`).
 - Overlays (tooltip, popover, menu, select, dialog) follow the _Overlay pattern_ of [spec 0007](docs/specs/0007-tooltip/index.md): `Content` owns `Portal` → `Positioner` → content; `Root` defaults `lazyMount` and `unmountOnExit` to `true`; default positioning merges under the caller's (`{ ...defaults, ...positioning }`); every positioner uses `z-50`; visual stories open with the controlled `open` prop and wait for `data-placement` before the screenshot.
 - Names: files `kebab-case`, components `PascalCase`, variants `camelCase`. Named exports only, no default exports (except Storybook meta).

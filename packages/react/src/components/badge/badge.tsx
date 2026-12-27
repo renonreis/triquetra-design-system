@@ -8,14 +8,36 @@ export interface BadgeProps extends Omit<HTMLArkProps<'span'>, 'asChild'>, Badge
 }
 
 /**
- * A small static label for status and counts. It is plain text: no role, not focusable.
- * The text must carry the meaning on its own; the `tone`, `emphasis`, dot and icon only
- * reinforce it. Give a bare count hidden context, for example
- * `<Badge>3<span className="sr-only"> unread messages</span></Badge>`.
+ * A small static label for the status of an item, or for a count. It is plain text: no role, not
+ * focusable.
  *
- * - `emphasis="strong"` fills the badge, for a status that must stand out.
- * - An `svg` passed as a direct child is sized 12 px (`sm`) or 16 px (`md`); hide it from
- *   screen readers (`aria-hidden`).
+ * ## When to use
+ *
+ * - For the state of one item in a list, a table or a title: Draft, Active, Failed.
+ * - For a count next to a name, such as unread messages.
+ *
+ * ## When not to use
+ *
+ * - For a message that needs a sentence. Use `Alert`.
+ * - For something the person clicks. Use a small `Button`.
+ * - For a hint about a control. Use `Tooltip`.
+ *
+ * ## Which tone and emphasis
+ *
+ * - The tones mean the same as in `Alert`, which describes each one. In a badge: `neutral`
+ *   (default) for Draft or a count, `positive` for Active, `warning` for Pending, `negative` for
+ *   Failed, `informative` for New, `notice` for Updated and `highlight` for Featured.
+ * - `soft` (default) fits almost every badge. `strong` fills it, for the one status that must stand
+ *   out in a list.
+ *
+ * ## Good to know
+ *
+ * - The text must carry the meaning on its own; the tone, the emphasis, the dot and the icon only
+ *   reinforce it.
+ * - Give a bare count hidden context: `<Badge>3<span className="sr-only"> unread
+ *   messages</span></Badge>`.
+ * - An `svg` passed as a direct child is sized 12 px (`sm`) or 16 px (`md`). Hide it from screen
+ *   readers (`aria-hidden`).
  */
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   { tone, size, emphasis, dot = false, className, children, ...props },

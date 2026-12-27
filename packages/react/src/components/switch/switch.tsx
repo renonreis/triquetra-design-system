@@ -7,12 +7,6 @@ const StylesContext = createContext<Styles>(switchVariants());
 const useStyles = () => useContext(StylesContext);
 
 export interface SwitchRootProps extends ArkSwitch.RootProps, SwitchVariants {}
-/**
- * The clickable `<label>` that holds the state (`checked`, `defaultChecked`, `onCheckedChange`,
- * `disabled`, `invalid`, `required`, `readOnly`, `name`, `value`). It renders the native,
- * visually hidden `<input type="checkbox" role="switch">` that forms and assistive tech use.
- * Inside `Field.Root`, it takes the field's states, ids and description.
- */
 const Root = forwardRef<HTMLLabelElement, SwitchRootProps>(function SwitchRoot(
   { size, className, children, ...props },
   ref,
@@ -29,7 +23,6 @@ const Root = forwardRef<HTMLLabelElement, SwitchRootProps>(function SwitchRoot(
 });
 
 export type SwitchControlProps = ArkSwitch.ControlProps;
-/** The track. Without children, it renders the `Thumb`. */
 const Control = forwardRef<HTMLSpanElement, SwitchControlProps>(function SwitchControl(
   { className, children, ...props },
   ref,
@@ -43,7 +36,6 @@ const Control = forwardRef<HTMLSpanElement, SwitchControlProps>(function SwitchC
 });
 
 export type SwitchThumbProps = ArkSwitch.ThumbProps;
-/** The knob that slides to the end of the track while checked. */
 const Thumb = forwardRef<HTMLSpanElement, SwitchThumbProps>(function SwitchThumb(
   { className, ...props },
   ref,
@@ -53,7 +45,6 @@ const Thumb = forwardRef<HTMLSpanElement, SwitchThumbProps>(function SwitchThumb
 });
 
 export type SwitchLabelProps = ArkSwitch.LabelProps;
-/** Required: it names the switch (`aria-labelledby`). */
 const Label = forwardRef<HTMLSpanElement, SwitchLabelProps>(function SwitchLabel(
   { className, ...props },
   ref,
@@ -62,5 +53,39 @@ const Label = forwardRef<HTMLSpanElement, SwitchLabelProps>(function SwitchLabel
   return <ArkSwitch.Label ref={ref} className={styles.label({ className })} {...props} />;
 });
 
-/** On/off toggle built on Ark UI: `Root` (label + state), `Control`, `Thumb`, `Label`. */
-export const Switch = { Root, Control, Thumb, Label };
+/**
+ * Turns one setting on or off, at once.
+ *
+ * ## When to use
+ *
+ * - For a setting that takes effect as soon as it changes, such as dark mode or email
+ *   notifications.
+ *
+ * ## When not to use
+ *
+ * - When the choice only counts after a Save or Send button. Use `Checkbox`.
+ * - To agree with something, such as the terms. Use `Checkbox`.
+ * - To pick between two named options, such as Monthly and Yearly. Use `RadioGroup`.
+ * - To run an action. Use `Button`.
+ *
+ * ## Good to know
+ *
+ * - Name the setting, not its state: "Email notifications", not "Turn on notifications". The label
+ *   stays the same when it changes.
+ * - If saving the change fails, put the switch back and say so in an `Alert`.
+ */
+export const Switch = {
+  /**
+   * The clickable `<label>` that holds the state (`checked`, `defaultChecked`, `onCheckedChange`,
+   * `disabled`, `invalid`, `required`, `readOnly`, `name`, `value`). It renders the native,
+   * visually hidden `<input type="checkbox" role="switch">` that forms and assistive tech use.
+   * Inside `Field.Root`, it takes the field's states, ids and description.
+   */
+  Root,
+  /** The track. Without children, it renders the `Thumb`. */
+  Control,
+  /** The knob that slides to the end of the track while checked. */
+  Thumb,
+  /** Required: it names the switch (`aria-labelledby`). */
+  Label,
+};

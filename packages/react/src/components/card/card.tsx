@@ -33,7 +33,6 @@ const Header = forwardRef<HTMLDivElement, CardHeaderProps>(function CardHeader(
   return <ark.div ref={ref} className={useCardStyles('Header').header({ className })} {...props} />;
 });
 
-/** Renders an `h3` by default. Use `asChild` to pick the right heading level for the page. */
 export type CardTitleProps = HTMLArkProps<'h3'>;
 const Title = forwardRef<HTMLHeadingElement, CardTitleProps>(function CardTitle(
   { className, ...props },
@@ -72,5 +71,39 @@ const Footer = forwardRef<HTMLDivElement, CardFooterProps>(function CardFooter(
   return <ark.div ref={ref} className={useCardStyles('Footer').footer({ className })} {...props} />;
 });
 
-/** Container for related content and actions. Compose with `Card.Root`, `Card.Header`, … */
-export const Card = { Root, Header, Title, Description, Body, Footer };
+/**
+ * A surface that groups content and actions about one subject.
+ *
+ * ## When to use
+ *
+ * - For items of the same kind in a list or a grid: projects, plans, reports.
+ * - To separate one part of a page from the rest, such as a form or a danger zone.
+ *
+ * ## When not to use
+ *
+ * - For a message about a status. Use `Alert`.
+ * - For content that opens over the page. Use `Dialog`, or `Popover` when the page stays usable.
+ * - To pick one of several options. A card is not a control: use `RadioGroup`.
+ * - Around every section. A heading and space are often enough.
+ *
+ * ## Which variant
+ *
+ * - `outline` (default): part of the page. Use it for lists, grids and sections.
+ * - `elevated`: one card above the page, such as a sign in form, or a card on a background where a
+ *   border would fade.
+ * - Do not mix the two in the same group.
+ */
+export const Card = {
+  /** The surface. `size` sets the padding, the gaps and the size of the title. */
+  Root,
+  /** Groups the title and the description. */
+  Header,
+  /** Renders an `h3`. Use `asChild` to pick the right heading level for the page. */
+  Title,
+  /** One or two sentences under the title, in a softer color. Renders a `p`. */
+  Description,
+  /** The main content. */
+  Body,
+  /** The actions, in a row. */
+  Footer,
+};

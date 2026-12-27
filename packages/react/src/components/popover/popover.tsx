@@ -10,22 +10,6 @@ const useStyles = () => useContext(PopoverStylesContext);
 
 export type PopoverRootProps = ArkPopover.RootProps;
 
-/**
- * A panel opened by a click on its trigger, for interactive content: text, links, a small form.
- * Ark UI handles focus (it moves into the panel and returns to the trigger), Escape, the outside
- * click, `role="dialog"` and the ids that link trigger, panel, title and description.
- *
- * - Name every popover: render `Popover.Title`, or pass `aria-label` to `Popover.Content`.
- * - It is not modal: the page stays usable and Tab moves on after the panel. For a task that must
- *   block the page, use `Dialog`.
- * - Focus goes to the first focusable element; pass `initialFocusEl` to choose another one. Keep
- *   `Popover.CloseTrigger` last so it is not the first one.
- * - For a short hint on hover and focus, use `Tooltip`.
- *
- * Defaults: placement `bottom`, never larger than the space left in the viewport (the
- * panel scrolls inside, so give long text a focusable element such as `Popover.CloseTrigger`), and nothing in the DOM
- * while closed (`lazyMount`, `unmountOnExit`). Every default can be overridden.
- */
 function Root({ lazyMount = true, unmountOnExit = true, positioning, ...props }: PopoverRootProps) {
   return (
     <PopoverStylesContext.Provider value={popoverVariants()}>
@@ -40,7 +24,6 @@ function Root({ lazyMount = true, unmountOnExit = true, positioning, ...props }:
 }
 
 export type PopoverTriggerProps = ArkPopover.TriggerProps;
-/** Opens and closes the panel. Usually rendered with `asChild` around a `Button`. */
 const Trigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>(function PopoverTrigger(
   { className, ...props },
   ref,
@@ -49,7 +32,6 @@ const Trigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>(function Popo
 });
 
 export type PopoverContentProps = ArkPopover.ContentProps;
-/** Positioner and panel, rendered in a portal. */
 const Content = forwardRef<HTMLDivElement, PopoverContentProps>(function PopoverContent(
   { className, ...props },
   ref,
@@ -65,7 +47,6 @@ const Content = forwardRef<HTMLDivElement, PopoverContentProps>(function Popover
 });
 
 export type PopoverHeaderProps = HTMLArkProps<'div'>;
-/** Groups the title and the description. Leaves room for the corner close button. */
 const Header = forwardRef<HTMLDivElement, PopoverHeaderProps>(function PopoverHeader(
   { className, ...props },
   ref,
@@ -74,7 +55,6 @@ const Header = forwardRef<HTMLDivElement, PopoverHeaderProps>(function PopoverHe
 });
 
 export type PopoverTitleProps = ArkPopover.TitleProps;
-/** Names the panel (`aria-labelledby`). Renders an `h2`; use `asChild` for another level. */
 const Title = forwardRef<HTMLHeadingElement, PopoverTitleProps>(function PopoverTitle(
   { className, ...props },
   ref,
@@ -83,7 +63,6 @@ const Title = forwardRef<HTMLHeadingElement, PopoverTitleProps>(function Popover
 });
 
 export type PopoverDescriptionProps = ArkPopover.DescriptionProps;
-/** Describes the panel (`aria-describedby`). */
 const Description = forwardRef<HTMLDivElement, PopoverDescriptionProps>(function PopoverDescription(
   { className, ...props },
   ref,
@@ -114,10 +93,6 @@ const Footer = forwardRef<HTMLDivElement, PopoverFooterProps>(function PopoverFo
 });
 
 export type PopoverCloseTriggerProps = ArkPopover.CloseTriggerProps;
-/**
- * Without children, renders the corner "×" icon button labelled "Close".
- * With `asChild`, wraps your own element (for example a "Cancel" Button), which keeps its name.
- */
 const CloseTrigger = forwardRef<HTMLButtonElement, PopoverCloseTriggerProps>(
   function PopoverCloseTrigger({ className, children, asChild, ...props }, ref) {
     const styles = useStyles();
@@ -161,15 +136,59 @@ function CloseIcon() {
   return <Icon name="close-line" width={16} height={16} />;
 }
 
-/** Popover built on Ark UI. Compose with `Popover.Root`, `Popover.Trigger`, `Popover.Content`, … */
+/**
+ * A panel next to its trigger, opened by a click, for interactive content: text, links, a small
+ * form.
+ *
+ * ## When to use
+ *
+ * - For details or a small task about a control, while the page stays usable: share a link, filter
+ *   a list.
+ *
+ * ## When not to use
+ *
+ * - For a task that must block the page. Use `Dialog`.
+ * - For a list of actions. Use `Menu`.
+ * - For a short hint on hover and focus. Use `Tooltip`.
+ * - To pick a value from a list. Use `Select`.
+ *
+ * ## Good to know
+ *
+ * - Name every popover: render `Popover.Title`, or pass `aria-label` to `Popover.Content`.
+ * - Focus goes to the first focusable element. Pass `initialFocusEl` to choose another one, and
+ *   keep `Popover.CloseTrigger` last so it is not the first one.
+ * - Long text scrolls inside the panel, so give it a focusable element, such as
+ *   `Popover.CloseTrigger`.
+ */
 export const Popover = {
+  /**
+   * Holds the state. Ark UI handles focus (it moves into the panel and returns to the trigger),
+   * Escape, the outside click, `role="dialog"` and the ids that link trigger, panel, title and
+   * description. It is not modal: Tab moves on after the panel. Defaults: placement `bottom`, never
+   * larger than the space left in the viewport, and nothing in the DOM while closed (`lazyMount`,
+   * `unmountOnExit`). Every default can be overridden.
+   */
   Root,
+  /**
+   * Opens and closes the panel. Usually rendered with `asChild` around a `Button`. With more than
+   * one trigger, give each a `value`.
+   */
   Trigger,
+  /** Positioner and panel, rendered in a portal. */
   Content,
+  /** Groups the title and the description. Leaves room for the corner close button. */
   Header,
+  /** Names the panel (`aria-labelledby`). Renders an `h2`; use `asChild` for another level. */
   Title,
+  /** Describes the panel (`aria-describedby`). */
   Description,
+  /** The main content. */
   Body,
+  /** The actions, aligned to the end. */
   Footer,
+  /**
+   * Without children, renders the corner "×" icon button labelled "Close". With `asChild`, wraps
+   * your own element (for example a "Cancel" Button), which keeps its name.
+   */
   CloseTrigger,
 };

@@ -40,11 +40,6 @@ export { createListCollection };
 export interface SelectRootProps<T extends CollectionItem = CollectionItem>
   extends ArkSelect.RootProps<T>, SelectVariants {}
 
-/**
- * Single or multiple (`multiple`) select. Ark UI handles keyboard navigation, typeahead,
- * focus, ARIA and the hidden native `<select>` used for forms. Inside `Field.Root`, the field's
- * `invalid`, `disabled`, `required` and `readOnly` states and ids are picked up automatically.
- */
 const Root = forwardRef(function SelectRoot(
   {
     size,
@@ -86,7 +81,6 @@ const Root = forwardRef(function SelectRoot(
 ) => ReactElement;
 
 export type SelectLabelProps = ArkSelect.LabelProps;
-/** Names the trigger. Inside `Field.Root`, it takes the field's label id. */
 const Label = forwardRef<HTMLLabelElement, SelectLabelProps>(function SelectLabel(
   { className, ...props },
   ref,
@@ -95,7 +89,6 @@ const Label = forwardRef<HTMLLabelElement, SelectLabelProps>(function SelectLabe
 });
 
 export type SelectControlProps = ArkSelect.ControlProps;
-/** Wraps the trigger and the optional clear button. */
 const Control = forwardRef<HTMLDivElement, SelectControlProps>(function SelectControl(
   { className, ...props },
   ref,
@@ -104,7 +97,6 @@ const Control = forwardRef<HTMLDivElement, SelectControlProps>(function SelectCo
 });
 
 export type SelectTriggerProps = ArkSelect.TriggerProps;
-/** The combobox button. Usually holds `Select.ValueText` and `Select.Indicator`. */
 const Trigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(function SelectTrigger(
   { className, ...props },
   ref,
@@ -122,7 +114,6 @@ const Trigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(function Selec
 });
 
 export type SelectValueTextProps = ArkSelect.ValueTextProps;
-/** Selected item label(s), comma-separated when `multiple`; shows `placeholder` when empty. */
 const ValueText = forwardRef<HTMLSpanElement, SelectValueTextProps>(function SelectValueText(
   { className, ...props },
   ref,
@@ -133,7 +124,6 @@ const ValueText = forwardRef<HTMLSpanElement, SelectValueTextProps>(function Sel
 });
 
 export type SelectIndicatorProps = ArkSelect.IndicatorProps;
-/** Chevron inside the trigger (hidden from assistive tech). Rotates while open. */
 const Indicator = forwardRef<HTMLDivElement, SelectIndicatorProps>(function SelectIndicator(
   { className, children, ...props },
   ref,
@@ -146,11 +136,6 @@ const Indicator = forwardRef<HTMLDivElement, SelectIndicatorProps>(function Sele
 });
 
 export type SelectClearTriggerProps = ArkSelect.ClearTriggerProps;
-/**
- * Clears the value. Place it inside `Select.Control`, after the trigger. Hidden while nothing
- * is selected, and not rendered while the select is disabled or read-only. Labelled
- * "Clear value" by default (Ark `translations.clearTriggerLabel`).
- */
 const ClearTrigger = forwardRef<HTMLButtonElement, SelectClearTriggerProps>(
   function SelectClearTrigger({ className, children, ...props }, ref) {
     const { disabled } = useSelectContext();
@@ -167,7 +152,6 @@ const ClearTrigger = forwardRef<HTMLButtonElement, SelectClearTriggerProps>(
 );
 
 export type SelectContentProps = ArkSelect.ContentProps;
-/** Positioner and listbox, rendered in a portal. Holds `Select.Item`s and `Select.ItemGroup`s. */
 const Content = forwardRef<HTMLDivElement, SelectContentProps>(function SelectContent(
   { className, ...props },
   ref,
@@ -193,7 +177,6 @@ const ItemGroup = forwardRef<HTMLDivElement, SelectItemGroupProps>(function Sele
 });
 
 export type SelectItemGroupLabelProps = ArkSelect.ItemGroupLabelProps;
-/** Names its `Select.ItemGroup`. */
 const ItemGroupLabel = forwardRef<HTMLDivElement, SelectItemGroupLabelProps>(
   function SelectItemGroupLabel({ className, ...props }, ref) {
     return (
@@ -207,7 +190,6 @@ const ItemGroupLabel = forwardRef<HTMLDivElement, SelectItemGroupLabelProps>(
 );
 
 export type SelectItemProps = ArkSelect.ItemProps;
-/** An option. `item` must come from the root's `collection`. Holds `ItemText` and `ItemIndicator`. */
 const Item = forwardRef<HTMLDivElement, SelectItemProps>(function SelectItem(
   { className, ...props },
   ref,
@@ -226,7 +208,6 @@ const ItemText = forwardRef<HTMLDivElement, SelectItemTextProps>(function Select
 });
 
 export type SelectItemIndicatorProps = ArkSelect.ItemIndicatorProps;
-/** Check mark shown on selected items (hidden from assistive tech; `aria-selected` carries it). */
 const ItemIndicator = forwardRef<HTMLDivElement, SelectItemIndicatorProps>(
   function SelectItemIndicator({ className, children, ...props }, ref) {
     return (
@@ -254,21 +235,64 @@ function CloseIcon() {
 }
 
 /**
- * Select built on Ark UI. Compose with `Select.Root`, `Select.Label`, `Select.Control`,
- * `Select.Trigger`, `Select.ValueText`, `Select.Indicator`, `Select.Content`, `Select.Item`, …
+ * Picks one value, or several with `multiple`, from a list that opens on demand.
+ *
+ * ## When to use
+ *
+ * - For more than about five options, or when there is no room to show them all.
+ *
+ * ## When not to use
+ *
+ * - For a few options worth comparing. Use `RadioGroup`, which shows them all.
+ * - For a list of actions. Use `Menu`.
+ * - For a value that is not on a list. Use `Input`.
+ * - To turn one setting on or off. Use `Switch`.
+ *
+ * ## Good to know
+ *
+ * - Typing jumps to an option, but there is no search field, so a list with hundreds of options is
+ *   hard to use.
+ * - Order the options in a way people expect, and use `Select.ItemGroup` when they fall into
+ *   groups.
+ * - Add `Select.ClearTrigger` when the value is optional.
  */
 export const Select = {
+  /**
+   * Single or multiple (`multiple`) select. Ark UI handles keyboard navigation, typeahead, focus,
+   * ARIA and the hidden native `<select>` used for forms. Inside `Field.Root`, the field's
+   * `invalid`, `disabled`, `required` and `readOnly` states and ids are picked up automatically.
+   */
   Root,
+  /** Names the trigger. Inside `Field.Root`, it takes the field's label id. */
   Label,
+  /** Wraps the trigger and the optional clear button. */
   Control,
+  /** The combobox button. Usually holds `Select.ValueText` and `Select.Indicator`. */
   Trigger,
+  /** Selected item label(s), comma-separated when `multiple`; shows `placeholder` when empty. */
   ValueText,
+  /** Chevron inside the trigger (hidden from assistive tech). Rotates while open. */
   Indicator,
+  /**
+   * Clears the value. Place it inside `Select.Control`, after the trigger. Hidden while nothing is
+   * selected, and not rendered while the select is disabled or read-only. Labelled "Clear value" by
+   * default (Ark `translations.clearTriggerLabel`).
+   */
   ClearTrigger,
+  /** Positioner and listbox, rendered in a portal. Holds `Select.Item`s and `Select.ItemGroup`s. */
   Content,
+  /** Groups options under a `Select.ItemGroupLabel`, which names the group. */
   ItemGroup,
+  /** Names its `Select.ItemGroup`. */
   ItemGroupLabel,
+  /**
+   * An option. `item` must come from the root's `collection`. Holds `ItemText` and `ItemIndicator`.
+   */
   Item,
+  /** The text of the option, also shown in the trigger when it is selected. */
   ItemText,
+  /**
+   * Check mark shown on selected items (hidden from assistive tech; `aria-selected` carries it).
+   */
   ItemIndicator,
 };
