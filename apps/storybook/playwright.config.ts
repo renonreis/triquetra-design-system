@@ -5,7 +5,8 @@ import { defineConfig } from '@playwright/test';
  * stories tagged `visual`, in light and dark (tests/visual). Screenshots are OS-sensitive: run them
  * only in the Playwright Docker image (`pnpm test:visual:docker`, `pnpm test:visual:update`) or in CI.
  *
- * tests/tokens opens no story: it switches brand, theme and mode in a plain page.
+ * tests/tokens takes no screenshot: it switches brand, theme and mode in a plain page, and in three
+ * stories to see which token a component reads.
  */
 export default defineConfig({
   testDir: 'tests',

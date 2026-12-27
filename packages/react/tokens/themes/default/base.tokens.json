@@ -195,5 +195,15 @@
       "$value": "{primitive.z-index.50}",
       "$description": "Everything that opens over the page."
     }
+  },
+  "component": {
+    "$description": "The shape of one component, for a theme that changes it alone.",
+    "button": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control}",
+        "$description": "Corners of Button."
+      }
+    }
   }
 }

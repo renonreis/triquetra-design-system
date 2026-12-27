@@ -2,12 +2,17 @@
   "$description": "Theme for tests only (scripts/test-build.ts).",
   "radius": {
     "$type": "dimension",
-    "control": { "$value": "{primitive.radius.full}" }
+    "control": { "$value": "{primitive.radius.sm}" }
   },
   "motion": {
     "duration": {
       "$type": "duration",
       "fast": { "$value": "{primitive.duration.300}" }
+    }
+  },
+  "component": {
+    "button": {
+      "radius": { "$type": "dimension", "$value": "{radius.full}" }
     }
   }
 }

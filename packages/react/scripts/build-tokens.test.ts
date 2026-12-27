@@ -33,6 +33,13 @@ describe('a second brand and a second theme', () => {
     expect(failing).toEqual([]);
   });
 
+  it('take Button along with the other controls, or change it alone', () => {
+    const corners = (name: string) =>
+      ['component.button.radius', 'radius.control'].map((path) => values[name]?.[path]?.value);
+    expect(corners('acme/default/light')).toEqual(['0px', '0px']);
+    expect(corners('triquetra/campaign/light')).toEqual(['9999px', '4px']);
+  });
+
   it('change nothing in the published ones', () => {
     for (const [name, tokens] of Object.entries(published))
       expect(values[name], name).toEqual(tokens);

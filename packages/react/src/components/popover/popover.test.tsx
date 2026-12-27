@@ -354,7 +354,7 @@ describe('Popover', () => {
       </Popover.Root>,
     );
     expect(screen.getByRole('button', { name: 'Discard' })).toBe(ref.current);
-    expect(ref.current).toHaveClass('mt-2', 'rounded-control');
+    expect(ref.current).toHaveClass('mt-2', 'rounded-button');
     expect(ref.current).not.toHaveClass('absolute');
     expect(screen.getByRole('button', { name: 'Dismiss' })).toHaveClass('absolute');
   });

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'tailwindcss';
 import { describe, expect, it } from 'vitest';
+import { usedClasses } from '../scripts/class-rules.ts';
 import resolved from '../src/styles/generated/tokens.json' with { type: 'json' };
 import { tv } from '../src/tv.js';
 
@@ -20,17 +21,19 @@ const UTILITIES: Record<string, [utility: string, property: string]> = {
   'motion.easing': ['ease', 'transition-timing-function'],
   'border-width': ['border', 'border-width'],
   'z-index': ['z', 'z-index'],
+  'component.button.radius': ['rounded-button', 'border-radius'],
 };
 
 const tokens = Object.keys(resolved['triquetra/default/light']).map((path) => {
-  const [group, entry] = Object.entries(UTILITIES).find(([g]) => path.startsWith(`${g}.`)) ?? [];
+  const [group, entry] =
+    Object.entries(UTILITIES).find(([g]) => `${path}.`.startsWith(`${g}.`)) ?? [];
   if (!group || !entry) throw new Error(`${path}: add its group to UTILITIES.`);
   const [prefix, property] = entry;
   return {
     path,
-    group,
     prefix,
-    utility: `${prefix}-${path.slice(group.length + 1).replaceAll('.', '-')}`,
+    property,
+    utility: `${prefix}${path.slice(group.length).replaceAll('.', '-')}`,
     declaration: `${property}: var(--tq-${path.replaceAll('.', '-')});`,
   };
 });
@@ -51,10 +54,23 @@ describe('Tailwind utilities (spec 0001)', () => {
 // The merge drops a class only when it knows that another one sets the same property. With both, the
 // order of the CSS decides, not the app.
 describe('Merge with the classes of the app (src/tv.ts)', () => {
-  it.each(tokens)('replaces $utility', ({ group, prefix, utility }) => {
+  it.each(tokens)('replaces $utility', ({ prefix, property, utility }) => {
     const [other = `${prefix}-10`] = tokens
-      .filter((token) => token.group === group && token.utility !== utility)
+      .filter((token) => token.property === property && token.utility !== utility)
       .map((token) => token.utility);
     expect(tv({ base: utility })({ class: other })).toBe(other);
+  });
+});
+
+// A theme that changes a token nobody reads changes nothing, and in the default theme it looks right.
+describe('The shape of a component', () => {
+  const shapes = tokens.filter(({ path }) => path.startsWith('component.'));
+
+  it.each(shapes)('$path reaches its component', ({ path, utility }) => {
+    const [, component = ''] = path.split('.');
+    const folder = join(import.meta.dirname, '../src/components', component);
+    const file = join(folder, `${component}.variants.ts`);
+    const used = usedClasses(file, readFileSync(file, 'utf8')).map(({ name }) => name);
+    expect(used).toContain(utility);
   });
 });

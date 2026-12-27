@@ -1,5 +1,5 @@
 import { globSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { classProblem, usedClasses } from './class-rules.js';
 
@@ -21,7 +21,7 @@ describe('classes of the components', () => {
   it('use only utilities of semantic tokens that exist', () => {
     const problems = files.flatMap((file) =>
       usedClasses(file, readFileSync(file, 'utf8')).flatMap(({ name, line }) => {
-        const problem = classProblem(name);
+        const problem = classProblem(name, basename(dirname(file)));
         return problem ? [`src/${relative(src, file)}:${String(line)} ${problem}`] : [];
       }),
     );
@@ -63,6 +63,23 @@ describe('classProblem', () => {
   ])('rejects %s, a number no token controls', (name) => {
     expect(classProblem(name)).toMatch(/is a number no token controls/);
   });
+
+  it.each([['rounded-button'], ['!rounded-button'], ['first:rounded-t-button!']])(
+    'accepts %s only in Button',
+    (name) => {
+      expect(classProblem(name, 'button')).toBeUndefined();
+      expect(classProblem(name, 'card')).toMatch(/is the shape of "button" only/);
+      expect(classProblem(name)).toMatch(/is the shape of "button" only/);
+    },
+  );
+
+  // Neither has a token yet, so they fail for that and not as the shape of Button.
+  it.each([['rounded-button-group'], ['cursor-button']])(
+    'does not take %s for its shape',
+    (name) => {
+      expect(classProblem(name, 'button-group')).toMatch(/generates no CSS/);
+    },
+  );
 
   it.each([['bg-blue-500'], ['text-grey-900'], ['hover:border-slate-200/50']])(
     'rejects %s, a palette color',

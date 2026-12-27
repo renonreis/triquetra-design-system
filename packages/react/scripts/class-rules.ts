@@ -4,6 +4,7 @@ import { compile } from 'tailwindcss';
 import colors from 'tailwindcss/colors';
 import ts from 'typescript';
 import primitives from '../tokens/primitives/color.tokens.json' with { type: 'json' };
+import base from '../tokens/themes/default/base.tokens.json' with { type: 'json' };
 
 /** A class written in the source of a component, and where. */
 export interface UsedClass {
@@ -22,6 +23,13 @@ const PALETTE_COLOR = new RegExp(`-(${[...palettes].join('|')})-\\d+(/|$)`);
 
 /** Utilities that take any number, even with the default theme off. */
 const LOOSE_NUMBER = /^[!-]*(duration|delay|z|outline)-\d/;
+
+const shaped = Object.keys(base.component).filter((name) => !name.startsWith('$'));
+/**
+ * A corner with the whole name of a component, such as `rounded-button` or `rounded-t-button`. So
+ * `rounded-button-group` is not the shape of `button`, nor `cursor-progress` the one of `progress`.
+ */
+const COMPONENT_SHAPE = new RegExp(`^!?rounded-(?:[a-z]{1,2}-)?(${shaped.join('|')})!?$`);
 
 /** Splits `data-[state=open]:p-1` into variants and utility, leaving `:` inside brackets alone. */
 const splitClass = (name: string) => {
@@ -45,8 +53,8 @@ const generatesCss = (name: string) => {
   return generates;
 };
 
-/** What is wrong with a class in a component, or `undefined`. */
-export function classProblem(name: string): string | undefined {
+/** What is wrong with a class of a component (the name of its folder), or `undefined`. */
+export function classProblem(name: string, component?: string): string | undefined {
   if (MARKER.test(name)) return undefined;
   const { variants, utility } = splitClass(name);
   // Brackets in a variant select a state (`data-[state=open]:`), except in a breakpoint.
@@ -58,6 +66,11 @@ export function classProblem(name: string): string | undefined {
   }
   if (PALETTE_COLOR.test(utility)) {
     return `"${name}" is a palette color. Use a semantic one, such as "bg-bg-surface".`;
+  }
+  // In the default theme it looks right, because both tokens have the same value.
+  const owner = COMPONENT_SHAPE.exec(utility)?.[1];
+  if (owner && owner !== component) {
+    return `"${name}" is the shape of "${owner}" only. Use a shared one, such as "rounded-control".`;
   }
   if (!generatesCss(name)) {
     return `"${name}" generates no CSS. Check its name: the tokens are in src/styles/generated/theme.css.`;

@@ -87,6 +87,47 @@
       },
       "additionalProperties": false
     },
+    "component": {
+      "description": "The shape of each component, by its name. Never a color: colors stay semantic, where each one declares its contrast.",
+      "type": "object",
+      "properties": {
+        "$type": {
+          "const": "dimension"
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$extensions": {
+          "type": "object"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9]+(-[a-z0-9]+)*$": {
+          "type": "object",
+          "properties": {
+            "$type": {
+              "const": "dimension"
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object"
+            },
+            "radius": {
+              "$ref": "#/$defs/token",
+              "properties": {
+                "$type": {
+                  "const": "dimension"
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "contrast": {
       "description": "Where a color is read and the WCAG 2.2 AA minimum there (4.5 for text, 3 for control borders and focus), or why it needs none. The paths go without `color.`, and without braces so that Style Dictionary does not read them as aliases.",
       "anyOf": [
@@ -152,6 +193,9 @@
         "properties": {
           "$description": {
             "type": "string"
+          },
+          "component": {
+            "$ref": "#/$defs/component"
           }
         },
         "patternProperties": {
