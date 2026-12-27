@@ -1,15 +1,7 @@
-import { spawnSync } from 'node:child_process';
-import {
-  cpSync,
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { BUILD_TIMEOUT, buildCopy, readTree } from './test-build.ts';
 import { checkContrast, contrastPairs, measure } from './token-contrast.ts';
 import {
   checkDescriptions,
@@ -26,7 +18,6 @@ import {
 const ROOT = resolve(import.meta.dirname, '..');
 const alias = (path: string) => `{${path}}`;
 const literal = { colorSpace: 'oklch', components: [0.2, 0.01, 250] };
-const readTree = (path: string) => JSON.parse(readFileSync(path, 'utf8')) as TokenTree;
 
 /**
  * Sets tokens in a token file, new by default: `file({ 'radius.sm': '{primitive.radius.sm}' })`.
@@ -237,37 +228,19 @@ describe('declared contrast (spec 0001)', () => {
   });
 });
 
-describe('token build (spec 0001)', () => {
-  /** tokens.json: every token of each `brand/theme/mode`. */
-  type Values = Record<string, Record<string, { value: unknown } | undefined> | undefined>;
-
+describe('token build (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
   /**
    * Runs the real build with tokens set in some files, by path from tokens/themes:
    * `{ 'default/dark': { 'color.fg.muted': … } }`.
    */
-  function buildWith(files: Record<string, Record<string, unknown>>) {
-    // A copy of the build inside the package, so it resolves the same node_modules.
-    const dir = mkdtempSync(join(ROOT, '.token-rules-'));
-    try {
-      for (const folder of ['scripts', 'tokens'])
-        cpSync(join(ROOT, folder), join(dir, folder), {
-          recursive: true,
-          filter: (path) => !path.endsWith('.test.ts'),
-        });
+  const buildWith = (files: Record<string, Record<string, unknown>>) =>
+    buildCopy((dir) => {
       for (const [name, tokens] of Object.entries(files)) {
-        const path = join(dir, `tokens/themes/${name}.tokens.json`);
+        const path = join(dir, `themes/${name}.tokens.json`);
         mkdirSync(dirname(path), { recursive: true });
         writeFileSync(path, JSON.stringify(file(tokens, existsSync(path) ? readTree(path) : {})));
       }
-      const run = spawnSync(process.execPath, [join(dir, 'scripts/build-tokens.ts')], {
-        encoding: 'utf8',
-      });
-      const output = join(dir, 'src/styles/generated/tokens.json');
-      return { ...run, values: (existsSync(output) ? readTree(output) : {}) as Values };
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  }
+    });
 
   /** The same colors in both mode files of a theme. */
   function inBothModes(theme: string, colors: Record<string, unknown>) {
