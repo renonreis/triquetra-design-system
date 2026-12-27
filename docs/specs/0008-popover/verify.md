@@ -29,7 +29,7 @@ _Steps derived from spec 0008 acceptance criteria. `/check verify` runs these; `
 - [x] `pnpm --filter @renonreis/triquetra exec vitest run src/components/popover scripts/component-docs.test.ts` → ref, props, `asChild`, axe and the comments → AC-15, AC-17
 - [x] `pnpm --filter @triquetra/storybook exec vitest run popover` → `WithAnchor` (8 px from the field, centered on it) and `AnchorInteraction` (focus after Escape and "×", a press on the field closes), in light and dark; the stories without an anchor pass unchanged → AC-15, AC-16
 - [x] `pnpm test:package` → the comment on `Popover.Anchor` is in the published types → AC-17
-- [ ] Visual regression in CI → new images for `WithAnchor`, and no other image changed → AC-15
+- [x] Visual regression in CI → new images for `WithAnchor`, and no other image changed → AC-15
 
 ## Acceptance criteria coverage
 
