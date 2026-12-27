@@ -1,7 +1,8 @@
 # 0013. Paper catalog rollout
 
 **Date**: 2026-12-19
-**Status**: Accepted
+**Status**: Retired
+**Amended**: 2026-12-26, retired with [spec 0012](../0012-paper-components/index.md). Every run in the rollout list is done; AC-7 is dropped, so the `Components` page stays as it is.
 **Amended**: 2026-12-19, the RadioGroup run's three rule proposals, approved by the maintainer (context props on part components, placing a new artboard, story markup in cells)
 
 ## Summary

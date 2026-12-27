@@ -1,5 +1,7 @@
 # 0012. Component registry
 
+**Frozen on 2026-12-26.** Paper no longer mirrors components (_Retirement_ in [index.md](index.md)). No sync reads this table, and it stays at 0.9.0.
+
 The Paper components that mirror DS components, with their links. The _Paper component sync_ in `AGENTS.md` reads this table; a run under spec 0012 writes it. A row is added when a run creates and links a component, and its commit and version change only when a sync updates the component. Each component's export is saved in [components/](components/).
 
 File `01M7R4TP595GEKCEE8SHQCTJMX`. Every link has `importSource` `@renonreis/triquetra` and `repoUrl` `git@github.com:renonreis/triquetra-design-system.git`.
