@@ -1,0 +1,13 @@
+# How gaia (https://github.com/renonreis/gaia-harness) works on this repository.
+# The packages are installed before these commands, with `pnpm install --frozen-lockfile`.
+checks = [
+  "pnpm lint",
+  "pnpm typecheck",
+  "pnpm turbo run test --filter=@renonreis/triquetra",
+  "pnpm turbo run test --filter=@triquetra/storybook",
+  "pnpm turbo run build build-storybook",
+  "pnpm test:e2e",
+  "pnpm test:package",
+]
+# CI makes these images, on linux/amd64. When only this check fails, a person decides.
+visual_checks = ["Visual regression"]
