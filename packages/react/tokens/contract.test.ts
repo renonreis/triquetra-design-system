@@ -88,8 +88,20 @@ describe('token contract (spec 0001)', () => {
     ],
     ['a token with no type', { space: { '4': { $value: 1 } } }, /no \$type/],
     ['an unknown root group', { colour: {} }, /unknown key "colour"/],
+    ['$deprecated: false', space('{primitive.space.4}', { $deprecated: false }), /expected true/],
+    ['an empty $deprecated', space('{primitive.space.4}', { $deprecated: '' }), /\$deprecated: /],
+    [
+      '$deprecated on a group',
+      { space: { ...space('{primitive.space.4}').space, $deprecated: true } },
+      /unknown key "\$deprecated"/,
+    ],
   ])('rejects %s', (_, file, message) => {
     expect(validate('theme', file).join('\n')).toMatch(message);
+  });
+
+  it.each([true, 'Use space.5.'])('accepts $deprecated on a token: %j', (deprecated) => {
+    const file = space('{primitive.space.4}', { $deprecated: deprecated });
+    expect(validate('theme', file)).toEqual([]);
   });
 
   it('fails on a schema keyword the checker does not support', () => {

@@ -2,9 +2,10 @@
  * Rules across the token files (spec 0001). Pure functions, no I/O.
  *
  * `tokens/contract.schema.json` checks the shape of one file. These rules check the rest: where each
- * token points, whether it reaches the code and whether two files agree. `validate()` runs them, so
- * a wrong token stops the build, not later in the Paper payload.
+ * token points, whether it reaches the code, whether it says when to use it and whether two files
+ * agree. `validate()` runs them, so a wrong token stops the build, not later in the Paper payload.
  */
+import { isDeepStrictEqual } from 'node:util';
 
 export type TokenTree = Record<string, unknown>;
 
@@ -48,9 +49,13 @@ const LITERALS = [/^color\.bg\.overlay$/, /^shadow\./];
 /** The only groups that may change between light and dark. */
 const PER_MODE = ['color', 'shadow'];
 
-/** A token as written, with the `$type` it has: its own, or the one of the nearest group. */
+/** What a token says besides its value. Light and dark say the same. */
+const METADATA = ['$description', '$extensions', '$deprecated'];
+
+/** A token as written, its group and the `$type` it has: its own, or the one of the nearest group. */
 export interface TokenNode {
   token: TokenTree;
+  group: TokenTree;
   type?: string;
 }
 
@@ -69,7 +74,7 @@ export function tokensIn(
     const node = child as TokenTree;
     const path = [...prefix, key];
     if ('$value' in node) {
-      tokens.set(path.join('.'), { token: node, type: typeOf(node, groupType) });
+      tokens.set(path.join('.'), { token: node, group: tree, type: typeOf(node, groupType) });
     } else {
       for (const [p, t] of tokensIn(node, path, groupType)) tokens.set(p, t);
     }
@@ -152,6 +157,19 @@ export const checkUtilities = (tree: TokenTree): string[] =>
         `"${path}" has no Tailwind utility. Map its group in NAMESPACES (scripts/token-rules.ts).`,
     );
 
+/**
+ * Checks that every token of a theme file says when to use it. A color or a shadow says it itself;
+ * in a scale, such as `space`, its group may say it for all the steps.
+ */
+export const checkDescriptions = (tree: TokenTree): string[] =>
+  [...tokensIn(tree)].flatMap(([path, { token, group }]) => {
+    const says = ({ $description: text }: TokenTree) => typeof text === 'string' && text.trim();
+    const isScale = !/^(color|shadow)\./.test(path);
+    if (says(token) || (isScale && says(group))) return [];
+    const where = isScale ? ", its own or its group's" : '';
+    return [`"${path}" needs a $description${where}. Say when to use it.`];
+  });
+
 /** A file to compare with another one: its name in the messages and its tokens (`tokensIn`). */
 export interface TokenFile {
   name: string;
@@ -171,4 +189,17 @@ export const checkTypes = (a: TokenFile, b: TokenFile): string[] =>
     return type && other && type !== other
       ? [`"${path}" has the $type "${type}" in ${a.name} but "${other}" in ${b.name}.`]
       : [];
+  });
+
+/**
+ * Tokens that say one thing in `a` and another in `b`. With `overrides`, `a` is a theme on top of
+ * `b`: it may leave out what it does not change, and what it repeats is the same.
+ */
+export const checkMetadata = (a: TokenFile, b: TokenFile, overrides = false): string[] =>
+  [...a.tokens].flatMap(([path, { token }]) => {
+    const other = b.tokens.get(path)?.token;
+    if (!other) return [];
+    return METADATA.filter((key) => !(overrides && token[key] === undefined))
+      .filter((key) => !isDeepStrictEqual(token[key], other[key]))
+      .map((key) => `"${path}" does not have the same ${key} in ${a.name} and ${b.name}.`);
   });

@@ -58,6 +58,18 @@
         "$description": {
           "type": "string"
         },
+        "$deprecated": {
+          "$comment": "true, or what to use instead. Not on a group: Style Dictionary would not pass it to the tokens inside.",
+          "anyOf": [
+            {
+              "const": true
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
         "$extensions": {
           "type": "object"
         }

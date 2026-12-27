@@ -11,6 +11,8 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  checkDescriptions,
+  checkMetadata,
   checkPaths,
   checkTargets,
   checkTypes,
@@ -162,9 +164,48 @@ describe('token reach and parity (spec 0001)', () => {
       '"color.fg" has the $type "color" in light but "dimension" in dark.',
     ]);
   });
+
+  it('asks when to use a token: the token itself, or its group in a scale', () => {
+    const tree = {
+      color: { $description: 'Colors.', fg: { $value: 1 }, bg: { $value: 1, $description: ' ' } },
+      space: { $description: 'Gaps.', '4': { $value: 1 } },
+      radius: { control: { $value: 1, $description: 'Buttons.' }, full: { $value: 1 } },
+    };
+    expect(checkDescriptions(tree)).toEqual([
+      '"color.fg" needs a $description. Say when to use it.',
+      '"color.bg" needs a $description. Say when to use it.',
+      `"radius.full" needs a $description, its own or its group's. Say when to use it.`,
+    ]);
+  });
+
+  it('compares what two files say about a token', () => {
+    const says = {
+      $description: 'Links.',
+      $deprecated: true,
+      $extensions: { tool: { a: 1, b: 2 } },
+    };
+    const link = (name: string, keys: TokenTree) =>
+      named(name, file({ 'color.fg.link': { $value: name, ...keys } }));
+    const light = link('light', says);
+    const reordered = { ...says, $extensions: { tool: { b: 2, a: 1 } } };
+    expect(checkMetadata(light, link('dark', reordered))).toEqual([]);
+    expect(checkMetadata(light, link('dark', { ...says, $description: 'Text.' }))).toEqual([
+      '"color.fg.link" does not have the same $description in light and dark.',
+    ]);
+    // Dark may not leave anything out. A theme on top of the default one may.
+    expect(checkMetadata(light, link('dark', {}))).toHaveLength(3);
+    expect(checkMetadata(link('dark', {}), light)).toHaveLength(3);
+    expect(checkMetadata(link('campaign', {}), light, true)).toEqual([]);
+    expect(
+      checkMetadata(link('campaign', { $deprecated: 'Use fg.default.' }), light, true),
+    ).toEqual(['"color.fg.link" does not have the same $deprecated in campaign and light.']);
+  });
 });
 
 describe('token build (spec 0001)', () => {
+  /** tokens.json: every token of each `brand/theme/mode`. */
+  type Values = Record<string, Record<string, { value: unknown } | undefined> | undefined>;
+
   /** Runs the real build with tokens set in theme files: `{ 'default/dark': { 'space.4': … } }`. */
   function buildWith(themeFiles: Record<string, Record<string, unknown>>) {
     // A copy of the build inside the package, so it resolves the same node_modules.
@@ -181,9 +222,11 @@ describe('token build (spec 0001)', () => {
         mkdirSync(dirname(path), { recursive: true });
         writeFileSync(path, JSON.stringify(file(tokens, existsSync(path) ? readTree(path) : {})));
       }
-      return spawnSync(process.execPath, [join(dir, 'scripts/build-tokens.ts')], {
+      const run = spawnSync(process.execPath, [join(dir, 'scripts/build-tokens.ts')], {
         encoding: 'utf8',
       });
+      const output = join(dir, 'src/styles/generated/tokens.json');
+      return { ...run, values: (existsSync(output) ? readTree(output) : {}) as Values };
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -256,6 +299,16 @@ describe('token build (spec 0001)', () => {
       inBothModes('campaign', { 'color.action.promo.bg': neutral }),
       `"color.action.promo.bg" exists in ${themes('campaign/light')} but not in ${themes('default/light')}.`,
     ],
+    [
+      'a color with no $description',
+      inBothModes('default', { 'color.fg.default': { $description: undefined } }),
+      `${themes('default/light')}: "color.fg.default" needs a $description.`,
+    ],
+    [
+      'a $description that changes per mode',
+      { 'default/dark': { 'color.fg.default': { $description: 'Text.' } } },
+      `"color.fg.default" does not have the same $description in ${themes('default/light')} and ${themes('default/dark')}.`,
+    ],
   ])('stops the build on %s', (_, themeFiles, message) => {
     const run = buildWith(themeFiles);
     expect(run.status).toBe(1);
@@ -281,6 +334,19 @@ describe('token build (spec 0001)', () => {
       `"brand.color.primary.600" has the $type "color" in ${triquetra} but "dimension" in ${acme}.`,
     ])
       expect(run.stderr).toContain(message);
+  });
+
+  it('says the same about a token in tokens.json when a theme overrides it', () => {
+    const run = buildWith({
+      ...inBothModes('default', { 'color.fg.link': { $deprecated: 'Use fg.default.' } }),
+      ...inBothModes('campaign', { 'color.fg.link': neutral }),
+    });
+    const campaign = run.values['triquetra/campaign/light'];
+    expect(campaign?.['color.fg.link']).toEqual({
+      ...campaign?.['color.fg.default'], // The value it now has: neutral.900.
+      description: 'Links.',
+      deprecated: 'Use fg.default.',
+    });
   });
 
   it('protects the status roles in a theme with overrides only', () => {

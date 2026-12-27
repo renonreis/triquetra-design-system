@@ -24,6 +24,8 @@ import type { Config, TransformedToken } from 'style-dictionary/types';
 import { formattedVariables, getReferences, usesReferences } from 'style-dictionary/utils';
 import { buildPaperPayload, isCodeOnly, type Layer, type SourceToken } from './paper-tokens.ts';
 import {
+  checkDescriptions,
+  checkMetadata,
   checkPaths,
   checkTargets,
   checkTypes,
@@ -114,6 +116,7 @@ function validate() {
         ...checkPaths(light, dark),
         ...checkPaths(dark, light),
         ...checkTypes(light, dark),
+        ...checkMetadata(light, dark),
       );
     } else if (light ?? dark) {
       errors.push(`Theme "${theme}" defines one mode file without the other.`);
@@ -125,10 +128,15 @@ function validate() {
       report(file, checkTargets(readJson(file), statusRoles, layer !== 'base'));
       if (theme === DEFAULT_THEME) {
         report(file, checkUtilities(readJson(file)));
+        report(file, checkDescriptions(readJson(file)));
       } else {
         // Overrides only: every token exists in the same layer of the default theme.
         const [overrides, defaults] = [tokenFile(file), tokenFile(themeFile(DEFAULT_THEME, layer))];
-        errors.push(...checkPaths(overrides, defaults), ...checkTypes(overrides, defaults));
+        errors.push(
+          ...checkPaths(overrides, defaults),
+          ...checkTypes(overrides, defaults),
+          ...checkMetadata(overrides, defaults, true),
+        );
       }
     }
   }
@@ -351,12 +359,14 @@ ${lines.join('\n')}
 async function resolvedValues() {
   const out: Record<
     string,
-    Record<string, { value: unknown; type: string; description?: string }>
+    Record<string, { value: unknown; type: string; description?: unknown; deprecated?: unknown }>
   > = {};
   for (const brand of BRANDS) {
     for (const theme of THEMES) {
       for (const mode of MODES) {
         const layers = [themeFile(DEFAULT_THEME, 'base'), themeFile(DEFAULT_THEME, mode)];
+        // An override replaces the whole token, so what a token says comes from the default theme.
+        const defaults = new Map(layers.flatMap((f) => [...tokenFile(f).tokens]));
         if (theme !== DEFAULT_THEME) layers.push(themeFile(theme, 'base'), themeFile(theme, mode));
         const d = await transformed(
           [...PRIMITIVES, brandFile(brand)],
@@ -365,10 +375,13 @@ async function resolvedValues() {
         const entry: (typeof out)[string] = {};
         for (const t of d.allTokens) {
           if (!t.isSource) continue;
-          entry[t.path.join('.')] = {
+          const path = t.path.join('.');
+          const { $description, $deprecated } = defaults.get(path)?.token ?? {};
+          entry[path] = {
             value: t.$value,
             type: String(t.$type),
-            ...(t.$description ? { description: t.$description } : {}),
+            description: $description,
+            deprecated: $deprecated,
           };
         }
         out[`${brand}/${theme}/${mode}`] = entry;
