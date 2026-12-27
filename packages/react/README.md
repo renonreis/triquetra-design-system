@@ -23,9 +23,11 @@ import '@renonreis/triquetra/styles.css';
 import { Button } from '@renonreis/triquetra';
 
 export function App() {
-  return <Button variant="secondary">Hello</Button>;
+  return <Button>Hello</Button>;
 }
 ```
+
+Not sure which component or variant to use? The comment on each one says what it is for, when to use it, when not to and what to use instead. Your editor shows it on hover, and [the documentation](https://triquetra.renon.dev) opens each page with it.
 
 Set `data-mode="light|dark"` (and optionally `data-brand` and `data-theme`) on `<html>`. Without `data-mode`, the mode follows the system preference.
 
@@ -71,7 +73,18 @@ Instead of `styles.css`, import the font, the tokens and the theme into your own
 @import '@renonreis/triquetra/tokens.css';
 @import '@renonreis/triquetra/theme.css';
 @source '../node_modules/@renonreis/triquetra/dist/*.js';
+
+@layer base {
+  body {
+    background-color: var(--tq-color-bg-canvas);
+    color: var(--tq-color-fg-default);
+    font-family: var(--tq-font-family-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
 ```
+
+The `body` rule is up to you here: `styles.css` has it, but `tokens.css` and `theme.css` only define variables. Without it, the page keeps the browser's white background and black text, also in dark mode. The same in classes: `<body class="bg-bg-canvas font-body text-fg-default antialiased">`.
 
 `theme.css` replaces Tailwind's default theme: only Triquetra's semantic utilities exist (`bg-bg-surface`, `text-fg-muted`, `p-4`…). See [`apps/sample`](https://github.com/renonreis/triquetra-design-system/tree/main/apps/sample) for a complete Next.js example.
 

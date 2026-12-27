@@ -8,21 +8,6 @@ const useStyles = () => useContext(TooltipStylesContext);
 
 export type TooltipRootProps = ArkTooltip.RootProps;
 
-/**
- * A short hint on pointer hover and keyboard focus. Ark UI handles the delays (400 ms open,
- * 150 ms close), Escape, `role="tooltip"` and `aria-describedby` on the trigger.
- *
- * - The tooltip describes the control; it never names it. An icon only button still needs
- *   its own `aria-label`.
- * - Keep it to short plain text: no links, buttons or other interactive content.
- * - Do not put a tooltip on a disabled control: it cannot receive focus or pointer events.
- * - Touch pointers never open it, so it must not hold information users need.
- * - The pointer has `closeDelay` (150 ms) to cross the 8 px gap onto the tooltip. Raise it
- *   (for example to 300 ms) where users need more time.
- *
- * Defaults: placement `top`, hoverable content (`interactive`, WCAG 1.4.13), and nothing in
- * the DOM while closed (`lazyMount`, `unmountOnExit`). Every default can be overridden.
- */
 function Root({
   lazyMount = true,
   unmountOnExit = true,
@@ -44,7 +29,6 @@ function Root({
 }
 
 export type TooltipTriggerProps = ArkTooltip.TriggerProps;
-/** The described control. Usually rendered with `asChild` around a `Button`. */
 const Trigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(function TooltipTrigger(
   { className, ...props },
   ref,
@@ -53,7 +37,6 @@ const Trigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(function Tool
 });
 
 export type TooltipContentProps = ArkTooltip.ContentProps;
-/** Positioner and hint, rendered in a portal. */
 const Content = forwardRef<HTMLDivElement, TooltipContentProps>(function TooltipContent(
   { className, ...props },
   ref,
@@ -68,5 +51,42 @@ const Content = forwardRef<HTMLDivElement, TooltipContentProps>(function Tooltip
   );
 });
 
-/** Tooltip built on Ark UI. Compose with `Tooltip.Root`, `Tooltip.Trigger` and `Tooltip.Content`. */
-export const Tooltip = { Root, Trigger, Content };
+/**
+ * A short hint about a control, on pointer hover and keyboard focus.
+ *
+ * ## When to use
+ *
+ * - To explain a control in a few words, when most people do not need it: what an icon button does,
+ *   what a report holds.
+ *
+ * ## When not to use
+ *
+ * - For information everyone needs. Write it on the page, or in `Field.HelperText` of a `Field`:
+ *   touch never opens a tooltip.
+ * - For links, buttons or more than a sentence. Use `Popover`.
+ * - To say why a control is disabled. Write it on the page: a disabled control gets no focus and no
+ *   hover.
+ *
+ * ## Good to know
+ *
+ * - The tooltip describes the control; it never names it. A button with only an icon still needs
+ *   its own `aria-label`.
+ * - The pointer has `closeDelay` (150 ms) to cross the 8 px gap onto the tooltip. Raise it (for
+ *   example to 300 ms) where people need more time.
+ */
+export const Tooltip = {
+  /**
+   * Holds the state. Ark UI handles the delays (400 ms open, 150 ms close), Escape,
+   * `role="tooltip"` and `aria-describedby` on the trigger. Defaults: placement `top`, hoverable
+   * content (`interactive`, WCAG 1.4.13), and nothing in the DOM while closed (`lazyMount`,
+   * `unmountOnExit`). Every default can be overridden.
+   */
+  Root,
+  /**
+   * The described control. Usually rendered with `asChild` around a `Button`. With more than one
+   * trigger, give each a `value`.
+   */
+  Trigger,
+  /** Positioner and hint, rendered in a portal. */
+  Content,
+};

@@ -56,7 +56,7 @@ export const WithForm: Story = {
           <Input type="email" aria-label="Email" placeholder="you@example.com" />
         </Card.Body>
         <Card.Footer>
-          <Button type="submit" variant="secondary" fullWidth>
+          <Button type="submit" fullWidth>
             Subscribe
           </Button>
         </Card.Footer>

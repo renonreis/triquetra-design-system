@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import type { StorybookConfig } from '@storybook/react-vite';
+import { componentDocsPlugin } from './component-docs-plugin.ts';
 
 const config: StorybookConfig & { title: string } = {
   title: 'Triquetra DS',
@@ -23,7 +24,7 @@ const config: StorybookConfig & { title: string } = {
     { from: '../../../packages/react/src/styles/generated/fonts', to: '/fonts' },
   ],
   viteFinal: (config) => {
-    config.plugins = [...(config.plugins ?? []), tailwindcss()];
+    config.plugins = [...(config.plugins ?? []), tailwindcss(), componentDocsPlugin()];
     return config;
   },
 };

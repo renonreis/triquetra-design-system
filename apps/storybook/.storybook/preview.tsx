@@ -1,5 +1,6 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import tokens from '../../../packages/react/src/styles/generated/tokens.json' with { type: 'json' };
+import { DocsPage } from './docs-page';
 import { light } from './theme';
 import './preview.css';
 
@@ -63,7 +64,7 @@ const preview: Preview = {
     // Accessibility violations fail story tests (CI blocks the merge).
     a11y: { test: 'error' },
     backgrounds: { disable: true },
-    docs: { theme: light },
+    docs: { theme: light, page: DocsPage },
     options: {
       storySort: { order: ['Introduction', 'Brand', ['Guide'], 'Foundations', 'Components'] },
     },

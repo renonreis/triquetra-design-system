@@ -12,10 +12,6 @@ const PositionerRefContext = createContext<RefObject<HTMLDivElement | null> | nu
 
 export interface DialogRootProps extends ArkDialog.RootProps, DialogVariants {}
 
-/**
- * Modal dialog. Ark UI handles focus trapping, restoring focus, Escape, outside click,
- * scroll locking and `aria-modal`. Content is mounted lazily and unmounted on close.
- */
 function Root({ size, lazyMount = true, unmountOnExit = true, ...props }: DialogRootProps) {
   const positionerRef = useRef<HTMLDivElement>(null);
   // Ark focuses the close trigger of an alert dialog by its id, which each `CloseTrigger` replaces.
@@ -36,7 +32,6 @@ function Root({ size, lazyMount = true, unmountOnExit = true, ...props }: Dialog
 }
 
 export type DialogTriggerProps = ArkDialog.TriggerProps;
-/** Usually rendered with `asChild` around a `Button`. */
 const Trigger = ArkDialog.Trigger;
 
 export interface DialogContentProps extends ArkDialog.ContentProps {
@@ -44,7 +39,6 @@ export interface DialogContentProps extends ArkDialog.ContentProps {
   backdrop?: boolean;
 }
 
-/** Backdrop, positioner and content, rendered in a portal. */
 const Content = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
   { className, backdrop = true, ...props },
   ref,
@@ -69,7 +63,6 @@ const Header = forwardRef<HTMLDivElement, DialogHeaderProps>(function DialogHead
 });
 
 export type DialogTitleProps = ArkDialog.TitleProps;
-/** Required: it names the dialog (`aria-labelledby`). */
 const Title = forwardRef<HTMLHeadingElement, DialogTitleProps>(function DialogTitle(
   { className, ...props },
   ref,
@@ -107,10 +100,6 @@ const Footer = forwardRef<HTMLDivElement, DialogFooterProps>(function DialogFoot
 });
 
 export type DialogCloseTriggerProps = ArkDialog.CloseTriggerProps;
-/**
- * Without children, renders the corner "×" icon button labelled "Close".
- * With `asChild`, wraps your own element (for example a "Cancel" Button).
- */
 const CloseTrigger = forwardRef<HTMLButtonElement, DialogCloseTriggerProps>(
   function DialogCloseTrigger({ className, children, asChild, ...props }, ref) {
     const styles = useStyles();
@@ -141,15 +130,54 @@ function CloseIcon() {
   return <Icon name="close-line" width={16} height={16} />;
 }
 
-/** Modal dialog built on Ark UI. Compose with `Dialog.Root`, `Dialog.Trigger`, `Dialog.Content`, … */
+/**
+ * A window over the page that must be answered or closed before going on.
+ *
+ * ## When to use
+ *
+ * - To confirm an action that cannot be undone, such as deleting a project.
+ * - For a short task that starts and ends in the same place, such as inviting a person.
+ *
+ * ## When not to use
+ *
+ * - For content next to a control while the page stays usable. Use `Popover`.
+ * - For a list of actions. Use `Menu`.
+ * - For a message that needs no answer. Use `Alert`.
+ * - For a long form, or one with steps. Use a page.
+ *
+ * ## Good to know
+ *
+ * - Always render `Dialog.Title`: it names the dialog.
+ * - To confirm a destructive action, pass `role="alertdialog"` to `Dialog.Root`, repeat the action
+ *   in the button ("Delete project", not "Yes") and give it `variant="negative"`.
+ * - `size="sm"` fits a question, `md` (default) a short form and `lg` wider content.
+ */
 export const Dialog = {
+  /**
+   * Modal dialog. Ark UI handles focus trapping, restoring focus, Escape, outside click, scroll
+   * locking and `aria-modal`. Content is mounted lazily and unmounted on close.
+   */
   Root,
+  /**
+   * Opens the dialog. Usually rendered with `asChild` around a `Button`. With more than one
+   * trigger, give each a `value`.
+   */
   Trigger,
+  /** Backdrop, positioner and content, rendered in a portal. */
   Content,
+  /** Groups the title and the description. Leaves room for the corner close button. */
   Header,
+  /** Required: it names the dialog (`aria-labelledby`). */
   Title,
+  /** Says what will happen. Describes the dialog (`aria-describedby`). */
   Description,
+  /** The main content, such as a form. */
   Body,
+  /** The actions, aligned to the end: the way out first, the main action last. */
   Footer,
+  /**
+   * Without children, renders the corner "×" icon button labelled "Close". With `asChild`, wraps
+   * your own element (for example a "Cancel" Button).
+   */
   CloseTrigger,
 };

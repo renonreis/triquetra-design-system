@@ -19,6 +19,11 @@ pnpm dlx publint@0.3.25 run --strict "$work/triquetra.tgz"
 pnpm dlx @arethetypeswrong/cli@0.18.5 "$work/triquetra.tgz" --profile esm-only \
   --exclude-entrypoints styles.css tokens.css theme.css fonts.css
 
+echo "▶ Checking the documentation in the published types"
+mkdir "$work/tarball"
+tar -xzf "$work/triquetra.tgz" -C "$work/tarball"
+node "$root/tests/package/check-types.mjs" "$work/tarball/package/dist"
+
 for app in vite next; do
   echo "▶ Installing the tarball into a clean $app app"
   cp -R "$root/tests/package/$app" "$work/$app"

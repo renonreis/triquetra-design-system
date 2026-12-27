@@ -51,13 +51,17 @@ export const Closed: Story = {
   },
 };
 
-export const Open: Story = { args: { defaultOpen: true } };
-export const Small: Story = { args: { defaultOpen: true, size: 'sm' } };
-export const Large: Story = { args: { defaultOpen: true, size: 'lg' } };
+/** An open dialog would cover the docs page, so there each one gets a frame of its own. */
+const framed = { docs: { story: { inline: false, height: '360px' } } };
+
+export const Open: Story = { args: { defaultOpen: true }, parameters: framed };
+export const Small: Story = { args: { defaultOpen: true, size: 'sm' }, parameters: framed };
+export const Large: Story = { args: { defaultOpen: true, size: 'lg' }, parameters: framed };
 
 /** An alert dialog puts the focus on its first close button, even with a link before it. */
 export const AlertDialog: Story = {
   args: { defaultOpen: true, role: 'alertdialog' },
+  parameters: framed,
   tags: ['!visual'],
   render: (args) => (
     <Dialog.Root {...args}>
@@ -89,6 +93,7 @@ export const AlertDialog: Story = {
 
 export const WithForm: Story = {
   args: { defaultOpen: true },
+  parameters: framed,
   render: (args) => (
     <Dialog.Root {...args}>
       <Dialog.Trigger asChild>
@@ -111,7 +116,7 @@ export const WithForm: Story = {
           <Dialog.CloseTrigger asChild>
             <Button variant="ghost">Cancel</Button>
           </Dialog.CloseTrigger>
-          <Button variant="secondary">Send invite</Button>
+          <Button>Send invite</Button>
         </Dialog.Footer>
         <Dialog.CloseTrigger />
       </Dialog.Content>

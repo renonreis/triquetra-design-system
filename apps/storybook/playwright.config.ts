@@ -1,13 +1,13 @@
 import { defineConfig } from '@playwright/test';
 
 /**
- * Visual regression of Storybook stories tagged `visual`, in light and dark.
- * Screenshots are OS-sensitive: run only in the Playwright Docker image
+ * Checks on the built Storybook: the docs pages (tests/docs) and the visual regression of the
+ * stories tagged `visual`, in light and dark (tests/visual). Screenshots are OS-sensitive: run only in the Playwright Docker image
  * (`pnpm test:visual:docker`, `pnpm test:visual:update`) or in CI.
  */
 export default defineConfig({
-  testDir: 'tests/visual',
-  snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
+  testDir: 'tests',
+  snapshotPathTemplate: '{testDir}/visual/__screenshots__/{arg}{ext}',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,

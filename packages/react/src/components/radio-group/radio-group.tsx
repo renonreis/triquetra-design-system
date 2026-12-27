@@ -7,13 +7,6 @@ const StylesContext = createContext<Styles>(radioGroupVariants());
 const useStyles = () => useContext(StylesContext);
 
 export interface RadioGroupRootProps extends ArkRadioGroup.RootProps, RadioGroupVariants {}
-/**
- * The group (`role="radiogroup"`) that holds the single value (`value`, `defaultValue`,
- * `onValueChange`, `name`, `form`, `disabled`, `invalid`, `readOnly`, `required`,
- * `orientation`). `size` applies to every item. Always render a `RadioGroup.Label`: Ark names the
- * group with it through `aria-labelledby`. Read only disables the radios (Ark), so a read only
- * group is skipped by Tab and its value is not submitted.
- */
 const Root = forwardRef<HTMLDivElement, RadioGroupRootProps>(function RadioGroupRoot(
   { size, className, ...props },
   ref,
@@ -27,7 +20,6 @@ const Root = forwardRef<HTMLDivElement, RadioGroupRootProps>(function RadioGroup
 });
 
 export type RadioGroupLabelProps = ArkRadioGroup.LabelProps;
-/** Names the group. Required: the root points `aria-labelledby` at it. */
 const Label = forwardRef<HTMLSpanElement, RadioGroupLabelProps>(function RadioGroupLabel(
   { className, ...props },
   ref,
@@ -37,10 +29,6 @@ const Label = forwardRef<HTMLSpanElement, RadioGroupLabelProps>(function RadioGr
 });
 
 export type RadioGroupItemProps = ArkRadioGroup.ItemProps;
-/**
- * One option (`value`, unique in the group; `disabled`, `invalid`). The clickable `<label>`; it
- * renders the native, visually hidden `<input type="radio">` that forms and assistive tech use.
- */
 const Item = forwardRef<HTMLLabelElement, RadioGroupItemProps>(function RadioGroupItem(
   { className, children, ...props },
   ref,
@@ -55,7 +43,6 @@ const Item = forwardRef<HTMLLabelElement, RadioGroupItemProps>(function RadioGro
 });
 
 export type RadioGroupItemControlProps = ArkRadioGroup.ItemControlProps;
-/** The visual circle. Without children, it shows a dot while checked. */
 const ItemControl = forwardRef<HTMLDivElement, RadioGroupItemControlProps>(
   function RadioGroupItemControl({ className, children, ...props }, ref) {
     const styles = useStyles();
@@ -68,7 +55,6 @@ const ItemControl = forwardRef<HTMLDivElement, RadioGroupItemControlProps>(
 );
 
 export type RadioGroupItemTextProps = ArkRadioGroup.ItemTextProps;
-/** The option's visible text; it names the radio. */
 const ItemText = forwardRef<HTMLSpanElement, RadioGroupItemTextProps>(function RadioGroupItemText(
   { className, ...props },
   ref,
@@ -77,5 +63,43 @@ const ItemText = forwardRef<HTMLSpanElement, RadioGroupItemTextProps>(function R
   return <ArkRadioGroup.ItemText ref={ref} className={styles.itemText({ className })} {...props} />;
 });
 
-/** Single choice group built on Ark UI: `Root`, `Label`, `Item`, `ItemControl`, `ItemText`. */
-export const RadioGroup = { Root, Label, Item, ItemControl, ItemText };
+/**
+ * Picks one option from a few, with all of them in sight.
+ *
+ * ## When to use
+ *
+ * - For two to about five options that the person should compare, such as plans or contact methods.
+ *
+ * ## When not to use
+ *
+ * - For a longer list, or when space is short. Use `Select`.
+ * - To pick more than one. Use `Checkbox`.
+ * - To turn one setting on or off. Use `Switch`.
+ * - To move between views of the same content. Use `Tabs`.
+ *
+ * ## Good to know
+ *
+ * - A person cannot go back to no choice. When none is a valid answer, add it as an option.
+ * - Set `defaultValue` when one option is right for most people.
+ */
+export const RadioGroup = {
+  /**
+   * The group (`role="radiogroup"`) that holds the single value (`value`, `defaultValue`,
+   * `onValueChange`, `name`, `form`, `disabled`, `invalid`, `readOnly`, `required`, `orientation`).
+   * `size` applies to every item. Always render a `RadioGroup.Label`: Ark names the group with it
+   * through `aria-labelledby`. Read only disables the radios (Ark), so a read only group is skipped
+   * by Tab and its value is not submitted.
+   */
+  Root,
+  /** Names the group. Required: the root points `aria-labelledby` at it. */
+  Label,
+  /**
+   * One option (`value`, unique in the group; `disabled`, `invalid`). The clickable `<label>`; it
+   * renders the native, visually hidden `<input type="radio">` that forms and assistive tech use.
+   */
+  Item,
+  /** The visual circle. Without children, it shows a dot while checked. */
+  ItemControl,
+  /** The option's visible text; it names the radio. */
+  ItemText,
+};

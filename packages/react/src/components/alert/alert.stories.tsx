@@ -18,8 +18,8 @@ const COPY: Record<(typeof TONES)[number], [title: string, description: string]>
     'Version 2.4 adds dark mode to every report. Reload the page to start using it.',
   ],
   neutral: [
-    'Scheduled maintenance',
-    'The dashboard will be read only on Sunday from 02:00 to 04:00 UTC during the upgrade.',
+    'This project is archived',
+    'Everyone can still read it, but nobody can change it. Restore it from the settings page.',
   ],
   positive: [
     'Payment received',

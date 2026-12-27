@@ -11,8 +11,24 @@ export interface InputProps extends Omit<Field.InputProps, 'size'>, InputVariant
 }
 
 /**
- * Text input. Works standalone (give it an accessible name) or inside `Field.Root`,
- * which wires `id`, label, helper/error text and states automatically.
+ * A text field of one line. Works on its own (give it an accessible name) or inside `Field.Root`,
+ * which wires `id`, label, helper and error text and states automatically.
+ *
+ * ## When to use
+ *
+ * - For a short value that the person types: a name, an email, a number, a search.
+ *
+ * ## When not to use
+ *
+ * - For text that may take more than one line. Use `Textarea`.
+ * - To pick from values you already know. Use `RadioGroup` for a few, `Select` for many.
+ * - For a yes or no answer. Use `Checkbox`.
+ *
+ * ## Good to know
+ *
+ * - In a form, put it inside `Field`, with a visible label. A placeholder is not a label: it goes
+ *   away when the person types.
+ * - Set `type` (`email`, `tel`, `url`…), so phones show the right keyboard.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   { size, invalid, className, ...props },

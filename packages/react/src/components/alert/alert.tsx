@@ -21,13 +21,6 @@ function useAlert(part: string): AlertContextValue {
 
 export interface AlertRootProps extends HTMLArkProps<'div'>, AlertVariants {}
 
-/**
- * An inline message about a status. The title must say what happened in words; the tone
- * and the icon only reinforce it. A message that is on the page at first render needs no
- * role. Pass `role="status"` when the alert is inserted after the page loads, or
- * `role="alert"` for an urgent error, so screen readers announce it. `emphasis="strong"` fills
- * the alert, for a status that must stand out, such as a blocking error.
- */
 const Root = forwardRef<HTMLDivElement, AlertRootProps>(function AlertRoot(
   { tone = 'informative', emphasis, className, ...props },
   ref,
@@ -47,7 +40,6 @@ const Root = forwardRef<HTMLDivElement, AlertRootProps>(function AlertRoot(
 });
 
 export type AlertIndicatorProps = HTMLArkProps<'span'>;
-/** Decorative (`aria-hidden`). Renders the tone's icon, or your own icon as children. */
 const Indicator = forwardRef<HTMLSpanElement, AlertIndicatorProps>(function AlertIndicator(
   { className, children, ...props },
   ref,
@@ -68,7 +60,6 @@ const Indicator = forwardRef<HTMLSpanElement, AlertIndicatorProps>(function Aler
 });
 
 export type AlertContentProps = HTMLArkProps<'div'>;
-/** Holds the title and the description, next to the indicator. */
 const Content = forwardRef<HTMLDivElement, AlertContentProps>(function AlertContent(
   { className, ...props },
   ref,
@@ -85,7 +76,6 @@ const Content = forwardRef<HTMLDivElement, AlertContentProps>(function AlertCont
   );
 });
 
-/** Renders a `p`. Use `asChild` when the page needs a heading at a given level. */
 export type AlertTitleProps = HTMLArkProps<'p'>;
 const Title = forwardRef<HTMLParagraphElement, AlertTitleProps>(function AlertTitle(
   { className, ...props },
@@ -103,7 +93,6 @@ const Title = forwardRef<HTMLParagraphElement, AlertTitleProps>(function AlertTi
   );
 });
 
-/** Renders a `div`, so it can hold paragraphs or a list. */
 export type AlertDescriptionProps = HTMLArkProps<'div'>;
 const Description = forwardRef<HTMLDivElement, AlertDescriptionProps>(function AlertDescription(
   { className, ...props },
@@ -133,5 +122,61 @@ const ICONS: Record<AlertTone, ReactNode> = {
   highlight: <Icon name="star-line" />,
 };
 
-/** Inline status message. Compose with `Alert.Root`, `Alert.Indicator`, `Alert.Content`, … */
-export const Alert = { Root, Indicator, Content, Title, Description };
+/**
+ * A message about a status, inside the page or the section it is about. The title says what
+ * happened in words; the tone and the icon only reinforce it.
+ *
+ * ## When to use
+ *
+ * - When something affects the whole page or section: a payment failed, a trial is about to end.
+ * - To confirm an action when the page has no other sign of it, next to the button that started it.
+ *
+ * ## When not to use
+ *
+ * - For the state of one item, in a word or two. Use `Badge`.
+ * - For an error in one field. Use `Field`, with `Field.ErrorText`.
+ * - When the person must decide before going on. Use `Dialog`.
+ * - For a hint about a control. Use `Tooltip`, or `Field.HelperText` when everyone needs it.
+ *
+ * ## Which tone
+ *
+ * - `informative` (default): useful context, with nothing wrong, such as a new version.
+ * - `neutral`: how things are, with no urgency, such as a project that is archived.
+ * - `positive`: something worked, such as a payment received.
+ * - `warning`: something will go wrong unless the person acts, such as a trial about to end.
+ * - `negative`: something failed or is blocked, such as a declined card.
+ * - `notice`: an announcement from the product, such as planned maintenance or new terms.
+ * - `highlight`: an invitation, such as a new feature or an upgrade.
+ *
+ * ## Which emphasis
+ *
+ * - `soft` (default) fits almost every alert.
+ * - `strong` fills it, for the one message to see first, such as an error that blocks the page. Use
+ *   one per page.
+ *
+ * ## When to pass a role
+ *
+ * - None when the message is there at first render.
+ * - `role="status"` when it appears later, such as after saving. Screen readers announce it when
+ *   they finish speaking.
+ * - `role="alert"` when it appears later and cannot wait, such as an error that stops the work. It
+ *   interrupts.
+ */
+export const Alert = {
+  /**
+   * Holds the `tone`, the `emphasis` and, when the message appears after the page loads, the
+   * `role`.
+   */
+  Root,
+  /** Decorative (`aria-hidden`). Renders the tone's icon, or your own icon as children. */
+  Indicator,
+  /** Holds the title and the description, next to the indicator. */
+  Content,
+  /**
+   * Says what happened. Renders a `p`. Use `asChild` when the page needs a heading at a given
+   * level.
+   */
+  Title,
+  /** Says what it means and what to do. Renders a `div`, so it can hold paragraphs or a list. */
+  Description,
+};

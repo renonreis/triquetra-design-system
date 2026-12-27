@@ -10,6 +10,39 @@ export interface ButtonProps extends HTMLArkProps<'button'>, ButtonVariants {
   loading?: boolean;
 }
 
+/**
+ * Starts an action, such as saving, inviting or deleting.
+ *
+ * ## When to use
+ *
+ * - To submit a form, open a `Dialog` or run an action on the page.
+ * - For a link that must stand out like an action, with `asChild` around an `a`.
+ *
+ * ## When not to use
+ *
+ * - To go to another page from a sentence or a list. Use a plain link (`a`).
+ * - For several actions on the same item. Use one button that opens a `Menu`.
+ * - To turn a setting on or off. Use `Switch`.
+ * - To move between views of the same content. Use `Tabs`.
+ *
+ * ## Which variant
+ *
+ * - `primary` (default): the main action of the view. Use one per view, or one per `Dialog` or
+ *   form.
+ * - `secondary`: a supporting action that also deserves attention, next to the main one.
+ * - `neutral`: an everyday action with low emphasis, such as Export or Rename.
+ * - `ghost`: the way out of an action, such as Cancel or Dismiss, or an action repeated on every
+ *   row.
+ * - `negative`: a destructive action, such as Delete. Confirm it in a `Dialog` when it cannot be
+ *   undone.
+ *
+ * ## Good to know
+ *
+ * - While the action runs, set `loading` instead of `disabled`: the button keeps its focus and its
+ *   name.
+ * - A button with only an icon needs `aria-label`.
+ * - A link cannot be disabled. Leave it out, or show its text without the link.
+ */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { variant, size, fullWidth, loading = false, className, children, onClick, type, ...props },
   ref,

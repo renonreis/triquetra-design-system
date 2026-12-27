@@ -25,9 +25,24 @@ export interface TextareaProps
 }
 
 /**
- * Multi line text field that matches Input. Works standalone (give it an accessible name) or
- * inside `Field.Root`, which wires `id`, label, helper and error text and states automatically.
- * Resizes vertically by dragging its corner, unless `autoresize` is on.
+ * A text field of several lines that matches Input. Works on its own (give it an accessible name)
+ * or inside `Field.Root`, which wires `id`, label, helper and error text and states automatically.
+ *
+ * ## When to use
+ *
+ * - For free text that may take more than one line: a message, a description, a comment.
+ *
+ * ## When not to use
+ *
+ * - For a short value, such as a name or an email. Use `Input`.
+ * - To pick from values you already know. Use `RadioGroup` for a few, `Select` for many.
+ *
+ * ## Good to know
+ *
+ * - In a form, put it inside `Field`, with a visible label.
+ * - The person resizes it by dragging its corner. With `autoresize`, it grows with the text
+ *   instead.
+ * - Set `rows` to the length you expect, so the size of the field is a hint.
  */
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
   { size, invalid, autoresize = false, rows = 3, className, ...props },
