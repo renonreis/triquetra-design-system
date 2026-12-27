@@ -22,7 +22,13 @@ export default defineConfig({
     browserName: 'chromium',
   },
   expect: {
-    toHaveScreenshot: { animations: 'disabled', caret: 'hide', scale: 'css' },
+    toHaveScreenshot: {
+      animations: 'disabled',
+      caret: 'hide',
+      scale: 'css',
+      // The default (0.2) let 167 images keep the old palette after #95.
+      threshold: 0.01,
+    },
   },
   webServer: {
     command:
