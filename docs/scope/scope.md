@@ -11,30 +11,30 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 
 ## At a glance
 
-| #   | Feature                                                         | Phase    | Status      |
-| --- | --------------------------------------------------------------- | -------- | ----------- |
-| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing    |
-| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing    |
-| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing    |
-| D   | Storybook docs and PR previews                                  | Existing | existing    |
-| E   | Next.js sample app                                              | Existing | existing    |
-| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing    |
-| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing    |
-| H   | AI review gate (Pullfrog)                                       | Existing | existing    |
-| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done        |
-| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done        |
-| 3   | Next components                                                 | Slice 2  | done        |
-| 4   | Textarea                                                        | Slice 2  | done        |
-| 5   | Radio Group                                                     | Slice 2  | done        |
-| 6   | Badge                                                           | Slice 2  | done        |
-| 7   | Alert                                                           | Slice 2  | done        |
-| 8   | Tooltip                                                         | Slice 2  | done        |
-| 9   | Popover                                                         | Slice 3  | done        |
-| 10  | Menu                                                            | Slice 3  | done        |
-| 11  | Brand palette (Estudo C)                                        | Slice 4  | done        |
-| 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | done        |
-| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done        |
-| 14  | Paper components: catalog rollout and retirement                | Slice 6  | in-progress |
+| #   | Feature                                                         | Phase    | Status   |
+| --- | --------------------------------------------------------------- | -------- | -------- |
+| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing |
+| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing |
+| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing |
+| D   | Storybook docs and PR previews                                  | Existing | existing |
+| E   | Next.js sample app                                              | Existing | existing |
+| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing |
+| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing |
+| H   | AI review gate (Pullfrog)                                       | Existing | existing |
+| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done     |
+| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done     |
+| 3   | Next components                                                 | Slice 2  | done     |
+| 4   | Textarea                                                        | Slice 2  | done     |
+| 5   | Radio Group                                                     | Slice 2  | done     |
+| 6   | Badge                                                           | Slice 2  | done     |
+| 7   | Alert                                                           | Slice 2  | done     |
+| 8   | Tooltip                                                         | Slice 2  | done     |
+| 9   | Popover                                                         | Slice 3  | done     |
+| 10  | Menu                                                            | Slice 3  | done     |
+| 11  | Brand palette (Estudo C)                                        | Slice 4  | done     |
+| 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | done     |
+| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done     |
+| 14  | Paper components: catalog rollout and retirement                | Slice 6  | dropped  |
 
 ## Already built
 
@@ -279,7 +279,9 @@ Set the rules and the sync for Paper components, then make Badge and Button comp
 
 Spec [0012](../specs/0012-paper-components/index.md)
 
-### 14. Paper components: catalog rollout and retirement · in-progress
+### 14. Paper components: catalog rollout and retirement · dropped
+
+**Dropped on 2026-12-26.** The rollout runs finished, with the 16 exported components in the registry, and then the maintainer stopped the component mirror (_Retirement_ in [spec 0012](../specs/0012-paper-components/index.md)). Paper keeps only the tokens in step with the code (feature 1). The drawn `Components` page is not archived. The original goal follows, for history.
 
 Every other DS component as a linked Paper component with `Library` artboards: controls (Input, Textarea, Checkbox, Switch, Radio Group), compositions with slots (Field, Card, Alert, Tabs), then overlays in a fixed open state (Tooltip, Popover, Select, Dialog, Menu). Then the drawn `Components` page is renamed `Archive · Drawn artboards` and moved after a divider; nothing is deleted.
 **Done when:** every exported component is in the registry with matching parity in light and dark, and the drawn page is archived with the maintainer's approval.
@@ -296,14 +298,12 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Second theme** (e.g. `black-friday`, overrides only): proves the theme axis · needs a decision
 - **Second brand**: proves the brand axis and the token manager's multi brand model · needs a decision
 - **Shadow and motion tokens in Paper** (from spec 0001): technical debt, revisit when Paper supports those token types
-- **Retrofit Button, Input & Field, Card & Dialog artboards** (from spec 0002; superseded by feature 14, whose `Library` artboards cover these components in both modes): `· Dark` siblings and token bound radius and spacing; also the Remix icons on the Select, Checkbox, Dialog, Popover and Alert artboards (from spec 0011)
 - **Fieldset component** (from spec 0004): Fieldset on Ark Fieldset for `Checkbox.Group` and `RadioGroup` (legend, helper, error, required marker) · needs a decision
 - **Interactive or removable tag** (from spec 0005): its own component with a focus ring and a remove button · needs a decision
 - **Dismissible alert and actions area** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern, and `Alert.Actions` for one or two buttons · needs a decision
 - **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with `motion-safe:` and the `motion.*` tokens, and a z index token scale when two overlay layers conflict · needs a decision
 - **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger, a destructive item tone (`status.negative` text and its contrast pair on `bg.subtle`); shortcut text (the trigger chevron and item icons move to feature 12) · needs a decision
 - **`notice` and `highlight` roles** (from spec 0010): orange and purple roles for announcements and highlights, added to every brand when a component needs them · needs a decision
-- **Paper component API drift check** (from spec 0012, was feature 15): a `components:paper:diff` script comparing each registry component's props, read from its saved export through an adapter into a neutral JSON, with the `tv()` variants and props interface; never a required CI check. Comes back when the Paper catalog passes about 8 components, or when someone besides the maintainer edits components in Paper · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 
 ## Legend

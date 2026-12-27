@@ -124,8 +124,8 @@ Generated inside `scripts/build-tokens.ts` (or a module it imports) from the Sty
 
 - No token is defined only in Paper; any `--tq-` token Paper has that the code lacks is drift.
 - The payload is a pure function of the token source (same input, same output, same order).
-- Agents never call a Paper tool that changes nodes, except under spec 0002 (new component artboards, after approval) and spec 0012 (components, their links and the `Library` page, after approval); the token sync uses only `create_tokens` and `set_tokens`, after approval.
-- Paper matches the last published release (synced when the `chore: release` PR merges), or, after an on demand sync before a Paper run, the `main` commit that run is pinned to (spec 0012).
+- Agents never call a Paper tool that changes nodes, except under spec 0002 (new component artboards, after approval); the token sync uses only `create_tokens` and `set_tokens`, after approval.
+- Paper matches the last published release (synced when the `chore: release` PR merges), or, after an on demand sync before a Paper artboards run, the `main` commit that run is pinned to (spec 0002).
 
 **Security model**: the Paper MCP runs with the engineer's account. Writes are limited by procedure (AC-7) and by approval each run. No secrets are added to the repo.
 

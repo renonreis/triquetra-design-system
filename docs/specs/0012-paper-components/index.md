@@ -1,7 +1,18 @@
 # 0012. Paper components linked to code
 
 **Date**: 2026-12-18
-**Status**: Accepted
+**Status**: Retired
+**Amended**: 2026-12-26, the maintainer stopped the component mirror (see _Retirement_)
+
+## Retirement
+
+The pilot and the rollout ([spec 0013](../0013-paper-catalog-rollout/index.md)) covered the 16 exported components at 0.9.0. Keeping them equal to the code cost more than the mirror gave back:
+
+- The four Paper specs hold about 72% of the words in the Markdown files under `docs/`, almost all in parity tables.
+- 40 of the 118 commits on `main` name Paper in the title.
+- Storybook already documents every component, and nothing in the code reads from Paper.
+
+The definitions, their links and the `Library` page stay in the Paper file, out of step with the code from now on. There is no component sync. Tokens keep their own sync ([spec 0001](../0001-token-contract-paper-parity/index.md)). The _Component rules_ below still apply when the maintainer asks to design with a component in Paper.
 
 ## Summary
 
