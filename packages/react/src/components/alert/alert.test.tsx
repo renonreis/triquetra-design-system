@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../test/axe.js';
 import { Alert, type AlertRootProps } from './alert.js';
 import { alertVariants } from './alert.variants.js';
+import { Button } from '../button/index.js';
 import { ICON_PATHS } from '../../icons/icons.js';
 
 const TONES = [
@@ -182,7 +183,7 @@ describe('Alert', () => {
     expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
   });
 
-  it.each(['Indicator', 'Content', 'Title', 'Description'] as const)(
+  it.each(['Indicator', 'Content', 'Title', 'Description', 'Actions'] as const)(
     'throws when Alert.%s is outside Alert.Root (AC-6)',
     (name) => {
       const Part = Alert[name] as (props: { children?: ReactNode }) => ReactNode;
@@ -244,6 +245,64 @@ describe('Alert', () => {
     );
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  describe('actions (AC-13 to AC-15)', () => {
+    const withActions = (props: AlertRootProps) => (
+      <Alert.Root {...props}>
+        <Alert.Content>
+          <Alert.Title>Payment failed</Alert.Title>
+          <Alert.Description>Your card was declined.</Alert.Description>
+          <Alert.Actions data-part="other">
+            <Button size="sm">Update card</Button>
+            <Button size="sm">Contact support</Button>
+          </Alert.Actions>
+        </Alert.Content>
+      </Alert.Root>
+    );
+
+    it('holds the buttons after the description, in the order of the keyboard', async () => {
+      const user = userEvent.setup();
+      const { container } = render(withActions({}));
+      const actions = part(container, 'actions');
+      expect(part(container, 'description')?.nextElementSibling).toBe(actions);
+      for (const name of ['Update card', 'Contact support']) {
+        await user.tab();
+        expect(screen.getByRole('button', { name })).toHaveFocus();
+        expect(actions).toContainElement(screen.getByRole('button', { name }));
+      }
+    });
+
+    it('forwards its ref, spreads props and merges className', () => {
+      const ref = createRef<HTMLDivElement>();
+      const { container } = render(
+        <Alert.Root>
+          <Alert.Actions ref={ref} id="actions" className="mt-4" />
+        </Alert.Root>,
+      );
+      expect(ref.current).toBe(part(container, 'actions'));
+      expect(ref.current).toHaveAttribute('id', 'actions');
+      expect(ref.current).toHaveClass('mt-4', 'flex-wrap');
+      expect(ref.current).not.toHaveClass('mt-2');
+    });
+
+    it.each(TONES)(
+      '%s: only the strong look changes the ring, to the color of its text',
+      (tone) => {
+        const ring = (emphasis: 'soft' | 'strong') =>
+          alertVariants({ tone, emphasis })
+            .actions()
+            .match(/\S*outline\S*/g);
+        const text = tone === 'neutral' ? 'fg-inverse' : `status-${tone}-fg-on-strong`;
+        expect(ring('soft')).toBeNull();
+        expect(ring('strong')).toEqual([`**:focus-visible:outline-${text}`]);
+      },
+    );
+
+    it.each(TONES)('has no axe violations: %s', async (tone) => {
+      const { container } = render(withActions({ tone }));
+      expect(await axe(container)).toHaveNoViolations();
+    });
   });
 
   describe('emphasis (spec 0011)', () => {

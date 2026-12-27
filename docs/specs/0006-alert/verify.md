@@ -21,6 +21,12 @@ _Steps derived from spec 0006 acceptance criteria. `/check verify` runs these; `
 - [x] `cat .changeset/alert.md` → a `minor` entry for Alert → AC-12
 - [x] Open the parity table [`alert.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0006-alert/parity/alert.md) → 504 rows all `match`, negative control DIFF in both modes → AC-11
 
+## Actions area (2026-12-27)
+
+- [x] `pnpm --filter @renonreis/triquetra exec vitest run src/components/alert tokens/contrast.test.ts scripts` → order, props, ring class per tone, axe, the contrast of the ring and the comments → AC-13, AC-14, AC-15
+- [x] `pnpm --filter @triquetra/storybook exec vitest run alert` → `Actions` (12 px), `ActionsNarrow` (320 px), `ActionsTones` (same look as outside) and `ActionsFocus` (ring by keyboard), in light and dark → AC-13, AC-14
+- [ ] Visual regression in CI → new images for `Actions` and `ActionsTones`, and no other image changed → AC-15
+
 ## Value sourcing
 
 - [x] No `tone` → informative colors and the `info` icon → _Design values_ (`defaultVariants`, `Root` default)

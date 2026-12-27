@@ -103,7 +103,20 @@
         "$description": "Focus rings.",
         "$extensions": {
           "dev.renon.triquetra": {
-            "contrast": { "min": 3, "on": ["bg.canvas", "bg.surface", "bg.subtle"] }
+            "contrast": {
+              "min": 3,
+              "on": [
+                "bg.canvas",
+                "bg.surface",
+                "bg.subtle",
+                "status.positive.bg",
+                "status.warning.bg",
+                "status.negative.bg",
+                "status.informative.bg",
+                "status.notice.bg",
+                "status.highlight.bg"
+              ]
+            }
           }
         }
       },

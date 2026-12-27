@@ -110,6 +110,23 @@ const Description = forwardRef<HTMLDivElement, AlertDescriptionProps>(function A
   );
 });
 
+export type AlertActionsProps = HTMLArkProps<'div'>;
+const Actions = forwardRef<HTMLDivElement, AlertActionsProps>(function AlertActions(
+  { className, ...props },
+  ref,
+) {
+  const { styles } = useAlert('Actions');
+  return (
+    <ark.div
+      ref={ref}
+      className={styles.actions({ className })}
+      {...props}
+      data-scope="alert"
+      data-part="actions"
+    />
+  );
+});
+
 const infoIcon = <Icon name="information-line" data-icon="info" />;
 
 const ICONS: Record<AlertTone, ReactNode> = {
@@ -156,10 +173,13 @@ const ICONS: Record<AlertTone, ReactNode> = {
  *
  * ## When it has an action
  *
- * - Put one `Button` with `variant="neutral"` and `size="sm"` after `Alert.Description`, inside
- *   `Alert.Content`. Wrap it in a `div`: on its own it takes the full width.
- * - In a `neutral` alert with the `soft` emphasis, use `variant="secondary"`: a `neutral` button has
- *   the same background as the alert and looks like plain text.
+ * - Put one `Button`, or two at most, in `Alert.Actions`, after `Alert.Description` and inside
+ *   `Alert.Content`. Keep the labels short: on a narrow screen the second button goes to the next
+ *   line, but a label never breaks.
+ * - The main action goes first.
+ * - Use `size="sm"` and `variant="neutral"` on both buttons, in every tone, `soft` or `strong`.
+ * - The exception is a `neutral` alert with the `soft` emphasis: use `variant="secondary"` on both. A
+ *   `neutral` button has the same background as that alert and looks like plain text.
  *
  * ## When to pass a role
  *
@@ -177,7 +197,7 @@ export const Alert = {
   Root,
   /** Decorative (`aria-hidden`). Renders the tone's icon, or your own icon as children. */
   Indicator,
-  /** Holds the title and the description, next to the indicator. */
+  /** Holds the title, the description and the actions, next to the indicator. */
   Content,
   /**
    * Says what happened. Renders a `p`. Use `asChild` when the page needs a heading at a given
@@ -186,4 +206,9 @@ export const Alert = {
   Title,
   /** Says what it means and what to do. Renders a `div`, so it can hold paragraphs or a list. */
   Description,
+  /**
+   * Holds one or two `Button`s under the description, the main one first. They wrap when they do not
+   * fit on one line.
+   */
+  Actions,
 };

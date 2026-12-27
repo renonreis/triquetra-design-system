@@ -7,6 +7,7 @@ export const alertVariants = tv({
     content: 'flex min-w-0 flex-1 flex-col gap-1',
     title: 'font-semibold',
     description: 'font-regular',
+    actions: 'mt-2 flex flex-wrap gap-2',
   },
   variants: {
     tone: {
@@ -31,20 +32,25 @@ export const alertVariants = tv({
       },
     },
     // `soft` is the tone variant above. `strong` fills the alert (compound variants below); its
-    // border takes the fill's color, so the box keeps its size.
+    // border takes the fill's color, so the box keeps its size. The focus ring of the actions takes
+    // the text's color: `border.focus` almost disappears on the fill.
     emphasis: { soft: {}, strong: {} },
   },
   compoundVariants: [
     {
       emphasis: 'strong',
       tone: 'neutral',
-      class: { root: 'border-bg-inverse bg-bg-inverse text-fg-inverse' },
+      class: {
+        root: 'border-bg-inverse bg-bg-inverse text-fg-inverse',
+        actions: '**:focus-visible:outline-fg-inverse',
+      },
     },
     {
       emphasis: 'strong',
       tone: 'positive',
       class: {
         root: 'border-status-positive-bg-strong bg-status-positive-bg-strong text-status-positive-fg-on-strong',
+        actions: '**:focus-visible:outline-status-positive-fg-on-strong',
       },
     },
     {
@@ -52,6 +58,7 @@ export const alertVariants = tv({
       tone: 'warning',
       class: {
         root: 'border-status-warning-bg-strong bg-status-warning-bg-strong text-status-warning-fg-on-strong',
+        actions: '**:focus-visible:outline-status-warning-fg-on-strong',
       },
     },
     {
@@ -59,6 +66,7 @@ export const alertVariants = tv({
       tone: 'negative',
       class: {
         root: 'border-status-negative-bg-strong bg-status-negative-bg-strong text-status-negative-fg-on-strong',
+        actions: '**:focus-visible:outline-status-negative-fg-on-strong',
       },
     },
     {
@@ -66,6 +74,7 @@ export const alertVariants = tv({
       tone: 'informative',
       class: {
         root: 'border-status-informative-bg-strong bg-status-informative-bg-strong text-status-informative-fg-on-strong',
+        actions: '**:focus-visible:outline-status-informative-fg-on-strong',
       },
     },
     {
@@ -73,6 +82,7 @@ export const alertVariants = tv({
       tone: 'notice',
       class: {
         root: 'border-status-notice-bg-strong bg-status-notice-bg-strong text-status-notice-fg-on-strong',
+        actions: '**:focus-visible:outline-status-notice-fg-on-strong',
       },
     },
     {
@@ -80,6 +90,7 @@ export const alertVariants = tv({
       tone: 'highlight',
       class: {
         root: 'border-status-highlight-bg-strong bg-status-highlight-bg-strong text-status-highlight-fg-on-strong',
+        actions: '**:focus-visible:outline-status-highlight-fg-on-strong',
       },
     },
   ],

@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-21
 **Status**: Accepted
+**Amended**: 2026-12-27, `Alert.Actions` holds one or two buttons under the description ([Actions area](#actions-area-2026-12-27)). The text before that section describes the first version, without it.
 
 ## Summary
 
@@ -207,6 +208,21 @@ Per alert, the parts and properties compared (spec 0002 _Normalization_ as refin
 - Parity negative control reports a DIFF in both modes, verifies **AC-11**.
 - Post pilot recheck and scope audit match the baseline plus the ledger, by hash, verifies **AC-4**, **AC-5**.
 
+## Actions area (2026-12-27)
+
+Without a place for buttons, each product solved the spacing and the wrapping alone. `Alert.Actions` (`AlertActionsProps`, slot `actions` in `alertVariants`) is one more part, a `div` with the same rules as the others in AC-6. The alert itself stays static: only the buttons take the focus.
+
+- **AC-13**: `Alert.Actions` goes after `Alert.Description`, inside `Alert.Content`, 12 px under the description (`mt-2` plus the 4 px gap), with 8 px between the buttons. At 320 px wide two buttons wrap and the page does not scroll sideways.
+- **AC-14**: In the 7 tones, soft and strong, light and dark, a `Button` looks the same as outside the alert, and its focus ring has at least 3:1 on the alert.
+- **AC-15**: The comment on `Alert` says when to use it, the order and the variant of the buttons. An alert without `Alert.Actions` does not change.
+
+**Decisions**:
+
+- **Focus ring**: on a soft alert it stays `border.focus`, which now declares its pairs on the six `status.<tone>.bg` (lowest: 3.27:1). On a strong alert that blue almost disappears (down to 1.00:1), so the ring, and only the ring, takes the color of the alert's text (`status.<tone>.fg-on-strong`, or `fg.inverse` in neutral), already measured at 4.5:1. `Alert.Actions` sets it for what is inside it, so `Button` does not change. Runner up: a new token for the ring on a fill, with no other use yet.
+- **One or two buttons is guidance**, in the comment: the code does not count them. Runner up: an error on the third, which breaks a page over a matter of style.
+- **Variant**: `neutral` on both, the only background that stands out on every strong fill; `secondary` on both in a soft neutral alert, whose background is the one of a `neutral` button. The order says which one is the main action: first, as in every group that starts on the left (`Button`).
+- **To undo it**: revert the change before a release. After one, removing the part is a `major`.
+
 ## Build plan
 
 Tracer Bullet with design first: the artboard is the first layer, then one PR takes the component through code, stories, tests, baselines, parity and changeset.
@@ -243,7 +259,7 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 ## Follow-up
 
 - [ ] Dismissible alert (`Alert.CloseTrigger`, an icon button with a focus ring, and an `onDismiss` pattern), when a product needs it
-- [ ] Actions area (`Alert.Actions`) for one or two buttons under the description
+- [x] Actions area (`Alert.Actions`) for one or two buttons under the description: [Actions area](#actions-area-2026-12-27)
 - [x] Replace the inline icons when the DS gets an icon set (shared with Badge's icon follow up): Remix Icon ([spec 0011](../0011-icons-status-emphasis/index.md), PR A)
 - [x] Solid look, shared with Badge's follow up (`status.<tone>.bg-strong` tokens): shipped as `emphasis="strong"` ([spec 0011](../0011-icons-status-emphasis/index.md))
 - [x] `notice` and `highlight` tones, once the brand has those roles: shipped on 2026-12-26 ([spec 0010](../0010-brand-palette/index.md))
