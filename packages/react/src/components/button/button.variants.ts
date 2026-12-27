@@ -4,7 +4,7 @@ export const buttonVariants = tv({
   slots: {
     root: [
       'relative inline-flex shrink-0 items-center justify-center gap-2',
-      'rounded-control font-body font-medium whitespace-nowrap select-none',
+      'rounded-button font-body font-medium whitespace-nowrap select-none',
       'transition-colors duration-fast',
       'focus-visible:focus-ring',
       'disabled:cursor-not-allowed disabled:bg-bg-disabled disabled:text-fg-disabled',

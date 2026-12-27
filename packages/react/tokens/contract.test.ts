@@ -104,8 +104,33 @@ describe('token contract (spec 0001)', () => {
       /unknown key/,
     ],
     ['an unknown key of ours', color({ contrats: {} }), /unknown key "contrats"/],
+    [
+      'a color in the shape of a component',
+      { component: { button: { bg: { $type: 'color', $value: '{color.bg.surface}' } } } },
+      /component\.button: unknown key "bg"/,
+    ],
+    [
+      'a radius with the $type of a color',
+      { component: { button: { radius: { $type: 'color', $value: '{radius.full}' } } } },
+      /radius\.\$type: expected "dimension"/,
+    ],
+    [
+      'a radius that inherits the $type of a color',
+      { component: { button: { $type: 'color', radius: { $value: '{radius.full}' } } } },
+      /button\.\$type: expected "dimension"/,
+    ],
   ])('rejects %s', (_, file, message) => {
     expect(checkGrammar(schema, 'theme', file).join('\n')).toMatch(message);
+  });
+
+  it('accepts in the groups of `component` the keys of any other group', () => {
+    const keys = {
+      $type: 'dimension',
+      $description: 'Corners.',
+      $extensions: { 'com.example.tool': { id: 1 } },
+    };
+    const button = { ...keys, radius: { $value: '{radius.full}' } };
+    expect(checkGrammar(schema, 'theme', { component: { ...keys, button } })).toEqual([]);
   });
 
   it('accepts anything another tool writes in $extensions', () => {

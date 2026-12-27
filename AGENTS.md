@@ -93,7 +93,7 @@ packages/
       primitives/                 # `primitive.*`: raw values (palettes 0–900, scales)
       brands/<brand>.tokens.json  # `brand.*`: roles mapped to primitives (same paths in every brand)
       themes/<theme>/
-        base.tokens.json          # mode-agnostic semantics (space, radius, size, font, motion, focus width, layer)
+        base.tokens.json          # mode-agnostic semantics (space, radius, size, font, motion, focus width, layer) and component shape
         light.tokens.json         # semantic colors + shadows, light mode
         dark.tokens.json          # semantic colors + shadows, dark mode (same paths as light)
       contrast.test.ts            # measures the contrast pairs the colors declare (WCAG)
@@ -147,7 +147,9 @@ Hierarchy: **Brand → Theme → Mode (light/dark)**.
 1. **Primitive** (`tokens/primitives`, root group `primitive`): raw values, such as `primitive.color.blue.500`. Never emitted as CSS variables. Only brands reference them.
 2. **Brand** (`tokens/brands/<brand>.tokens.json`, root group `brand`): roles such as `brand.color.primary.900`, `brand.color.secondary.600`, `brand.color.neutral.*`, `brand.font.family.sans` and `brand.radius.control`. Emitted as `--tq-brand-*` and scoped by `[data-brand]`. Every brand must define exactly the same paths as the default brand.
 3. **Semantic** (`tokens/themes/<theme>/`): intent-based, such as `color.bg.surface`, `color.fg.muted`, `color.border.focus`, `color.action.primary.bg`, `radius.control` and `shadow.md`. Semantic tokens reference brand roles, so they are emitted as `var(--tq-brand-…)` and work with any brand. `base` holds mode-agnostic tokens. `light` and `dark` hold colors and shadows.
-4. **Component** (optional, sparing): such as `button.radius`. Add one only when a component must diverge from semantics.
+4. **Component** (`component.<name>` in `base`, sparing): the shape of one component, by the name of its folder, such as `component.button.radius`. It holds only `radius`, an alias to `radius.*` or `primitive.radius.*`; colors stay semantic. The `default` theme points it at the shared token, so a theme that changes only `radius.control` still changes `Button`. Add one only when a theme has to change one component and not the others.
+
+For pill buttons, a theme changes `component.button.radius`. Never point `radius.control` at `full`: a Checkbox becomes a circle, like a Radio, and the border of a Textarea cuts its text.
 
 Themes: `default` is complete and mandatory. Another theme (for example `black-friday`) contains **only overrides** on top of `default`. If it overrides a token in one mode, it must also override it in the other.
 
@@ -167,6 +169,7 @@ Rules:
   - another theme defines a token that `default` doesn't have, or gives it another `$type`, `$description`, `$extensions` or `$deprecated` (it may leave out the last three)
   - an alias points to a token that doesn't exist, or back to itself
   - a token points outside the source of its own group (`scripts/token-rules.ts`), such as a semantic color at a `primitive.*` instead of a brand role, or a radius at a spacing primitive
+  - a `component.<name>` holds anything other than `radius`, such as a color
   - a token above the primitives holds a literal value (only `color.bg.overlay` and `shadow.*` may)
   - a mode file holds anything other than colors and shadows
   - a color named after a status role (`status.negative.fg`, `border.negative`) uses another role (`neutral` is allowed)
@@ -202,6 +205,7 @@ Rules:
   | `motion.easing.standard`  | `ease-standard`        |
   | `border-width.focus`      | `border-focus`         |
   | `z-index.overlay`         | `z-overlay`            |
+  | `component.button.radius` | `rounded-button`       |
 
 - After editing tokens, run `pnpm --filter @renonreis/triquetra tokens:build` (`dev`, `test`, `build` and `prepare` already run it). Commit only the source JSON. Generated files are git-ignored.
 - **Contract** ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): the token files are the contract a future token manager reads and writes. `tokens/contract.schema.json` holds the per file grammar, and `scripts/token-rules.ts` and `scripts/token-contrast.ts` the rules across files. `validate()` runs them all. Change the schema and the spec together.
@@ -214,7 +218,7 @@ Rules:
 
 ## Paper token sync
 
-Paper mirrors the tokens of the default brand and theme ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): brand roles, base semantics and light colors under their CSS names, dark colors under the same names plus `-dark` (Paper has no modes). `shadow.*`, `motion.*`, `border-width.*` and `z-index.*` stay in code only until Paper supports those types. `tokens:build` writes the payload to `src/styles/generated/paper-tokens.json`.
+Paper mirrors the tokens of the default brand and theme ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): brand roles, base semantics and light colors under their CSS names, dark colors under the same names plus `-dark` (Paper has no modes). `shadow.*`, `motion.*`, `border-width.*` and `z-index.*` stay in code only until Paper supports those types, and `component.*` because Paper doesn't mirror the components. `tokens:build` writes the payload to `src/styles/generated/paper-tokens.json`.
 
 - **When:** at each release: after the `chore: release` PR is merged, when the release changes `packages/react/tokens/`. Paper follows the last published version, never a branch. On demand, also before a Paper artboards run that needs tokens merged to `main` but not yet released; the run's gate stays the same (Paper equals its pinned base).
 - **How** (agent, with the Paper MCP, file `01M7R4TP595GEKCEE8SHQCTJMX`):
@@ -260,6 +264,7 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 
 - Wrap an **Ark UI** primitive when one exists (Field, Dialog, Menu…). Use `ark.<element>` for simple elements. Do not reimplement focus management, keyboard handling or ARIA that Ark already provides.
 - All styling goes through `tv()` in `<name>.variants.ts`. Use **semantic token utilities only**: no hex values, no arbitrary values (`bg-[#…]`, `p-[13px]`), no primitive palette classes, no number in `duration-`, `delay-`, `z-` or `outline-`. `scripts/class-rules.test.ts` fails on those and on a class that generates no CSS, such as a token name with a typo.
+- A utility with the name of a component, such as `rounded-button`, is for that component only: `scripts/class-rules.test.ts` fails when another one uses it, and `tokens/utilities.test.ts` when its own component doesn't. In the default theme a mix-up looks right, so no image shows it.
 - Import `tv` from `src/tv.ts`, never from `tailwind-variants` (ESLint fails): only ours knows the names of the tokens, so a class of the app replaces the one of the component. `tokens/utilities.test.ts` fails when a new token is missing there.
 - **Motion:** a change of color is `duration-fast`, what turns or slides is `duration-normal`, a large surface is `duration-slow`. Don't write `motion-reduce:` or `motion-safe:`: with reduced motion, the tokens are already zero.
 - **Never use `dark:` in components.** Modes switch through tokens, not through class variants.

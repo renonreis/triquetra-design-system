@@ -9,7 +9,10 @@ import { isDeepStrictEqual } from 'node:util';
 
 export type TokenTree = Record<string, unknown>;
 
-/** Where the tokens of each group may point. A token in a group that is not listed fails. */
+/**
+ * Where the tokens of each group may point. A token in a group that is not listed fails. In these
+ * tables, `*` is the name of a component.
+ */
 const TARGETS: Record<string, string[]> = {
   'brand.color': ['primitive.color.'],
   'brand.font.family': ['primitive.font.family.'],
@@ -27,6 +30,7 @@ const TARGETS: Record<string, string[]> = {
   'motion.easing': ['primitive.easing.'],
   'border-width': ['primitive.border-width.'],
   'z-index': ['primitive.z-index.'],
+  'component.*.radius': ['radius.', 'primitive.radius.'],
 };
 
 /** The Tailwind theme namespace of each semantic group. A token in no listed group fails. */
@@ -45,6 +49,7 @@ const NAMESPACES: Record<string, string> = {
   'motion.easing': 'ease',
   'border-width': 'border-width',
   'z-index': 'z-index',
+  'component.*.radius': 'radius',
 };
 
 /** The only tokens above the primitives that may hold a literal value. */
@@ -86,12 +91,24 @@ export function tokensIn(
   return tokens;
 }
 
-/** The entry of a table by group for a token: `font.size.sm` → `['font.size', …]`. */
-const entryOf = <T>(
+/** The name of a token inside a group, if it is there: `font.size.sm` in `font.size` → `sm`. */
+function nameIn(group: string, path: string): string | undefined {
+  const [names, segments] = [group.split('.'), path.split('.')];
+  if (names.some((name, i) => name !== '*' && name !== segments[i])) return undefined;
+  return segments.filter((_, i) => (names[i] ?? '*') === '*').join('-') || undefined;
+}
+
+/** The entry of a table for a token, by its group: `font.size.sm` → `['font.size', …, 'sm']`. */
+function entryOf<T>(
   table: Record<string, T>,
   path: string,
-): [group: string, entry: T] | undefined =>
-  Object.entries(table).find(([group]) => path.startsWith(`${group}.`));
+): [group: string, entry: T, name: string] | undefined {
+  for (const [group, entry] of Object.entries(table)) {
+    const name = nameIn(group, path);
+    if (name) return [group, entry, name];
+  }
+  return undefined;
+}
 
 /**
  * The roles that carry a meaning: the ones with a `color.status` group. A color named after one
@@ -145,11 +162,13 @@ export function checkTargets(tree: TokenTree, statusRoles: string[], perMode = f
   return errors;
 }
 
-/** The Tailwind theme key that gives a semantic token its utilities: `font.size.sm` → `--text-sm`. */
+/**
+ * The Tailwind theme key that gives a semantic token its utilities: `font.size.sm` → `--text-sm`,
+ * `component.button.radius` → `--radius-button`.
+ */
 export function themeKey(path: string): string | undefined {
-  const [group, namespace] = entryOf(NAMESPACES, path) ?? [];
-  if (!group || !namespace) return undefined;
-  return `--${namespace}-${path.slice(group.length + 1).replaceAll('.', '-')}`;
+  const [, namespace, name] = entryOf(NAMESPACES, path) ?? [];
+  return namespace && name && `--${namespace}-${name}`;
 }
 
 /** Checks that every token of a theme file reaches a Tailwind utility. */
