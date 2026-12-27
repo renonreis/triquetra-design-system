@@ -2,7 +2,7 @@ import { tv, type VariantProps } from 'tailwind-variants';
 
 export const tabsVariants = tv({
   slots: {
-    root: 'flex font-body text-fg-default',
+    root: 'flex min-w-0 font-body text-fg-default',
     list: 'relative flex shrink-0',
     trigger: [
       'inline-flex shrink-0 items-center justify-center gap-2',
@@ -36,7 +36,12 @@ export const tabsVariants = tv({
       lg: { trigger: 'h-12 px-5 text-md' },
     },
     orientation: {
-      horizontal: { root: 'flex-col gap-4', list: 'flex-row' },
+      // A list wider than the space it has scrolls on its own. The scroll padding keeps room for the
+      // focus ring when the browser brings the focused tab into view.
+      horizontal: {
+        root: 'flex-col gap-4',
+        list: 'max-w-full scroll-px-1 scrollbar-thin flex-row overflow-x-auto',
+      },
       vertical: { root: 'flex-row gap-6', list: 'flex-col', trigger: 'justify-start' },
     },
   },
@@ -44,7 +49,17 @@ export const tabsVariants = tv({
     {
       variant: 'line',
       orientation: 'horizontal',
-      class: { list: 'border-b', trigger: '-mb-px rounded-t-control border-b-2' },
+      // The rule is drawn by the tabs and, after the last one, by the list: a border on the list
+      // would sit outside the scroll area, where the selected tab cannot cover it. The focus ring is
+      // inside the tab, so the scroll area never cuts it.
+      class: {
+        list: 'after:h-px after:grow after:self-end after:bg-border-default',
+        trigger: [
+          'relative rounded-t-control border-b-2 focus-visible:-outline-offset-2',
+          'before:absolute before:inset-x-0 before:top-full before:mt-px before:h-px before:bg-border-default',
+          'data-[selected]:before:hidden',
+        ],
+      },
     },
     {
       variant: 'line',
