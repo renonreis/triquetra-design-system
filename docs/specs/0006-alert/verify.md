@@ -25,7 +25,7 @@ _Steps derived from spec 0006 acceptance criteria. `/check verify` runs these; `
 
 - [x] `pnpm --filter @renonreis/triquetra exec vitest run src/components/alert tokens/contrast.test.ts scripts` → order, props, ring class per tone, axe, the contrast of the ring and of the `ghost` text, and the comments → AC-13, AC-14, AC-15
 - [x] `pnpm --filter @triquetra/storybook exec vitest run alert` → `Actions` (12 px), `ActionsNarrow` (320 px), `ActionsTones` (same look as outside) and `ActionsFocus` (ring by keyboard), in light and dark → AC-13, AC-14
-- [ ] Visual regression in CI → new images for `Actions` and `ActionsTones`, and no other image changed → AC-15
+- [x] Visual regression in CI → new images for `Actions` and `ActionsTones`, and no other image changed → AC-15
 
 ## Value sourcing
 
