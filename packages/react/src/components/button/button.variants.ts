@@ -14,21 +14,22 @@ export const buttonVariants = tv({
     spinner: 'absolute inset-0 m-auto size-4 animate-spin',
   },
   variants: {
+    // `not-disabled`, not `enabled`: a link (`asChild`) is never `:enabled`, so it would not react.
     variant: {
       primary: {
-        root: 'bg-action-primary-bg text-action-primary-fg enabled:hover:bg-action-primary-bg-hover enabled:active:bg-action-primary-bg-active',
+        root: 'bg-action-primary-bg text-action-primary-fg not-disabled:hover:bg-action-primary-bg-hover not-disabled:active:bg-action-primary-bg-active',
       },
       secondary: {
-        root: 'bg-action-secondary-bg text-action-secondary-fg enabled:hover:bg-action-secondary-bg-hover enabled:active:bg-action-secondary-bg-active',
+        root: 'bg-action-secondary-bg text-action-secondary-fg not-disabled:hover:bg-action-secondary-bg-hover not-disabled:active:bg-action-secondary-bg-active',
       },
       neutral: {
-        root: 'bg-action-neutral-bg text-action-neutral-fg enabled:hover:bg-action-neutral-bg-hover enabled:active:bg-action-neutral-bg-active',
+        root: 'bg-action-neutral-bg text-action-neutral-fg not-disabled:hover:bg-action-neutral-bg-hover not-disabled:active:bg-action-neutral-bg-active',
       },
       negative: {
-        root: 'bg-action-negative-bg text-action-negative-fg enabled:hover:bg-action-negative-bg-hover enabled:active:bg-action-negative-bg-active',
+        root: 'bg-action-negative-bg text-action-negative-fg not-disabled:hover:bg-action-negative-bg-hover not-disabled:active:bg-action-negative-bg-active',
       },
       ghost: {
-        root: 'bg-transparent text-fg-default enabled:hover:bg-bg-subtle enabled:active:bg-bg-muted disabled:bg-transparent',
+        root: 'bg-transparent text-fg-default not-disabled:hover:bg-bg-subtle not-disabled:active:bg-bg-muted disabled:bg-transparent',
       },
     },
     size: {
