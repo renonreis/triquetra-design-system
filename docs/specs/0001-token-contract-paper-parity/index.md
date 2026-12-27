@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-20
 **Status**: Accepted
+**Amended**: 2026-12-26, `validate()` also checks where each token points. Before, a radius pointing at a spacing primitive and a measure that changes per mode failed only by way of the Paper payload and its tests.
 
 ## Summary
 
@@ -55,9 +56,9 @@ The DTCG files stay the only place tokens are defined; Paper receives a generate
   - `cubicBezier`: four numbers, x1 and x2 in 0..1.
   - `shadow`: an array of `{ color, offsetX, offsetY, blur, spread }` where color is a color value or alias, the others dimensions (`spread` may be negative).
 
-**Rules `validate()` enforces** (AC-2): the default brand and theme exist; every brand has exactly the default brand's token paths; the default theme has both mode files; when a theme has both modes they have the same paths; a theme never has only one mode file; in theme files, a `color` token that is an alias points at `brand.*` or at a `color.*` path defined in the same file.
+**Rules `validate()` enforces** (AC-2): the default brand and theme exist; every brand has exactly the default brand's token paths; the default theme has both mode files; when a theme has both modes they have the same paths; a theme never has only one mode file. `scripts/token-rules.ts` adds, for every brand and theme file: each token points at the source of its own group (brand roles at primitives of the same kind; semantic colors at brand roles or at a `color.*` path of the same file; the other semantics at brand roles or primitives of the same kind); only `color.bg.overlay` and `shadow.*` hold literal values; mode files hold only `color` and `shadow`; a color named after a status role (`positive`, `warning`, `negative`, `informative`) uses that role or `neutral`.
 
-**Conventions it does not enforce** (kept by review): primitives are referenced only by brands and base semantics; non default themes hold overrides only; literal semantic colors are rare (today only `color.bg.overlay`); token types stay equal across modes.
+**Conventions it does not enforce** (kept by review): non default themes hold overrides only; token types stay equal across modes.
 
 **Naming**: the CSS name is `--tq-` plus the path with dots as dashes; brand roles become `--tq-brand-…`. In CSS, dark semantics reuse the light names (scoped by `[data-mode]`); only Paper adds `-dark`. The suffix has a single hyphen because Paper collapses `--` inside a token name to `-` (found in the first sync pilot on 2026-11-20); a code path ending in a `dark` segment would collide with a dark name, and the build's duplicate name check fails on it.
 

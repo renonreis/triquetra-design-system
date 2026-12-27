@@ -100,6 +100,7 @@ packages/
       contract.schema.json        # token contract: per file grammar (spec 0001)
       contract.test.ts            # checks every token file against the contract
     scripts/build-tokens.ts       # Style Dictionary build + validation (Brand × Theme × Mode)
+    scripts/token-rules.ts        # where each token may point (pure), run by the validation
     scripts/paper-tokens.ts       # Paper payload and diff (pure); paper-tokens-diff.ts is the CLI
     scripts/build-fonts.ts        # copies Geist Sans (@fontsource-variable/geist) and writes fonts.css
     src/
@@ -154,7 +155,10 @@ Rules:
 - The token build (`tokens:build` in `packages/react`) **fails** when:
   - light and dark don't define the same token paths
   - a brand is missing a role or defines an extra one
-  - a semantic color points straight to a `primitive.*` instead of a brand role
+  - a token points outside the source of its own group (`scripts/token-rules.ts`), such as a semantic color at a `primitive.*` instead of a brand role, or a radius at a spacing primitive
+  - a token above the primitives holds a literal value (only `color.bg.overlay` and `shadow.*` may)
+  - a mode file holds anything other than colors and shadows
+  - a color named after a status role (`status.negative.fg`, `border.negative`) uses another role (`neutral` is allowed)
 - `packages/react/tokens/contrast.test.ts` checks WCAG 2.2 AA for every brand × theme × mode: 4.5:1 for text pairs and 3:1 for control borders and focus. When you add a semantic fg/bg pair, add it there. Fix the token, never the threshold.
 - Runtime selection uses `data-brand`, `data-theme` and `data-mode="light|dark"`, usually all on `<html>`. With no attribute set, the defaults are the default brand, the default theme and `prefers-color-scheme`. `data-mode` can be nested to switch a subtree. `data-brand` and `data-theme` must sit on the same element as `data-mode` or on an ancestor of it.
 - Tailwind utilities map 1:1 to semantic tokens (`packages/react/src/styles/generated/theme.css`). The default Tailwind theme is disabled (`--*: initial`), so palette classes such as `bg-blue-500` don't exist:

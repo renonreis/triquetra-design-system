@@ -86,7 +86,7 @@ describe('Paper payload (spec 0001)', () => {
     // A copy of the build inside the package, so it resolves the same node_modules.
     const dir = mkdtempSync(join(ROOT, '.paper-build-'));
     try {
-      for (const f of ['build-tokens.ts', 'paper-tokens.ts'])
+      for (const f of ['build-tokens.ts', 'paper-tokens.ts', 'token-rules.ts'])
         cpSync(join(ROOT, 'scripts', f), join(dir, 'scripts', f));
       cpSync(join(ROOT, 'tokens'), join(dir, 'tokens'), {
         recursive: true,
