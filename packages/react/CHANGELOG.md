@@ -1,5 +1,14 @@
 # @renonreis/triquetra
 
+## 0.11.1
+
+### Patch Changes
+
+- ed12920: A `Button` rendered as a link (`asChild` around an `a`) changes color on hover and while pressed, like any other button. Before, only a real `button` did. A disabled or loading button behaves as before.
+- 760c12d: Each `Dialog.CloseTrigger` has its own `id`. Before, a "Cancel" button and the corner "×" in the same dialog shared one. An `id` you pass still wins, and a dialog with `role="alertdialog"` still focuses its first close button when it opens.
+- ba35156: A horizontal `Tabs.List` that does not fit scrolls sideways instead of overflowing the page, and keeps the selected tab in view, whether it was selected by click, keyboard, `value` or `defaultValue`, and when the space or the tabs change size. The focus ring of a `line` tab is now drawn inside the tab, so the scroll area does not cut it. Tabs that fit look the same as before.
+- b39d425: The types say when to use each component. The comment on every component, which your editor shows on hover, now has what it is for, when to use it, when not to and what to use instead, plus how to choose a variant, a tone or a role. Every part of a compound component (`Dialog.Footer`, `Select.Item`…) has its own comment too: before, most of them were lost in the build. The README says how to paint the `body` in an app that uses Tailwind with `theme.css`. No component changes.
+
 ## 0.11.0
 
 ### Minor Changes
