@@ -106,6 +106,7 @@ packages/
     scripts/class-rules.ts        # rules for the classes of a component; its test checks every component
     scripts/component-docs.ts     # reads the comments of the components, and the rules they follow
     scripts/paper-tokens.ts       # Paper payload and diff (pure); paper-tokens-diff.ts is the CLI
+    scripts/test-build.ts         # for tests: the token build on a copy, also with a second brand and theme
     scripts/build-fonts.ts        # copies Geist Sans (@fontsource-variable/geist) and writes fonts.css
     src/
       components/<name>/
@@ -126,6 +127,7 @@ apps/
     src/foundations/              # token documentation stories
     src/introduction.mdx
     tests/docs/                   # Playwright checks on the built docs pages
+    tests/tokens/                 # Playwright check of brand, theme and mode, with two of each
     tests/visual/                 # Playwright specs + committed snapshots
     scripts/visual-docker.sh
   sample/                         # Next.js App Router app consuming the package (private)

@@ -1,0 +1,81 @@
+import { expect, test, type Page } from '@playwright/test';
+import { BUILD_TIMEOUT, buildMatrix } from '../../../../packages/react/scripts/test-build.ts';
+
+// Switching brand, theme and mode, in the ways "Runtime selection" in AGENTS.md allows. The package
+// has one brand and one theme, so the CSS comes from a build with two of each, in a plain page.
+
+const AXES = ['brand', 'theme', 'mode'] as const;
+const BRANDS = ['triquetra', 'acme'];
+const THEMES = ['default', 'campaign'];
+const MODES = ['light', 'dark'] as const;
+
+/** The `data-brand`, `data-theme` and `data-mode` of an element. */
+type Attributes = Partial<Record<(typeof AXES)[number], string>>;
+type Options = readonly (string | undefined)[];
+
+const combine = (brands: Options, themes: Options, modes: Options): Attributes[] =>
+  brands.flatMap((brand) =>
+    themes.flatMap((theme) => modes.map((mode) => ({ brand, theme, mode }))),
+  );
+const complete = combine(BRANDS, THEMES, MODES);
+const optional = combine([undefined, ...BRANDS], [undefined, ...THEMES], [undefined, ...MODES]);
+
+const situations: Record<string, { html: Attributes; section?: Attributes }[]> = {
+  'the three attributes on <html>': complete.map((html) => ({ html })),
+  'some of the attributes on <html>, or none': optional.map((html) => ({ html })),
+  'only data-mode on a section': complete.flatMap((html) =>
+    MODES.map((mode) => ({ html, section: { mode } })),
+  ),
+  'the three attributes on a section': complete.flatMap((html) =>
+    complete.map((section) => ({ html, section })),
+  ),
+};
+
+let build: ReturnType<typeof buildMatrix>;
+// One worker for the file, so it builds once.
+test.describe.configure({ mode: 'default' });
+test.beforeAll(() => {
+  test.setTimeout(BUILD_TIMEOUT);
+  build = buildMatrix();
+});
+
+/** A start tag, such as `<html data-brand="acme">`. */
+const tag = (name: string, attributes: Attributes) =>
+  `<${name}${AXES.map((axis) => (attributes[axis] ? ` data-${axis}="${attributes[axis]}"` : '')).join('')}>`;
+
+/** What a combination has in tokens.json, by CSS property. */
+function expected(brand: string, theme: string, mode: string) {
+  const tokens = build.values[`${brand}/${theme}/${mode}`];
+  if (!tokens) throw new Error(`tokens.json has no ${brand}/${theme}/${mode}.`);
+  const properties: Record<string, string> = { 'color-scheme': mode };
+  for (const [path, { value }] of Object.entries(tokens))
+    properties[`--tq-${path.replaceAll('.', '-')}`] = String(value).replace(/\s+/g, ' ');
+  return properties;
+}
+
+/** What the section gets for the same properties. */
+const computed = (page: Page, names: string[]) =>
+  page.locator('section').evaluate((section, names) => {
+    const style = getComputedStyle(section);
+    return Object.fromEntries(
+      names.map((name) => [name, style.getPropertyValue(name).replace(/\s+/g, ' ')]),
+    );
+  }, names);
+
+for (const [situation, pages] of Object.entries(situations)) {
+  for (const system of MODES) {
+    test(`${situation}, system in ${system}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: system });
+      for (const { html, section = {} } of pages) {
+        const markup = tag('html', html) + tag('section', section);
+        await page.setContent(`<!doctype html>${markup}<style>${build.css}</style>`);
+        const properties = expected(
+          section.brand ?? html.brand ?? 'triquetra',
+          section.theme ?? html.theme ?? 'default',
+          section.mode ?? html.mode ?? system,
+        );
+        expect(await computed(page, Object.keys(properties)), markup).toEqual(properties);
+      }
+    });
+  }
+}

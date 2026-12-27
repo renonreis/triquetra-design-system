@@ -1,0 +1,7 @@
+{
+  "$description": "Theme for tests only (scripts/test-build.ts).",
+  "radius": {
+    "$type": "dimension",
+    "control": { "$value": "{primitive.radius.full}" }
+  }
+}
