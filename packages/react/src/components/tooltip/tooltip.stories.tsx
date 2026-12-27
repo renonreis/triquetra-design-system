@@ -8,7 +8,7 @@ const LONG = 'Archived projects are read only. Restore one from Settings to edit
 
 type Placement = 'top' | 'bottom' | 'left' | 'right';
 
-const Example = ({ text = SHORT, ...props }: TooltipRootProps & { text?: string }) => (
+const example = ({ text = SHORT, ...props }: TooltipRootProps & { text?: string }) => (
   <Tooltip.Root {...props}>
     <Tooltip.Trigger asChild>
       <Button variant="neutral">Export</Button>
@@ -53,7 +53,7 @@ const meta = {
       </div>
     ),
   ],
-  render: (args) => <Example {...args} />,
+  render: example,
 } satisfies Meta<typeof Tooltip.Root>;
 
 export default meta;
@@ -80,7 +80,7 @@ export const Right: Story = {
 
 export const LongText: Story = {
   args: { open: true },
-  render: (args) => <Example {...args} text={LONG} />,
+  render: (args) => example({ ...args, text: LONG }),
   play: waitForPlacement('top'),
 };
 

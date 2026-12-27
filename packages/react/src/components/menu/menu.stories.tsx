@@ -5,7 +5,7 @@ import { Dialog } from '../dialog/index.js';
 import { Icon } from '../../icons/icons.js';
 import { Menu, type MenuRootProps } from './menu.js';
 
-const ActionsContent = ({ first = 'Edit' }: { first?: string }) => (
+const actionsContent = ({ first = 'Edit' }: { first?: string } = {}) => (
   <Menu.Content>
     <Menu.Item value="edit">{first}</Menu.Item>
     <Menu.Item value="duplicate">Duplicate</Menu.Item>
@@ -17,23 +17,23 @@ const ActionsContent = ({ first = 'Edit' }: { first?: string }) => (
   </Menu.Content>
 );
 
-const Example = (props: MenuRootProps) => (
+const example = (props: MenuRootProps) => (
   <Menu.Root {...props}>
     <Menu.Trigger asChild>
       <Button variant="neutral">Actions</Button>
     </Menu.Trigger>
-    <ActionsContent />
+    {actionsContent()}
   </Menu.Root>
 );
 
 const LONG_LABEL = 'Edit the project settings and every member permission at once';
 
-const LongExample = (props: MenuRootProps) => (
+const longExample = (props: MenuRootProps) => (
   <Menu.Root {...props}>
     <Menu.Trigger asChild>
       <Button variant="neutral">Actions</Button>
     </Menu.Trigger>
-    <ActionsContent first={LONG_LABEL} />
+    {actionsContent({ first: LONG_LABEL })}
   </Menu.Root>
 );
 
@@ -90,7 +90,7 @@ const meta = {
       </div>
     ),
   ],
-  render: (args) => <Example {...args} />,
+  render: example,
 } satisfies Meta<typeof Menu.Root>;
 
 export default meta;
@@ -104,7 +104,7 @@ export const Highlighted: Story = {
   play: pointerOpened,
 };
 
-const GroupsExample = (props: MenuRootProps) => (
+const groupsExample = (props: MenuRootProps) => (
   <Menu.Root {...props}>
     <Menu.Trigger asChild>
       <Button variant="neutral">Project</Button>
@@ -127,18 +127,18 @@ const GroupsExample = (props: MenuRootProps) => (
 
 export const Groups: Story = {
   args: { open: true },
-  render: (args) => <GroupsExample {...args} />,
+  render: groupsExample,
   play: pointerOpened,
 };
 
 /** The list hugs its items up to 320 px; a longer label wraps, never truncated. */
 export const LongLabel: Story = {
   args: { open: true },
-  render: (args) => <LongExample {...args} />,
+  render: longExample,
   play: pointerOpened,
 };
 
-const IconsExample = (props: MenuRootProps) => (
+const iconsExample = (props: MenuRootProps) => (
   <Menu.Root {...props}>
     <Menu.Trigger asChild>
       <Button variant="neutral">
@@ -167,7 +167,7 @@ const indicator = () => {
 
 /** The trigger's chevron (`Menu.Indicator`) while closed. */
 export const IndicatorClosed: Story = {
-  render: (args) => <IconsExample {...args} />,
+  render: iconsExample,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'Actions' });
     await expect(indicator()).toHaveAttribute('data-state', 'closed');
@@ -179,7 +179,7 @@ export const IndicatorClosed: Story = {
 /** Open: the chevron turns, and each item has a 16 px icon before its label. */
 export const WithIcons: Story = {
   args: { open: true },
-  render: (args) => <IconsExample {...args} />,
+  render: iconsExample,
   play: async () => {
     await pointerOpened();
     await expect(indicator()).toHaveAttribute('data-state', 'open');
@@ -305,7 +305,7 @@ export const OutsideClick: Story = {
   tags: ['!visual'],
   render: (args) => (
     <div className="flex gap-4">
-      <Example {...args} />
+      {example(args)}
       <Button variant="ghost">Elsewhere</Button>
     </div>
   ),
@@ -330,7 +330,7 @@ export const Nested: Story = {
       </Dialog.Trigger>
       <Dialog.Content>
         <Dialog.Title>Settings</Dialog.Title>
-        <Example {...args} />
+        {example(args)}
       </Dialog.Content>
     </Dialog.Root>
   ),
@@ -391,7 +391,7 @@ export const Overflow: Story = {
 export const Narrow: Story = {
   tags: ['!visual'],
   args: { open: true },
-  render: (args) => <LongExample {...args} />,
+  render: longExample,
   parameters: {
     viewport: {
       options: { narrow: { name: 'Narrow', styles: { width: '320px', height: '568px' } } },

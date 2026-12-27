@@ -32,7 +32,7 @@ export const Neutral: Story = { args: { variant: 'neutral' } };
 export const Negative: Story = { args: { variant: 'negative', children: 'Delete' } };
 export const Ghost: Story = { args: { variant: 'ghost' } };
 
-const Matrix = (props: Partial<React.ComponentProps<typeof Button>>) => (
+const matrix = (props: Partial<React.ComponentProps<typeof Button>> = {}) => (
   <div className="flex flex-col gap-4">
     {variants.map((variant) => (
       <div key={variant} className="flex items-center gap-3">
@@ -46,25 +46,25 @@ const Matrix = (props: Partial<React.ComponentProps<typeof Button>>) => (
   </div>
 );
 
-export const Sizes: Story = { render: () => <Matrix /> };
+export const Sizes: Story = { render: () => matrix() };
 
 export const Hover: Story = {
-  render: () => <Matrix />,
+  render: () => matrix(),
   parameters: { pseudo: { hover: true } },
 };
 
 export const Active: Story = {
-  render: () => <Matrix />,
+  render: () => matrix(),
   parameters: { pseudo: { active: true } },
 };
 
 export const FocusVisible: Story = {
-  render: () => <Matrix />,
+  render: () => matrix(),
   parameters: { pseudo: { focusVisible: true } },
 };
 
 export const Disabled: Story = {
-  render: () => <Matrix disabled />,
+  render: () => matrix({ disabled: true }),
 };
 
 export const Loading: Story = {
@@ -96,7 +96,7 @@ export const AsLink: Story = {
   ),
 };
 
-const LinkMatrix = () => (
+const linkMatrix = () => (
   <div className="flex items-center gap-3">
     {variants.map((variant) => (
       <Button key={variant} asChild variant={variant}>
@@ -107,11 +107,11 @@ const LinkMatrix = () => (
 );
 
 export const LinkHover: Story = {
-  render: () => <LinkMatrix />,
+  render: () => linkMatrix(),
   parameters: { pseudo: { hover: true } },
 };
 
 export const LinkActive: Story = {
-  render: () => <LinkMatrix />,
+  render: () => linkMatrix(),
   parameters: { pseudo: { active: true } },
 };

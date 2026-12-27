@@ -25,7 +25,7 @@ interface ExampleProps extends Partial<SelectRootProps<Framework>> {
   clearable?: boolean;
 }
 
-const Example = ({ clearable = false, ...props }: ExampleProps) => (
+const example = ({ clearable = false, ...props }: ExampleProps) => (
   <Select.Root collection={frameworks} {...props}>
     <Select.Label>Framework</Select.Label>
     <Select.Control>
@@ -48,7 +48,8 @@ const Example = ({ clearable = false, ...props }: ExampleProps) => (
 
 const meta = {
   title: 'Components/Select',
-  component: Example,
+  component: example,
+  render: example,
   tags: ['autodocs', 'visual'],
   args: {
     size: 'md',
@@ -67,7 +68,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Example>;
+} satisfies Meta<typeof example>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -131,9 +132,9 @@ export const ClearableWithValue: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4">
-      {sizes.map((size) => (
-        <Example key={size} {...args} size={size} defaultValue={['react']} />
-      ))}
+      {example({ ...args, size: 'sm', defaultValue: ['react'] })}
+      {example({ ...args, size: 'md', defaultValue: ['react'] })}
+      {example({ ...args, size: 'lg', defaultValue: ['react'] })}
     </div>
   ),
 };
@@ -198,16 +199,16 @@ export const Grouped: Story = {
   },
 };
 
-const FieldExample = ({ invalid = false }: { invalid?: boolean }) => (
+const fieldExample = ({ invalid = false }: { invalid?: boolean } = {}) => (
   <Field.Root required invalid={invalid}>
-    <Example />
+    {example({})}
     <Field.HelperText>Used for the starter template.</Field.HelperText>
     <Field.ErrorText>Pick a framework to continue.</Field.ErrorText>
   </Field.Root>
 );
 
 export const WithField: Story = {
-  render: () => <FieldExample />,
+  render: () => fieldExample(),
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('combobox', { name: 'Framework' });
     await expect(trigger).toHaveAttribute('aria-required', 'true');
@@ -218,7 +219,7 @@ export const WithField: Story = {
 };
 
 export const WithFieldInvalid: Story = {
-  render: () => <FieldExample invalid />,
+  render: () => fieldExample({ invalid: true }),
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('combobox', { name: 'Framework' });
     await expect(trigger).toBeInvalid();

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Tabs, type TabsRootProps } from './tabs.js';
 
-const Example = (props: TabsRootProps) => (
+const example = (props: TabsRootProps) => (
   <Tabs.Root {...props} style={{ width: '32rem' }}>
     <Tabs.List aria-label="Design system">
       <Tabs.Trigger value="tokens">Tokens</Tabs.Trigger>
@@ -36,7 +36,7 @@ const meta = {
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
     activationMode: { control: 'inline-radio', options: ['automatic', 'manual'] },
   },
-  render: (args) => <Example {...args} />,
+  render: example,
 } satisfies Meta<typeof Tabs.Root>;
 
 export default meta;
@@ -95,8 +95,8 @@ export const SecondSelected: Story = { args: { defaultValue: 'components' } };
 export const Hover: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-      <Example {...args} />
-      <Example {...args} variant="enclosed" />
+      {example(args)}
+      {example({ ...args, variant: 'enclosed' })}
     </div>
   ),
   parameters: { pseudo: { hover: true } },
@@ -105,8 +105,8 @@ export const Hover: Story = {
 export const FocusVisible: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-      <Example {...args} />
-      <Example {...args} variant="enclosed" />
+      {example(args)}
+      {example({ ...args, variant: 'enclosed' })}
     </div>
   ),
   parameters: { pseudo: { focusVisible: true } },
@@ -132,7 +132,7 @@ const SETTINGS = [
 ] as const;
 
 /** Four tabs in 320 px: about 100 px do not fit. */
-const NarrowExample = (props: TabsRootProps) => (
+const narrowExample = (props: TabsRootProps) => (
   <div data-container style={{ width: '20rem' }}>
     <Tabs.Root {...props}>
       <Tabs.List aria-label={`Settings (${props.variant ?? 'line'})`}>
@@ -169,9 +169,9 @@ export const Narrow: Story = {
   args: { defaultValue: 'profile' },
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-      <NarrowExample {...args} />
-      <NarrowExample {...args} variant="enclosed" />
-      <NarrowExample {...args} defaultValue="danger-zone" />
+      {narrowExample(args)}
+      {narrowExample({ ...args, variant: 'enclosed' })}
+      {narrowExample({ ...args, defaultValue: 'danger-zone' })}
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -193,7 +193,7 @@ export const Narrow: Story = {
 export const NarrowAfterRender: Story = {
   args: { defaultValue: 'danger-zone' },
   tags: ['!visual'],
-  render: (args) => <NarrowExample {...args} />,
+  render: narrowExample,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const list = canvas.getByRole('tablist');
@@ -239,13 +239,13 @@ const walkWithKeyboard =
 // A line tab has the focus ring inside it.
 export const NarrowKeyboard: Story = {
   args: { defaultValue: 'profile' },
-  render: (args) => <NarrowExample {...args} />,
+  render: narrowExample,
   play: walkWithKeyboard(0),
 };
 
 // An enclosed tab has it 4 px around.
 export const NarrowKeyboardEnclosed: Story = {
   args: { defaultValue: 'profile', variant: 'enclosed' },
-  render: (args) => <NarrowExample {...args} />,
+  render: narrowExample,
   play: walkWithKeyboard(4),
 };
