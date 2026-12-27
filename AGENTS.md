@@ -291,6 +291,15 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 - Before you open a PR, run `pnpm lint && pnpm typecheck && pnpm test && pnpm build-storybook`.
 - Each PR from this repository gets a Storybook preview on Cloudflare Pages at `https://pr-<number>.triquetra-storybook.pages.dev`, posted as a PR comment. `main` deploys to [triquetra.renon.dev](https://triquetra.renon.dev). Link the relevant stories in the PR description.
 - Releases (`.github/workflows/release.yml`): when changesets are pending on `main`, Changesets opens or updates a `chore: release` PR. Merging it publishes to GitHub Packages. The workflow opens that PR with a GitHub App token (`RELEASE_APP_CLIENT_ID` variable + `RELEASE_APP_PRIVATE_KEY` secret), so CI runs on it like on any other PR.
+- Merge the release PR with a message of its own. GitHub's default message adds a `Co-authored-by` line, because a bot opened the PR (on the website, delete that line before you confirm):
+
+  ```sh
+  gh api -X PUT repos/renonreis/triquetra-design-system/pulls/<number>/merge \
+    -f merge_method=squash -f sha=<head of the PR> \
+    -f commit_title='chore: release (#<number>)' \
+    -f commit_message='Publishes @renonreis/triquetra <version> to GitHub Packages.'
+  ```
+
 - Keep PRs scoped: one component or one token concern per PR when possible.
 - **Review gate: [Pullfrog](https://pullfrog.com) (Claude Opus). Paused since 2026-11-19 to save tokens:** reviews are off (`review.mode=none`) and `pullfrog-approval` is not a required check on `main`, so PRs don't wait for it. Only the maintainer turns it back on. When it is on, it reviews every PR on open and on each push, and approves or requests changes; `pullfrog-approval` is a required check. Its checklist is `.github/pullfrog/review.md` (keep it in sync with this file; after editing it, run `pnpm dlx pullfrog config set prompts.review --file .github/pullfrog/review.md`). Address its requested changes and resolve its threads until it approves. Mention `@pullfrog` in a PR comment to ask for a re-review. The workflow (`.github/workflows/pullfrog.yml`) is dispatched by the Pullfrog GitHub App; don't add `pull_request` triggers to it.
 - The maintainer is involved only for decisions: anything under **Ask first** below, or a Pullfrog review that starts with "Needs maintainer decision:". Don't wait for or request a human review otherwise.
