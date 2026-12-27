@@ -4,6 +4,8 @@ import { defineConfig } from '@playwright/test';
  * Checks on the built Storybook: the docs pages (tests/docs) and the visual regression of the
  * stories tagged `visual`, in light and dark (tests/visual). Screenshots are OS-sensitive: run them
  * only in the Playwright Docker image (`pnpm test:visual:docker`, `pnpm test:visual:update`) or in CI.
+ *
+ * tests/tokens opens no story: it switches brand, theme and mode in a plain page.
  */
 export default defineConfig({
   testDir: 'tests',

@@ -263,8 +263,9 @@ async function build() {
   const semanticNames = new Map<string, TransformedToken>();
   const paper: SourceToken[] = [];
 
-  // Brand layers: resolved values.
-  for (const brand of BRANDS) {
+  // Brand layers: resolved values. The default one goes first: its `:root` weighs the same as
+  // `[data-brand]`, so the last one wins.
+  for (const brand of [DEFAULT_BRAND, ...BRANDS.filter((b) => b !== DEFAULT_BRAND)]) {
     const d = await transformed(PRIMITIVES, [brandFile(brand)]);
     const selectors = [`[data-brand="${brand}"]`];
     if (brand === DEFAULT_BRAND) selectors.unshift(':root');
@@ -285,7 +286,9 @@ async function build() {
     const baseFile = themeFile(theme, 'base');
     if (existsSync(baseFile)) {
       const d = await transformed([...base, ...inherited], [baseFile]);
-      const selectors = isDefault ? [':root', t] : [t];
+      // Every theme declares the default base too. A section that only inherits it gets values
+      // resolved with the brand around it, not with its own.
+      const selectors = isDefault ? [':root', ...ordered.map((o) => `[data-theme="${o}"]`)] : [t];
       css.push(`/* theme: ${theme} */\n${block(selectors, declarations(d, true))}`);
       for (const tok of d.allTokens)
         if (tok.isSource && isDefault) semanticNames.set(tok.name, tok);
@@ -309,7 +312,8 @@ async function build() {
       const body = declarations(d, true);
       const scheme = `  color-scheme: ${mode};\n`;
       const m = `[data-mode="${mode}"]`;
-      const explicit = isDefault ? [m] : [`${t}${m}`, `${t} ${m}`];
+      // An element with its own theme is out of the reach of the theme around it.
+      const explicit = isDefault ? [m] : [`${t}${m}`, `${t} ${m}:not([data-theme])`];
       const implicit = isDefault ? [':root:not([data-mode])'] : [`${t}:not([data-mode])`];
       if (mode === 'light') {
         css.push(

@@ -1,0 +1,11 @@
+{
+  "$description": "Theme for tests only (scripts/test-build.ts).",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "bg": { "$value": "{brand.color.positive.400}" }
+      }
+    }
+  }
+}

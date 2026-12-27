@@ -15,11 +15,13 @@ The triquetra is three interlaced arcs: **design**, **technology** and **product
 
 ## Theming
 
-Set `data-mode="light"` or `data-mode="dark"` on `<html>` (or on any subtree). Without it, the mode follows the system preference. `data-brand` and `data-theme` select the brand (default `triquetra`) and the theme (default `default`).
+Set `data-mode="light"` or `data-mode="dark"` on `<html>`. Without it, the mode follows the system preference. `data-brand` and `data-theme` select the brand (default `triquetra`) and the theme (default `default`).
 
 ```html
 <html data-brand="triquetra" data-theme="default" data-mode="dark"></html>
 ```
+
+`data-mode` alone also switches the mode of a part of the page; to switch its brand or theme, set the three attributes on the same element, and on every element inside it that sets any of them. Dialog, Menu, Popover, Select and Tooltip open in `body`, so they follow `<html>`, not the part that opens them.
 
 ## Install
 
