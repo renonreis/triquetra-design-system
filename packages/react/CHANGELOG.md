@@ -1,5 +1,11 @@
 # @renonreis/triquetra
 
+## 0.11.3
+
+### Patch Changes
+
+- c9637d2: A `Tooltip` with a long text wraps to fit a narrow screen, with 8 px free on each side. Before, at 320 px wide, it went past the edge and the page scrolled sideways. Tooltips that fit look the same as before. To turn it off, pass `positioning={{ fitViewport: false }}`.
+
 ## 0.11.2
 
 ### Patch Changes
