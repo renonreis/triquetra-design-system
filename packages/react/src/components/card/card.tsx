@@ -92,6 +92,15 @@ const Footer = forwardRef<HTMLDivElement, CardFooterProps>(function CardFooter(
  * - `elevated`: one card above the page, such as a sign in form, or a card on a background where a
  *   border would fade.
  * - Do not mix the two in the same group.
+ *
+ * ## Which size
+ *
+ * The size changes the padding, the gaps and the title.
+ *
+ * - `md` (default) fits almost every card.
+ * - `sm`: a dense grid or list of cards.
+ * - `lg`: one card on a view with little else, such as a sign in form.
+ * - Cards in the same group share a size.
  */
 export const Card = {
   /** The surface. `size` sets the padding, the gaps and the size of the title. */

@@ -77,6 +77,12 @@ const ItemText = forwardRef<HTMLSpanElement, RadioGroupItemTextProps>(function R
  * - To turn one setting on or off. Use `Switch`.
  * - To move between views of the same content. Use `Tabs`.
  *
+ * ## Which size
+ *
+ * - `md` (default) fits almost every form.
+ * - `sm`: where space is tight, such as a filter in a `Popover`.
+ * - `lg`: a view with little on it and one goal, next to other `lg` controls.
+ *
  * ## Good to know
  *
  * - A person cannot go back to no choice. When none is a valid answer, add it as an option.

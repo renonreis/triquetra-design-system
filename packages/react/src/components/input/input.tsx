@@ -24,6 +24,13 @@ export interface InputProps extends Omit<Field.InputProps, 'size'>, InputVariant
  * - To pick from values you already know. Use `RadioGroup` for a few, `Select` for many.
  * - For a yes or no answer. Use `Checkbox`.
  *
+ * ## Which size
+ *
+ * - `md` (default) fits almost every form.
+ * - `sm`: where space is tight, such as a filter in a toolbar or in a `Popover`.
+ * - `lg`: a view with little on it and one goal, such as signing in.
+ * - The fields of a form, and the controls on the same row, share a size.
+ *
  * ## Good to know
  *
  * - In a form, put it inside `Field`, with a visible label. A placeholder is not a label: it goes

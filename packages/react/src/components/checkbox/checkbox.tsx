@@ -95,6 +95,12 @@ function DashIcon() {
  * - To pick only one of several options. Use `RadioGroup`.
  * - To pick several values from a long list. Use `Select` with `multiple`.
  *
+ * ## Which size
+ *
+ * - `md` (default) fits almost every form.
+ * - `sm`: where space is tight, such as a row of a list or a filter in a `Popover`.
+ * - `lg`: a view with little on it and one goal, next to other `lg` controls.
+ *
  * ## Good to know
  *
  * - Write the label so that checking it means yes: "Send me the newsletter", not "Do not send".

@@ -154,6 +154,13 @@ const ICONS: Record<AlertTone, ReactNode> = {
  * - `strong` fills it, for the one message to see first, such as an error that blocks the page. Use
  *   one per page.
  *
+ * ## When it has an action
+ *
+ * - Put one `Button` with `variant="neutral"` and `size="sm"` after `Alert.Description`, inside
+ *   `Alert.Content`. Wrap it in a `div`: on its own it takes the full width.
+ * - In a `neutral` alert with the `soft` emphasis, use `variant="secondary"`: a `neutral` button has
+ *   the same background as the alert and looks like plain text.
+ *
  * ## When to pass a role
  *
  * - None when the message is there at first render.

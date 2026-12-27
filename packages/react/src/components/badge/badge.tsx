@@ -30,6 +30,11 @@ export interface BadgeProps extends Omit<HTMLArkProps<'span'>, 'asChild'>, Badge
  * - `soft` (default) fits almost every badge. `strong` fills it, for the one status that must stand
  *   out in a list.
  *
+ * ## Which size
+ *
+ * - `md` (default) fits almost every badge.
+ * - `sm`: next to small text, or where space is tight, such as a row of a list.
+ *
  * ## Good to know
  *
  * - The text must carry the meaning on its own; the tone, the emphasis, the dot and the icon only

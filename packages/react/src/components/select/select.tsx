@@ -248,6 +248,13 @@ function CloseIcon() {
  * - For a value that is not on a list. Use `Input`.
  * - To turn one setting on or off. Use `Switch`.
  *
+ * ## Which size
+ *
+ * - `md` (default) fits almost every form.
+ * - `sm`: where space is tight, such as a filter in a toolbar or in a `Popover`.
+ * - `lg`: a view with little on it and one goal, such as signing in.
+ * - The fields of a form, and the controls on the same row, share a size.
+ *
  * ## Good to know
  *
  * - Typing jumps to an option, but there is no search field, so a list with hundreds of options is

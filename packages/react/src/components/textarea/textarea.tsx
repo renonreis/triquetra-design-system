@@ -37,6 +37,13 @@ export interface TextareaProps
  * - For a short value, such as a name or an email. Use `Input`.
  * - To pick from values you already know. Use `RadioGroup` for a few, `Select` for many.
  *
+ * ## Which size
+ *
+ * - `md` (default) fits almost every form.
+ * - `sm`: where space is tight, such as a comment in a `Popover`.
+ * - `lg`: a view with little on it and one goal, such as a contact page.
+ * - The fields of a form share a size.
+ *
  * ## Good to know
  *
  * - In a form, put it inside `Field`, with a visible label.
