@@ -57,14 +57,26 @@ const List = forwardRef<HTMLDivElement, TabsListProps>(function TabsList(
   // `value` or by a click. Only the list moves: `scrollIntoView` could also scroll the page.
   useEffect(() => {
     const list = listRef.current;
-    const tab = list?.querySelector('[role="tab"][aria-selected="true"]');
-    if (!list || !tab) return;
-    // Same room for the focus ring as the browser leaves (`scroll-px-1`).
-    const room = Number.parseFloat(getComputedStyle(list).scrollPaddingInlineStart) || 0;
-    const area = list.getBoundingClientRect();
-    const { left, right } = tab.getBoundingClientRect();
-    if (left - room < area.left) list.scrollLeft -= area.left - left + room;
-    else if (right + room > area.right) list.scrollLeft += right + room - area.right;
+    const tabs = [...(list?.querySelectorAll('[role="tab"]') ?? [])];
+    const selected = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true');
+    if (!list || !selected) return;
+    const keepInView = () => {
+      // Same room for the focus ring as the browser leaves (`scroll-px-1`).
+      const room = Number.parseFloat(getComputedStyle(list).scrollPaddingInlineStart) || 0;
+      const area = list.getBoundingClientRect();
+      const { left, right } = selected.getBoundingClientRect();
+      if (left - room < area.left) list.scrollLeft -= area.left - left + room;
+      else if (right + room > area.right) list.scrollLeft += right + room - area.right;
+    };
+    keepInView();
+    // Again when a phone turns, or when the web font arrives and makes the tabs wider. jsdom has no
+    // ResizeObserver.
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(keepInView);
+    for (const element of [list, ...tabs]) observer.observe(element);
+    return () => {
+      observer.disconnect();
+    };
   }, [value]);
   return <ArkTabs.List ref={listRef} className={useStyles().list({ className })} {...props} />;
 });

@@ -133,7 +133,7 @@ const SETTINGS = [
 
 /** Four tabs in 320 px: about 100 px do not fit. */
 const NarrowExample = (props: TabsRootProps) => (
-  <div style={{ width: '20rem' }}>
+  <div data-container style={{ width: '20rem' }}>
     <Tabs.Root {...props}>
       <Tabs.List aria-label={`Settings (${props.variant ?? 'line'})`}>
         {SETTINGS.map(([value, name]) => (
@@ -158,8 +158,9 @@ const expectInView = async (tab: HTMLElement, room = 0) => {
   await waitFor(async () => {
     const area = list.getBoundingClientRect();
     const { left, right } = tab.getBoundingClientRect();
-    await expect(left - room).toBeGreaterThanOrEqual(Math.floor(area.left));
-    await expect(right + room).toBeLessThanOrEqual(Math.ceil(area.right));
+    // The browser rounds the scroll position, so a fraction of a pixel can stay outside.
+    await expect(left - room).toBeGreaterThan(area.left - 1);
+    await expect(right + room).toBeLessThan(area.right + 1);
   });
 };
 
@@ -181,9 +182,36 @@ export const Narrow: Story = {
       // Nothing scrolls up and down inside the list.
       await expect(list.scrollHeight).toBe(list.clientHeight);
     }
-    // Selected at first render, past the edge.
+    // Selected at first render, past the edge. The web font makes the tabs wider when it arrives.
+    await document.fonts.ready;
     const [, , last] = canvas.getAllByRole('tab', { name: 'Danger zone' });
     if (last) await expectInView(last);
+  },
+};
+
+/** The list gets narrower, then the tabs get wider, as when a phone turns or a web font arrives. */
+export const NarrowAfterRender: Story = {
+  args: { defaultValue: 'danger-zone' },
+  tags: ['!visual'],
+  render: (args) => <NarrowExample {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByRole('tablist');
+    const tab = canvas.getByRole('tab', { name: 'Danger zone' });
+    const container = canvasElement.querySelector<HTMLElement>('[data-container]');
+    if (!container) throw new Error('Container not found');
+    await document.fonts.ready;
+
+    container.style.width = '40rem';
+    await waitFor(() => expect(list.scrollWidth).toBe(list.clientWidth));
+    container.style.width = '17.5rem';
+    await waitFor(() => expect(list.scrollWidth).toBeGreaterThan(list.clientWidth));
+    await expectInView(tab);
+
+    const { width } = tab.getBoundingClientRect();
+    container.style.letterSpacing = '0.1em';
+    await waitFor(() => expect(tab.getBoundingClientRect().width).toBeGreaterThan(width));
+    await expectInView(tab);
   },
 };
 

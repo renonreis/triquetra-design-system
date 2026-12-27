@@ -163,6 +163,13 @@ describe('Tabs', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it('renders without ResizeObserver, as in jsdom', () => {
+    vi.stubGlobal('ResizeObserver', undefined);
+    render(<Example />);
+    expect(screen.getByRole('tab', { name: 'Tokens' })).toHaveAttribute('aria-selected', 'true');
+    vi.unstubAllGlobals();
+  });
+
   it('has no axe violations after selecting another tab', async () => {
     const user = userEvent.setup();
     const { container } = render(<Example />);
