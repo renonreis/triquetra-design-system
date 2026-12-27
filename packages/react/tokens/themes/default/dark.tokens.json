@@ -48,7 +48,21 @@
         "$description": "Primary text and icons.",
         "$extensions": {
           "dev.renon.triquetra": {
-            "contrast": { "min": 4.5, "on": ["bg.canvas", "bg.surface", "bg.subtle", "bg.muted"] }
+            "contrast": {
+              "min": 4.5,
+              "on": [
+                "bg.canvas",
+                "bg.surface",
+                "bg.subtle",
+                "bg.muted",
+                "status.positive.bg",
+                "status.warning.bg",
+                "status.negative.bg",
+                "status.informative.bg",
+                "status.notice.bg",
+                "status.highlight.bg"
+              ]
+            }
           }
         }
       },

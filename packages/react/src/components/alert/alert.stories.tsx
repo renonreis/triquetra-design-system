@@ -137,7 +137,8 @@ export const Strong: Story = {
 
 function withActions({ tone = 'negative', ...args }: AlertRootProps) {
   const [title, description] = COPY[tone];
-  const variant = tone === 'neutral' && args.emphasis !== 'strong' ? 'secondary' : 'neutral';
+  const strong = args.emphasis === 'strong';
+  const main = tone === 'neutral' && !strong ? 'secondary' : 'neutral';
   return (
     <Alert.Root tone={tone} {...args}>
       <Alert.Indicator />
@@ -145,10 +146,10 @@ function withActions({ tone = 'negative', ...args }: AlertRootProps) {
         <Alert.Title>{title}</Alert.Title>
         <Alert.Description>{description}</Alert.Description>
         <Alert.Actions>
-          <Button size="sm" variant={variant}>
+          <Button size="sm" variant={main}>
             Open settings
           </Button>
-          <Button size="sm" variant={variant}>
+          <Button size="sm" variant={strong ? 'neutral' : 'ghost'}>
             Contact support
           </Button>
         </Alert.Actions>
@@ -163,7 +164,7 @@ const box = (root: HTMLElement, part: string) => {
   return element.getBoundingClientRect();
 };
 
-/** One or two buttons under the description, the main one first. */
+/** One or two buttons under the description, the main one first and the other one `ghost`. */
 export const Actions: Story = {
   args: { tone: 'negative' },
   render: withActions,
@@ -184,7 +185,10 @@ const everyLook = () => (
   </div>
 );
 
-/** Every tone, soft and strong. The buttons look the same as outside the alert. */
+/**
+ * Every tone, soft and strong. On a strong alert both buttons are `neutral`. The buttons look the
+ * same as outside the alert.
+ */
 export const ActionsTones: Story = {
   render: everyLook,
   play: async ({ canvasElement }) => {
@@ -245,7 +249,8 @@ export const ActionsNarrow: Story = {
     },
   },
   globals: { viewport: { value: 'narrow', isRotated: false } },
-  render: withActions,
+  // The margin of a page. Without it, the two buttons fit on one line with no pixel to spare.
+  render: (args) => <div className="p-4">{withActions(args)}</div>,
   play: async ({ canvasElement }) => {
     await expect(window.innerWidth).toBe(320);
     const buttons = within(canvasElement).getAllByRole('button');

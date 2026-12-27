@@ -177,9 +177,12 @@ const ICONS: Record<AlertTone, ReactNode> = {
  *   `Alert.Content`. Keep the labels short: on a narrow screen the second button goes to the next
  *   line, but a label never breaks.
  * - The main action goes first.
- * - Use `size="sm"` and `variant="neutral"` on both buttons, in every tone, `soft` or `strong`.
- * - The exception is a `neutral` alert with the `soft` emphasis: use `variant="secondary"` on both. A
- *   `neutral` button has the same background as that alert and looks like plain text.
+ * - Use `size="sm"` on both buttons.
+ * - With the `soft` emphasis, use `variant="neutral"` for the main action and `variant="ghost"` for
+ *   the other one. In a `neutral` alert the main action is `variant="secondary"`: a `neutral` button
+ *   has the same background as that alert and looks like plain text.
+ * - With the `strong` emphasis, use `variant="neutral"` on both: a `ghost` button is hard to read on
+ *   the fill.
  *
  * ## When to pass a role
  *
