@@ -23,6 +23,7 @@ import StyleDictionary from 'style-dictionary';
 import type { Config, TransformedToken } from 'style-dictionary/types';
 import { formattedVariables, getReferences, usesReferences } from 'style-dictionary/utils';
 import { buildPaperPayload, isCodeOnly, type Layer, type SourceToken } from './paper-tokens.ts';
+import { checkTargets, type TokenTree } from './token-rules.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const TOKENS = join(ROOT, 'tokens');
@@ -52,7 +53,6 @@ const themeFile = (theme: string, layer: 'base' | Mode) =>
 
 // ───────────────────────────── validation ─────────────────────────────
 
-type TokenTree = Record<string, unknown>;
 const errors: string[] = [];
 
 function readJson(file: string): TokenTree {
@@ -76,21 +76,10 @@ function tokenPaths(tree: TokenTree, prefix: string[] = [], type?: string): Map<
   return out;
 }
 
-function collectAliases(tree: TokenTree, prefix: string[] = []): [string, string][] {
-  const out: [string, string][] = [];
-  for (const [key, child] of Object.entries(tree)) {
-    if (key.startsWith('$') || typeof child !== 'object' || child === null) continue;
-    const node = child as TokenTree;
-    const path = [...prefix, key].join('.');
-    if ('$value' in node) {
-      if (typeof node.$value === 'string' && node.$value.startsWith('{')) {
-        out.push([path, node.$value.slice(1, -1)]);
-      }
-    } else {
-      out.push(...collectAliases(node, [...prefix, key]));
-    }
-  }
-  return out;
+/** Every token points at the source of its own group (token-rules.ts). */
+function checkFile(file: string, perMode = false) {
+  for (const error of checkTargets(readJson(file), perMode))
+    errors.push(`${relative(ROOT, file)}: ${error}`);
 }
 
 function validate() {
@@ -100,6 +89,7 @@ function validate() {
   // Every brand defines the same roles as the default brand.
   const reference = tokenPaths(readJson(brandFile(DEFAULT_BRAND)));
   for (const brand of BRANDS) {
+    checkFile(brandFile(brand));
     const paths = tokenPaths(readJson(brandFile(brand)));
     for (const p of reference.keys())
       if (!paths.has(p)) errors.push(`Brand "${brand}" is missing "${p}".`);
@@ -125,28 +115,9 @@ function validate() {
       errors.push(`Theme "${theme}" defines one mode file without the other.`);
     }
 
-    // Semantic colors go through brand roles, never straight to primitives.
     for (const layer of ['base', ...MODES] as const) {
       const file = themeFile(theme, layer);
-      if (!existsSync(file)) continue;
-      const tree = readJson(file);
-      const types = tokenPaths(tree);
-      for (const [path, target] of collectAliases(tree)) {
-        if (
-          types.get(path) === 'color' &&
-          !target.startsWith('brand.') &&
-          !target.startsWith('color.')
-        ) {
-          errors.push(
-            `${relative(ROOT, file)}: "${path}" must reference a brand role, not "{${target}}".`,
-          );
-        }
-        if (types.get(path) === 'color' && target.startsWith('color.') && !types.has(target)) {
-          errors.push(
-            `${relative(ROOT, file)}: "${path}" references the primitive "{${target}}". Use a brand role.`,
-          );
-        }
-      }
+      if (existsSync(file)) checkFile(file, layer !== 'base');
     }
   }
 }
