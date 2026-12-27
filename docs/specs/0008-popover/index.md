@@ -243,7 +243,8 @@ Tracer Bullet with design first.
 - [ ] `Popover.Arrow`, with Tooltip's arrow, after an arrow size token exists
 - [ ] `Popover.Anchor` (position against another element), when a product needs it
 - [ ] Overlay motion for every overlay (spec 0007)
-- [ ] Check Dialog's `CloseTrigger` and narrow Tooltip widths against the findings here (label under `asChild`, `min-width: max-content`)
+- [ ] Check Dialog's `CloseTrigger` against the finding here (label under `asChild`)
+- [x] Check narrow Tooltip widths against the finding here (`min-width: max-content`): it overflowed, fixed in [spec 0007](../0007-tooltip/index.md)
 
 ## Rationale
 

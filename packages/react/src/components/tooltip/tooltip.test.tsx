@@ -105,6 +105,15 @@ describe('Tooltip', () => {
     );
   });
 
+  it('limits the width to the space left by default, and not when fitViewport is off (AC-6)', () => {
+    const { unmount } = render(<Example open />);
+    const positioner = () => screen.getByRole('tooltip').parentElement;
+    expect(positioner()?.getAttribute('style')).toContain('max-width');
+    unmount();
+    render(<Example open positioning={{ fitViewport: false }} />);
+    expect(positioner()?.getAttribute('style')).not.toContain('max-width');
+  });
+
   it('keeps the content hoverable by default, and not when interactive is off (AC-6, AC-9)', () => {
     const { unmount } = render(<Example open />);
     expect(screen.getByRole('tooltip')).toHaveStyle({ pointerEvents: 'auto' });
@@ -160,7 +169,7 @@ describe('Tooltip', () => {
 
   it('exposes the three slots in tooltipVariants (AC-6, AC-8)', () => {
     const styles = tooltipVariants();
-    expect(styles.positioner()).toBe('z-50');
+    expect(styles.positioner()).toBe('z-50 min-w-0!');
     expect(styles.content()).toContain('bg-bg-inverse');
     expect(styles.trigger()).toContain('focus-visible:outline-2');
   });

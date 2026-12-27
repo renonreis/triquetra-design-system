@@ -84,6 +84,30 @@ export const LongText: Story = {
   play: waitForPlacement('top'),
 };
 
+/** At 320 px wide (WCAG 1.4.10) a long text wraps and the page does not scroll sideways. */
+export const Narrow: Story = {
+  tags: ['!visual'],
+  args: { open: true },
+  parameters: {
+    viewport: {
+      options: { narrow: { name: 'Narrow', styles: { width: '320px', height: '568px' } } },
+    },
+  },
+  globals: { viewport: { value: 'narrow', isRotated: false } },
+  render: (args) => example({ ...args, text: LONG }),
+  play: async () => {
+    await waitForPlacement('top')();
+    const box = screen.getByRole('tooltip').getBoundingClientRect();
+    await expect(window.innerWidth).toBe(320);
+    await expect(box.left).toBeGreaterThanOrEqual(0);
+    await expect(box.right).toBeLessThanOrEqual(window.innerWidth);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+    // 8 px free on each side, and two lines of 16 px plus the padding.
+    await expect(box.width).toBe(304);
+    await expect(box.height).toBe(40);
+  },
+};
+
 /** Keyboard focus shows it at once, Escape hides it, hover shows it after the delay. */
 export const Interaction: Story = {
   tags: ['!visual'],
