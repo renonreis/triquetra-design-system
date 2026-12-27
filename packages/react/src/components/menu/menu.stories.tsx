@@ -188,6 +188,76 @@ export const WithIcons: Story = {
   },
 };
 
+const destructiveExample = (props: MenuRootProps, { disabled }: { disabled?: boolean } = {}) => (
+  <Menu.Root {...props}>
+    <Menu.Trigger asChild>
+      <Button variant="neutral">Actions</Button>
+    </Menu.Trigger>
+    <Menu.Content>
+      <Menu.Item value="approve">
+        <Icon name="check-line" />
+        Approve
+      </Menu.Item>
+      <Menu.Separator />
+      <Menu.Item value="delete" tone="negative" disabled={disabled}>
+        <Icon name="close-line" />
+        Delete project
+      </Menu.Item>
+    </Menu.Content>
+  </Menu.Root>
+);
+
+/** Checks the text and the icon of an item against a color token, in the current mode. */
+const expectItemColor = async (name: string, token: string) => {
+  const item = screen.getByRole('menuitem', { name });
+  const icon = item.querySelector('svg');
+  if (!icon) throw new Error(`Icon of ${name} not found`);
+  const probe = document.createElement('span');
+  probe.style.color = `var(${token})`;
+  document.body.append(probe);
+  const { color } = getComputedStyle(probe);
+  probe.remove();
+  await expect(getComputedStyle(item).color).toBe(color);
+  await expect(getComputedStyle(icon).fill).toBe(color);
+};
+
+/**
+ * `tone="negative"` on the item that deletes. Color alone is not enough, so the label names the
+ * action.
+ */
+export const Destructive: Story = {
+  args: { open: true },
+  render: (args) => destructiveExample(args),
+  play: async () => {
+    await pointerOpened();
+    await expectItemColor('Delete project', '--tq-color-status-negative-fg');
+    await expectItemColor('Approve', '--tq-color-fg-default');
+  },
+};
+
+/** The highlight changes the background; the text and icon keep the tone. */
+export const DestructiveHighlighted: Story = {
+  args: { open: true, defaultHighlightedValue: 'delete' },
+  render: (args) => destructiveExample(args),
+  play: async () => {
+    await pointerOpened();
+    await expect(screen.getByRole('menuitem', { name: 'Delete project' })).toHaveAttribute(
+      'data-highlighted',
+    );
+    await expectItemColor('Delete project', '--tq-color-status-negative-fg');
+  },
+};
+
+/** A disabled destructive item looks like any other disabled item. */
+export const DestructiveDisabled: Story = {
+  args: { open: true },
+  render: (args) => destructiveExample(args, { disabled: true }),
+  play: async () => {
+    await pointerOpened();
+    await expectItemColor('Delete project', '--tq-color-fg-disabled');
+  },
+};
+
 const closed = () => waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
 const highlighted = () => document.querySelector('[data-scope="menu"][data-highlighted]');
 const expectHighlight = (name: string) =>

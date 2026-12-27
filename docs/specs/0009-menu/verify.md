@@ -24,7 +24,15 @@ _Steps derived from spec 0009 acceptance criteria._
 - [x] Open the parity table [`menu.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0009-menu/parity/menu.md) → 650 of 652 rows `match`, negative control DIFF in both modes; the 2 `groups` start edge rows (0.5 px sub-pixel snap) accepted as a `deviation` by the maintainer on 2026-12-17 → AC-13
 - [x] `.changeset/menu.md` → a `minor` entry → AC-14
 
+## Destructive item (2026-12-27)
+
+- [x] `Destructive`, `DestructiveHighlighted` and `DestructiveDisabled` in light and dark → text and icon equal `status.negative.fg` at rest and highlighted, `fg.disabled` when disabled; "Approve" keeps `fg.default` → AC-15
+- [x] `vitest run src/components/menu tokens/contrast.test.ts` → pass; `status.negative.fg` on `bg.subtle` measures 7.43:1 in light and 6.02:1 in dark → AC-15
+- [x] Menu docs page → "Which tone" says that color alone is not enough and the label must name the action → AC-15
+- [ ] CI `Visual regression` → 6 new baselines (3 stories × light and dark) taken from its `visual-report` and reviewed, no other baseline changed → AC-15
+
 ## Acceptance criteria coverage
 
 - AC-1 to AC-5: Paper run, recorded in `rationale.md` (run ledger summary).
 - AC-6 to AC-14: the steps above.
+- AC-15: _Destructive item_.

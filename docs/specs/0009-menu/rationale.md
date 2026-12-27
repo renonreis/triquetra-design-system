@@ -55,6 +55,17 @@ Option 1 does the scope's job with what Ark, Popover and Select already prove. P
 
 No Ask first item came up: no dependency, no token naming or hierarchy change, no public API change of an existing component, no CI change.
 
+## Destructive item (2026-12-27)
+
+The first version left the destructive tone as a follow up, because it needed a contrast pair. AC-15 adds it:
+
+- **`tone` on `Item`, with `neutral` (default) and `negative`**: Badge's names, so one word means the same in both. Runner up: every status tone of Badge, but the others have no use on an action.
+- **`status.negative.fg`, no new token**: it measures 7.43:1 in light and 6.02:1 in dark on `bg.subtle`, over the 4.5:1 minimum, so the pair is only declared. No value and no minimum changes.
+- **Only the text and icon change**: the highlight and the disabled color stay the same as in every other item.
+- **The label names the action**: color alone does not reach everyone (WCAG 1.4.1), and the component cannot check a label, so the docs say it.
+- **`minor`**: a new optional prop; items without `tone` look the same.
+- **Undo**: revert before it is published. After that, a new version keeps accepting `tone` with no visual effect, so callers do not break.
+
 ## Cross check (2026-12-04)
 
 A read only review by another model (Gemini 4 Hydrogen on Antigravity; the engineer picked it because neither Gemini 3.8 Flash nor GPT OSS 120B was available there) found 6 decision gaps and 4 soundness points. Following the engineer's instruction to take the recommended picks, the fixes were applied:

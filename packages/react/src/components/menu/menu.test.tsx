@@ -424,6 +424,58 @@ describe('Menu', () => {
     expect(await axe(menu)).toHaveNoViolations();
   });
 
+  describe('destructive item (AC-15)', () => {
+    const DestructiveExample = ({
+      item: itemProps,
+      ...props
+    }: MenuRootProps & { item?: Partial<MenuItemProps> }) => (
+      <Menu.Root open {...props}>
+        <Menu.Trigger>Actions</Menu.Trigger>
+        <Menu.Content>
+          <Menu.Item value="edit">Edit</Menu.Item>
+          <Menu.Item value="delete" tone="negative" {...itemProps}>
+            <Icon name="close-line" />
+            Delete project
+          </Menu.Item>
+        </Menu.Content>
+      </Menu.Root>
+    );
+
+    it('colors only the item with tone="negative", and does not pass tone to the DOM', () => {
+      render(<DestructiveExample />);
+      expect(item('Delete project')).toHaveClass('text-status-negative-fg');
+      expect(item('Delete project')).not.toHaveClass('text-fg-default');
+      expect(item('Delete project')).not.toHaveAttribute('tone');
+      expect(item('Edit')).toHaveClass('text-fg-default');
+      expect(item('Edit')).not.toHaveClass('text-status-negative-fg');
+    });
+
+    it.each(['neutral', undefined] as const)('looks like any other item with tone %s', (tone) => {
+      render(<DestructiveExample item={{ tone }} />);
+      expect(item('Delete project').className).toBe(item('Edit').className);
+    });
+
+    it('keeps the disabled color and does not run when disabled, by click or keyboard', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      render(<DestructiveExample onSelect={onSelect} item={{ disabled: true }} />);
+      expect(item('Delete project')).toHaveClass('data-disabled:text-fg-disabled');
+      expect(item('Delete project')).toHaveAttribute('data-disabled');
+      await waitFor(() => expect(screen.getByRole('menu')).toHaveFocus());
+      await user.keyboard('{End}');
+      expect(highlighted()).toBe(item('Edit'));
+      await user.keyboard('{Enter}');
+      await user.click(item('Delete project'));
+      expect(onSelect).toHaveBeenCalledOnce();
+      expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ value: 'edit' }));
+    });
+
+    it.each([false, true])('has no axe violations with disabled %s', async (disabled) => {
+      render(<DestructiveExample item={{ disabled }} />);
+      expect(await axe(screen.getByRole('menu'))).toHaveNoViolations();
+    });
+  });
+
   describe('Indicator and item icons (spec 0011)', () => {
     const IconsExample = (props: MenuRootProps & { indicator?: ReactNode }) => {
       const { indicator, ...rootProps } = props;

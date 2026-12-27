@@ -32,4 +32,12 @@ export const menuVariants = tv({
     // `-mx-1` runs the line from border to border across the list's 4 px inset.
     separator: '-mx-1 h-px shrink-0 border-0 bg-border-default',
   },
+  variants: {
+    // `data-disabled:` and `data-highlighted:` above still apply on top of the tone's color.
+    tone: {
+      neutral: {},
+      negative: { item: 'text-status-negative-fg' },
+    },
+  },
+  defaultVariants: { tone: 'neutral' },
 });

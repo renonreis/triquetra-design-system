@@ -2,6 +2,7 @@
 
 **Date**: 2026-12-04
 **Status**: Accepted
+**Amended**: 2026-12-27, `Menu.Item` takes `tone="negative"` for a destructive action (AC-15, _Destructive item_). Before, "Delete" looked like any other item.
 
 ## Summary
 
@@ -33,6 +34,7 @@ Menu is a list of actions that opens from a button: items, separators, labelled 
 - **AC-12**: 8 new baselines (4 visual stories × light and dark) from the Playwright Docker image, then `pnpm test:visual:docker` passes in compare only mode with no other baseline changed. The Docker suite runs alone.
 - **AC-13**: `rationale.md` links the parity table [`menu.md`](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0009-menu/parity/menu.md) (4 cells per mode, _Parity_), measured on the code PR's Storybook, plus a read only negative control. Every row is `match` or resolved before the merge.
 - **AC-14**: The code PR carries a `minor` changeset.
+- **AC-15** (added on 2026-12-27): `Item` takes `tone`: `neutral` (default, the look of AC-10) or `negative`, whose text and icon use `status.negative.fg`, also on the highlight. A disabled item keeps `fg.disabled` and does not run. The pair `status.negative.fg` on `bg.subtle` is declared (minimum 4.5:1) and tested in light and dark. The docs say that color alone is not enough: the label must name the action.
 
 ## Decision
 
@@ -98,6 +100,12 @@ The JSDoc of `Root` says: a menu is for actions; to pick a value use `Select`, f
 Geometry, border box, measured on the local draft (Chromium, 1200 px wide): 1 px border, 4 px padding, 4 px between rows. Items 32 px high (14 px text on a 21 px line, 4 px vertical and 8 px side padding), 50 px with a label on two lines; group labels 26 px (12 px text on an 18 px line); separator 1 px with 4 px above and below. `Default` and `Highlighted` 96 by 155 px (the 96 px minimum wins), `Groups` 108 by 215 px (hugs "Invite people"), `LongLabel` 320 by 173 px (first label on two lines). Gap to the trigger: Ark's `gutter` (8 px); the list's start edge is aligned with the trigger's start edge. `radius.surface` and `radius.control` from the tokens.
 
 **Allowed literals added to spec 0002's list**: layout widths in _Artboard content and placement_ (608 px cells, the 448 by 312 px stage; 312 is the tallest content, 40 + 8 + 215, plus 24 px padding on each side, rounded up to 4); the 1 px separator height (the same value as the 1 px border width already allowed); the separator's `-4 px` horizontal margin (`-mx-1`, `space.1` negated, which Paper cannot bind); and, only if Paper drops the binding of a dimension token on `minWidth`, `maxWidth` or `minHeight` (as spec 0002 and 0007 allow), the px values 96 (`space.24`), 320 (`size.container.xs`) and 32 (`space.8`), each recorded in the ledger; the 190 px Props name column (as spec 0008); the 360 px Props default column (the template's 340 px wraps `{ placement: 'bottom-start', fitViewport: true }` onto two lines). `shadow.md` per mode is already in spec 0002's list (Select).
+
+### Destructive item
+
+Added on 2026-12-27 (AC-15). `tone="negative"` puts `text-status-negative-fg` in place of the item's `text-fg-default`; every other class stays, so `data-disabled:text-fg-disabled` still wins on a disabled item and the highlight is still `bg.subtle`. An icon follows the text through `currentColor`. Contrast on `bg.subtle`: 7.4:1 in light, 6.0:1 in dark. The names are Badge's; the other status tones have no use on an action.
+
+Three more visual stories, each with "Approve", a `Separator` and "Delete project" (`negative`), both with an icon: `Destructive`, `DestructiveHighlighted` (`defaultHighlightedValue="delete"`) and `DestructiveDisabled`. Each `play` compares the computed color of the text and icon with the token.
 
 ### Stories
 
@@ -228,7 +236,7 @@ Tracer Bullet with design first.
 
 - Tab inside an open menu does nothing (Ark holds it); keyboard users leave with Escape or by choosing. The WAI-ARIA menu button pattern lets Tab close the menu.
 - The highlight (`bg.subtle` on `bg.surface`) is a soft cue, as in Select; the list's own focus ring shows only when the list has keyboard focus.
-- No trigger chevron, no icons, no shortcuts, no destructive tone: callers who want them compose them inside `Item` or `Button` until the follow ups land.
+- No trigger chevron, no icons, no shortcuts: callers who want them compose them inside `Item` or `Button` until the follow ups land.
 - `min-w-0!` depends on Ark's inline positioner style, as in Popover.
 - `Item` carries two small behaviors of its own (`tabIndex={-1}`, the disabled link guard) that an Ark change could make redundant, never harmful.
 - Hugging means the width changes with the labels and the language (between 96 and 320 px).
@@ -244,7 +252,7 @@ Tracer Bullet with design first.
 - [ ] Submenus (`Menu.TriggerItem`) and the context menu trigger (`Menu.ContextTrigger`), when a product needs them
 - [x] Trigger chevron (`Menu.Indicator`) and item icons, with the icon set ([spec 0011](../0011-icons-status-emphasis/index.md))
 - [ ] Shortcut text, when a product needs it (`aria-keyshortcuts`, platform symbols; spec 0011 leaves it out)
-- [ ] A destructive item tone (`status.negative` text, its contrast pair on `bg.subtle`)
+- [x] A destructive item tone (`status.negative` text, its contrast pair on `bg.subtle`): shipped as `tone="negative"` on 2026-12-27 (AC-15)
 - [ ] `Menu.Arrow` and motion with the shared overlay follow ups (spec 0007)
 - [ ] Parity: compare the start edge offset with a 1 px tolerance, like trigger widths, so a sub-pixel snap of the list is not a `DIFF` (the `groups` deviation in [the parity table](https://github.com/renonreis/triquetra-design-system/blob/e78982efe89f8b3a12ec41f6ac519b77f4b1cf74/docs/specs/0009-menu/parity/menu.md#differences))
 

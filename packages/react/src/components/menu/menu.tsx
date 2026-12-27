@@ -62,16 +62,24 @@ const Content = forwardRef<HTMLDivElement, MenuContentProps>(function MenuConten
   );
 });
 
-export type MenuItemProps = ArkMenu.ItemProps;
+export interface MenuItemProps extends ArkMenu.ItemProps {
+  /**
+   * `negative` colors the text and icon of a destructive action. The label must still name the
+   * action.
+   *
+   * @default 'neutral'
+   */
+  tone?: 'neutral' | 'negative';
+}
 const Item = forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem(
-  { className, onClick, ...props },
+  { tone, className, onClick, ...props },
   ref,
 ) {
   return (
     <ArkMenu.Item
       ref={ref}
       tabIndex={-1}
-      className={useStyles().item({ className })}
+      className={useStyles().item({ tone, className })}
       {...props}
       onClick={(event) => {
         onClick?.(event);
@@ -131,6 +139,14 @@ const Separator = forwardRef<HTMLHRElement, MenuSeparatorProps>(function MenuSep
  * - For one or two actions. Use `Button`: they stay in sight.
  * - To move between views of the same content. Use `Tabs`.
  *
+ * ## Which tone
+ *
+ * On a `Menu.Item`:
+ *
+ * - `neutral` (default): almost every action, also one that can be undone, such as Archive.
+ * - `negative`: only an action that deletes something or cannot be undone, such as Delete. Color
+ *   alone is not enough: the label must name the action, so write "Delete project", not "Continue".
+ *
  * ## Good to know
  *
  * - The trigger's text names the menu: give it a visible label, or `aria-label` on an icon button.
@@ -164,7 +180,8 @@ export const Menu = {
   /**
    * One action. An `svg` passed as a direct child, before the label, is 16 px; hide it from screen
    * readers (`aria-hidden`). Never a Tab stop (`tabIndex={-1}`), so a link item behaves like any
-   * other item. When `disabled`, a click does nothing, and a link does not navigate.
+   * other item. When `disabled`, a click does nothing, and a link does not navigate. A destructive
+   * action takes `tone="negative"` and a label that names it, since color alone is not enough.
    */
   Item,
   /** Groups items under a `Menu.ItemGroupLabel`, which names the group. */
