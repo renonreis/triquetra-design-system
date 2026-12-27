@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { Button } from '../button/index.js';
 import { Alert, type AlertRootProps } from './alert.js';
 
 const TONES = [
@@ -132,4 +133,132 @@ export const Strong: Story = {
       ))}
     </div>
   ),
+};
+
+function withActions({ tone = 'negative', ...args }: AlertRootProps) {
+  const [title, description] = COPY[tone];
+  const strong = args.emphasis === 'strong';
+  const main = tone === 'neutral' && !strong ? 'secondary' : 'neutral';
+  return (
+    <Alert.Root tone={tone} {...args}>
+      <Alert.Indicator />
+      <Alert.Content>
+        <Alert.Title>{title}</Alert.Title>
+        <Alert.Description>{description}</Alert.Description>
+        <Alert.Actions>
+          <Button size="sm" variant={main}>
+            Open settings
+          </Button>
+          <Button size="sm" variant={strong ? 'neutral' : 'ghost'}>
+            Contact support
+          </Button>
+        </Alert.Actions>
+      </Alert.Content>
+    </Alert.Root>
+  );
+}
+
+const box = (root: HTMLElement, part: string) => {
+  const element = root.querySelector(`[data-scope="alert"][data-part="${part}"]`);
+  if (!element) throw new Error(`Alert ${part} not found`);
+  return element.getBoundingClientRect();
+};
+
+/** One or two buttons under the description, the main one first and the other one `ghost`. */
+export const Actions: Story = {
+  args: { tone: 'negative' },
+  render: withActions,
+  play: async ({ canvasElement }) => {
+    const [first, second] = within(canvasElement).getAllByRole('button');
+    const top = first?.getBoundingClientRect().top ?? 0;
+    // 4 px between the parts, plus the 8 px of the actions.
+    await expect(Math.round(top - box(canvasElement, 'description').bottom)).toBe(12);
+    await expect(second?.getBoundingClientRect().top).toBe(top);
+  },
+};
+
+const everyLook = () => (
+  <div className="flex flex-col gap-3">
+    {(['soft', 'strong'] as const).flatMap((emphasis) =>
+      TONES.map((tone) => <div key={`${emphasis} ${tone}`}>{withActions({ tone, emphasis })}</div>),
+    )}
+  </div>
+);
+
+/**
+ * Every tone, soft and strong. On a strong alert both buttons are `neutral`. The buttons look the
+ * same as outside the alert.
+ */
+export const ActionsTones: Story = {
+  render: everyLook,
+  play: async ({ canvasElement }) => {
+    const look = (element: Element) => {
+      const { width, height } = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      const { color, backgroundColor, borderRadius, padding } = style;
+      const { fontFamily, fontSize, fontWeight } = style;
+      const font = [fontFamily, fontSize, fontWeight];
+      return { width, height, color, backgroundColor, borderRadius, padding, font };
+    };
+    for (const button of within(canvasElement).getAllByRole('button')) {
+      const outside = document.body.appendChild(button.cloneNode(true) as Element);
+      const expected = look(outside);
+      outside.remove();
+      await expect(look(button)).toEqual(expected);
+    }
+  },
+};
+
+/**
+ * The focus ring keeps its color on a soft alert and takes the color of the text on a strong one.
+ * The contrast of both is measured in `tokens/contrast.test.ts`.
+ */
+export const ActionsFocus: Story = {
+  tags: ['!visual'],
+  render: everyLook,
+  play: async ({ canvasElement }) => {
+    const probe = document.body.appendChild(document.createElement('i'));
+    probe.style.color = 'var(--tq-color-border-focus)';
+    const focus = getComputedStyle(probe).color;
+    probe.remove();
+    const buttons = within(canvasElement).getAllByRole('button');
+    await expect(buttons).toHaveLength(TONES.length * 4);
+    for (const [index, button] of buttons.entries()) {
+      await userEvent.tab();
+      await expect(button).toHaveFocus();
+      const alert = button.closest('[data-part="root"]') as Element;
+      const ring = index < TONES.length * 2 ? focus : getComputedStyle(alert).color;
+      // The color of the ring has a transition.
+      await waitFor(() => expect(getComputedStyle(button).outlineColor).toBe(ring));
+      await expect(getComputedStyle(button)).toMatchObject({
+        outlineStyle: 'solid',
+        outlineWidth: '2px',
+        outlineOffset: '2px',
+      });
+    }
+  },
+};
+
+/** At 320 px wide (WCAG 1.4.10) the buttons wrap and the page does not scroll sideways. */
+export const ActionsNarrow: Story = {
+  tags: ['!visual'],
+  args: { tone: 'negative' },
+  parameters: {
+    viewport: {
+      options: { narrow: { name: 'Narrow', styles: { width: '320px', height: '568px' } } },
+    },
+  },
+  globals: { viewport: { value: 'narrow', isRotated: false } },
+  // The margin of a page. Without it, the two buttons fit on one line with no pixel to spare.
+  render: (args) => <div className="p-4">{withActions(args)}</div>,
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(320);
+    const buttons = within(canvasElement).getAllByRole('button');
+    const [first, second] = buttons.map((button) => button.getBoundingClientRect());
+    await expect(second?.top).toBeGreaterThanOrEqual(first?.bottom ?? Infinity);
+    for (const button of [first, second]) {
+      await expect(button?.right).toBeLessThanOrEqual(box(canvasElement, 'content').right);
+    }
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  },
 };

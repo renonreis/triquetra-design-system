@@ -399,7 +399,18 @@ describe('token build (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
       'a color another theme changes, by the pairs of the default theme',
       inBothModes('campaign', { 'color.fg.default': alias('brand.color.neutral.500') }),
       'triquetra/campaign/light',
-      ['bg.canvas', 'bg.surface', 'bg.subtle', 'bg.muted'].map((bg) => `fg.default on ${bg}`),
+      [
+        'bg.canvas',
+        'bg.surface',
+        'bg.subtle',
+        'bg.muted',
+        'status.positive.bg',
+        'status.warning.bg',
+        'status.negative.bg',
+        'status.informative.bg',
+        'status.notice.bg',
+        'status.highlight.bg',
+      ].map((bg) => `fg.default on ${bg}`),
     ],
   ])('finds %s', (_, files, name, expected) => {
     const run = buildWith(files);
