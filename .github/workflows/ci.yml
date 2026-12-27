@@ -37,6 +37,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # A test compares the tokens with the last release, and finds it by its tag.
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -44,6 +47,42 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm turbo run test --filter=@renonreis/triquetra
+
+  token-changes:
+    name: Token changes
+    # On a pull request from a fork, the workflow token can't comment.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          # The code of the pull request runs here, so git does not keep the token, which can comment.
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The checkout is the pull request already merged into its base, so the first parent is the base.
+      # The release PR changes no token: there, the comment sums up everything since the last release.
+      - id: diff
+        env:
+          SINCE: ${{ github.head_ref != 'changeset-release/main' && 'HEAD^1' || '' }}
+        run: |
+          pnpm --silent --filter @renonreis/triquetra tokens:diff $SINCE > "$RUNNER_TEMP/token-changes.md"
+          [ -s "$RUNNER_TEMP/token-changes.md" ] && empty=false || empty=true
+          echo "empty=$empty" >> "$GITHUB_OUTPUT"
+      - uses: marocchino/sticky-pull-request-comment@v3
+        with:
+          header: token-changes
+          path: ${{ runner.temp }}/token-changes.md
+          # When a push takes the change back, the comment goes away.
+          delete: ${{ steps.diff.outputs.empty }}
 
   a11y:
     name: Accessibility (Storybook)

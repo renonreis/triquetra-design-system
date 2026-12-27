@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-20
 **Status**: Accepted
+**Amended**: 2026-12-27, a test keeps the rule on breaking changes, and a token leaves only after a release that says so. Before, nothing checked it: renaming `color.fg.muted` everywhere passed every test, with any changeset.
 **Amended**: 2026-12-27, the root group `component`, the shape of one component, with `component.button.radius`. It stays in code only. Before, `radius.control` was the corner of ten components at once, so a theme with pill buttons also turned Checkbox into a circle.
 **Amended**: 2026-12-27, two semantic root groups, `border-width` (the focus ring) and `z-index` (the layer of the overlays), with their primitives. Both stay in code only, like shadow and motion. Before, components wrote these numbers themselves, so no theme could change them.
 **Amended**: 2026-12-26, `validate()` also checks where each token points. Before, a radius pointing at a spacing primitive and a measure that changes per mode failed only by way of the Paper payload and its tests. On the same day the contract closed: every token reaches a utility and says when to use it, every color declares its contrast, `$deprecated` is accepted, and the two conventions review used to keep are now rules.
@@ -76,7 +77,7 @@ An alias to a token that doesn't exist and a circular alias stop the build in St
 
 **Naming**: the CSS name is `--tq-` plus the path with dots as dashes; brand roles become `--tq-brand-…`. In CSS, dark semantics reuse the light names (scoped by `[data-mode]`); only Paper adds `-dark`. The suffix has a single hyphen because Paper collapses `--` inside a token name to `-` (found in the first sync pilot on 2026-11-20); a code path ending in a `dark` segment would collide with a dark name, and the build's duplicate name check fails on it.
 
-**Breaking changes**: renaming or removing a semantic path is a `major` changeset (public CSS); adding one is `minor`.
+**Breaking changes**: renaming or removing a semantic path is a `major` changeset (public CSS); adding one is `minor`. The path leaves in two steps: a release where the token has `$deprecated`, then the `major`. A rename is a new token plus those two steps for the old one. `tokens/published.test.ts` compares the default theme with the last release, by its git tag, and not with `main`, so a path that no release has yet may change freely. Brand roles are not part of the rule: apps use the semantic paths.
 
 ### Paper payload (AC-3, AC-4)
 

@@ -56,6 +56,7 @@ pnpm dev:sample         # Next.js sample app on http://localhost:3000
 pnpm build              # every package: tokens + JS (Vite) + types (tsc) + CSS (Tailwind CLI) → packages/*/dist/
 pnpm build-storybook    # static Storybook → apps/storybook/storybook-static/
 pnpm --filter @renonreis/triquetra tokens:build   # compile tokens/ → src/styles/generated/
+pnpm --filter @renonreis/triquetra tokens:diff [commit]   # what changes in the tokens since the last release, or since a commit
 pnpm --filter @renonreis/triquetra tokens:paper:diff <export.json>   # compare tokens with a Paper export (0 ok, 1 drift, 2 error)
 ```
 
@@ -75,12 +76,14 @@ CI (`.github/workflows/ci.yml`) runs the same commands. These required checks bl
 | Check                       | Runs                                                                                                  |
 | --------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `Lint & typecheck`          | `pnpm lint` (builds packages first, for typed lint of apps) + `pnpm typecheck`                        |
-| `Unit & token tests`        | `turbo run test --filter=@renonreis/triquetra` (behavior, axe, contrast)                              |
+| `Unit & token tests`        | `turbo run test --filter=@renonreis/triquetra` (behavior, axe, contrast, published tokens)            |
 | `Accessibility (Storybook)` | `turbo run test --filter=@triquetra/storybook` (every story in light and dark, a11y addon in `error`) |
 | `Visual regression`         | `playwright test` in `mcr.microsoft.com/playwright` (stories tagged `visual`, light and dark)         |
 | `Build`                     | `turbo run build build-storybook`                                                                     |
 
 CI also runs `Sample app (Next.js)`, which builds `apps/sample` against the package and runs its smoke tests (hydration, styles, behavior and axe in light and dark), and `Package (packed tarball)`, which runs `pnpm test:package`.
+
+When a pull request changes tokens, `Token changes` comments which ones leave, change and arrive, with each color before and after. On the release PR, the comment sums up everything since the last release.
 
 Don't skip, disable or `.only` tests to get green, and don't lower axe rules.
 
@@ -99,14 +102,18 @@ packages/
       contrast.test.ts            # measures the contrast pairs the colors declare (WCAG)
       contract.schema.json        # token contract: per file grammar (spec 0001)
       contract.test.ts            # checks every token file against the contract
+      published.test.ts           # no token of the last release leaves without notice
       utilities.test.ts           # compiles theme.css: every token gives its utility
     scripts/build-tokens.ts       # Style Dictionary build + validation (Brand × Theme × Mode)
     scripts/token-rules.ts        # rules across the token files (pure), run by the validation
     scripts/token-contrast.ts     # contrast pairs the colors declare (pure): rule and measure
+    scripts/token-changes.ts      # compares two versions of the tokens (pure): which ones may leave, and the report
+    scripts/token-history.ts      # finds the last release and reads its token files, from git
+    scripts/tokens-diff.ts        # CLI: the report of token-changes.ts, which CI comments on the PR
     scripts/class-rules.ts        # rules for the classes of a component; its test checks every component
     scripts/component-docs.ts     # reads the comments of the components, and the rules they follow
     scripts/paper-tokens.ts       # Paper payload and diff (pure); paper-tokens-diff.ts is the CLI
-    scripts/test-build.ts         # for tests: the token build on a copy, also with a second brand and theme
+    scripts/test-build.ts         # the token build on a copy: with a second brand and theme, or of another commit
     scripts/build-fonts.ts        # copies Geist Sans (@fontsource-variable/geist) and writes fonts.css
     src/
       components/<name>/
@@ -179,7 +186,7 @@ Rules:
 - `$description` says when to use the token, in one short sentence, not which color it is.
 - Every color of the `default` theme declares in `$extensions` where it is read: `{ "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["bg.canvas", "bg.surface"] } } }`. `min` is 4.5 for text and 3 for control borders and focus; `on` takes paths with no `color.` and no braces. A color nobody has to read says why instead: `{ "exempt": "disabled" }` or `{ "exempt": "decorative" }`. Only the background of another color may declare nothing.
 - `packages/react/tokens/contrast.test.ts` measures those pairs (WCAG 2.2 AA) for every brand × theme × mode, always the ones of `default`. When a component puts a color on a new background, add the background to the token. Fix the token, never the minimum.
-- To retire a token, set `$deprecated` on it: `true`, or what to use instead. Not on a group: the build would not pass it to the tokens inside. Consumers get it as `deprecated` in `tokens.json`.
+- To remove a token, first set `$deprecated` on it: `true`, or what to use instead. Not on a group: the build would not pass it to the tokens inside. Consumers get it as `deprecated` in `tokens.json`. After a release with that notice, remove it with a `major` changeset. To rename a token, add the new one and remove the old one this way. `tokens/published.test.ts` compares with the last release and fails otherwise. A token that no release has yet may change freely.
 - Runtime selection uses `data-brand`, `data-theme` and `data-mode="light|dark"`, usually all on `<html>`. With no attribute set, the defaults are the default brand, the default theme and `prefers-color-scheme`. A part of the page can switch too:
   - `data-mode` alone switches its mode.
   - To switch its brand or theme, set the three attributes on the same element, and on every element inside it that sets any of them.

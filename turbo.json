@@ -32,6 +32,10 @@
     "test": {
       "dependsOn": ["^build", "tokens:build"]
     },
+    "@renonreis/triquetra#test": {
+      "dependsOn": ["^build", "tokens:build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.changeset/*.md"]
+    },
     "dev": {
       "dependsOn": ["^build"],
       "cache": false,
