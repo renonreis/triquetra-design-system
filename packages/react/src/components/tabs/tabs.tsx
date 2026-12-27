@@ -107,6 +107,12 @@ const Content = forwardRef<HTMLDivElement, TabsContentProps>(function TabsConten
  * - `line` (default): the main sections of a page.
  * - `enclosed`: a switch inside one part of the page, such as Chart and Table in a `Card`.
  *
+ * ## Which size
+ *
+ * - `md` (default) fits almost every page.
+ * - `sm`: where space is tight, such as inside a `Card`.
+ * - `lg`: a view with little on it, where the tabs are the main thing.
+ *
  * ## Good to know
  *
  * - Keep the labels to one or two words, and start with the section most people need.

@@ -28,13 +28,28 @@ export interface ButtonProps extends HTMLArkProps<'button'>, ButtonVariants {
  * ## Which variant
  *
  * - `primary` (default): the main action of the view. Use one per view, or one per `Dialog` or
- *   form.
+ *   form. A view may have none: when no action stands out, make them all `neutral`.
  * - `secondary`: a supporting action that also deserves attention, next to the main one.
- * - `neutral`: an everyday action with low emphasis, such as Export or Rename.
+ * - `neutral`: an everyday action with low emphasis, such as Export or Rename, or one that can be
+ *   undone, such as Archive.
  * - `ghost`: the way out of an action, such as Cancel or Dismiss, or an action repeated on every
  *   row.
- * - `negative`: a destructive action, such as Delete. Confirm it in a `Dialog` when it cannot be
- *   undone.
+ * - `negative`: only an action that deletes something or cannot be undone, such as Delete. When it
+ *   cannot be undone, confirm it in a `Dialog`.
+ *
+ * ## Which size
+ *
+ * - `md` (default) fits almost every button.
+ * - `sm`: where space is tight, such as a row of a list, a toolbar, or inside a `Card`, a `Popover`
+ *   or an `Alert`.
+ * - `lg`: a view with little on it and one goal, such as signing in.
+ * - Controls on the same row share a size: a button next to an `Input` takes the size of the input.
+ *
+ * ## Which order
+ *
+ * - The main action goes on the outer edge of the group: first when the buttons start on the left, as
+ *   in a form or a `Card`, and last when they end on the right, as in `Dialog.Footer` and
+ *   `Popover.Footer`.
  *
  * ## Good to know
  *

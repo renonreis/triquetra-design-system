@@ -68,6 +68,12 @@ const Label = forwardRef<HTMLSpanElement, SwitchLabelProps>(function SwitchLabel
  * - To pick between two named options, such as Monthly and Yearly. Use `RadioGroup`.
  * - To run an action. Use `Button`.
  *
+ * ## Which size
+ *
+ * - `md` (default) fits almost every setting.
+ * - `sm`: where space is tight, such as a row of a list or a `Popover`.
+ * - `lg`: a view with little on it and one goal, next to other `lg` controls.
+ *
  * ## Good to know
  *
  * - Name the setting, not its state: "Email notifications", not "Turn on notifications". The label
