@@ -68,7 +68,7 @@ const ItemText = forwardRef<HTMLSpanElement, RadioGroupItemTextProps>(function R
  *
  * ## When to use
  *
- * - For two to about five options that the person should compare, such as plans or contact methods.
+ * - For two to about five options that the person should compare, such as contact methods.
  *
  * ## When not to use
  *
