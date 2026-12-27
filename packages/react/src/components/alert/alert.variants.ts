@@ -23,6 +23,12 @@ export const alertVariants = tv({
       informative: {
         root: 'border-status-informative-border bg-status-informative-bg text-status-informative-fg',
       },
+      notice: {
+        root: 'border-status-notice-border bg-status-notice-bg text-status-notice-fg',
+      },
+      highlight: {
+        root: 'border-status-highlight-border bg-status-highlight-bg text-status-highlight-fg',
+      },
     },
     // `soft` is the tone variant above. `strong` fills the alert (compound variants below); its
     // border takes the fill's color, so the box keeps its size.
@@ -60,6 +66,20 @@ export const alertVariants = tv({
       tone: 'informative',
       class: {
         root: 'border-status-informative-bg-strong bg-status-informative-bg-strong text-status-informative-fg-on-strong',
+      },
+    },
+    {
+      emphasis: 'strong',
+      tone: 'notice',
+      class: {
+        root: 'border-status-notice-bg-strong bg-status-notice-bg-strong text-status-notice-fg-on-strong',
+      },
+    },
+    {
+      emphasis: 'strong',
+      tone: 'highlight',
+      class: {
+        root: 'border-status-highlight-bg-strong bg-status-highlight-bg-strong text-status-highlight-fg-on-strong',
       },
     },
   ],

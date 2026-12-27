@@ -1,6 +1,8 @@
 import { parse, wcagContrast } from 'culori';
 import { describe, expect, it } from 'vitest';
+import { statusRolesIn } from '../scripts/token-rules.ts';
 import resolved from '../src/styles/generated/tokens.json' with { type: 'json' };
+import light from './themes/default/light.tokens.json' with { type: 'json' };
 
 type Entry = Record<string, { value: unknown; type: string }>;
 
@@ -22,16 +24,10 @@ const pairs: [fg: string, bg: string, min: number][] = [
       TEXT,
     ]),
   ),
-  ...['positive', 'warning', 'negative', 'informative'].map((s): [string, string, number] => [
-    `status.${s}.fg`,
-    `status.${s}.bg`,
-    TEXT,
-  ]),
-  // Strong status look (Badge and Alert `emphasis="strong"`, spec 0011).
-  ...['positive', 'warning', 'negative', 'informative'].map((s): [string, string, number] => [
-    `status.${s}.fg-on-strong`,
-    `status.${s}.bg-strong`,
-    TEXT,
+  // Every status role, soft and strong (Badge and Alert `emphasis="strong"`, spec 0011).
+  ...statusRolesIn(light).flatMap((s): [string, string, number][] => [
+    [`status.${s}.fg`, `status.${s}.bg`, TEXT],
+    [`status.${s}.fg-on-strong`, `status.${s}.bg-strong`, TEXT],
   ]),
   // Field error text sits directly on page and card backgrounds.
   ['status.negative.fg', 'bg.canvas', TEXT],

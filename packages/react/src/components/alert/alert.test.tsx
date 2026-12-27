@@ -7,7 +7,15 @@ import { Alert, type AlertRootProps } from './alert.js';
 import { alertVariants } from './alert.variants.js';
 import { ICON_PATHS } from '../../icons/icons.js';
 
-const TONES = ['neutral', 'positive', 'warning', 'negative', 'informative'] as const;
+const TONES = [
+  'neutral',
+  'positive',
+  'warning',
+  'negative',
+  'informative',
+  'notice',
+  'highlight',
+] as const;
 
 const part = (container: HTMLElement, name: string) =>
   container.querySelector(`[data-scope="alert"][data-part="${name}"]`);
@@ -60,6 +68,8 @@ describe('Alert', () => {
     ['positive', 'check', 'checkbox-circle-line'],
     ['warning', 'warning', 'alert-line'],
     ['negative', 'error', 'close-circle-line'],
+    ['notice', 'megaphone-line', 'megaphone-line'],
+    ['highlight', 'star-line', 'star-line'],
   ] as const)(
     'the %s tone shows the %s icon, Remix %s (AC-7, AC-9; spec 0011)',
     (tone, icon, remix) => {
@@ -268,6 +278,8 @@ describe('Alert', () => {
       ['positive', 'check', 'checkbox-circle-line'],
       ['warning', 'warning', 'alert-line'],
       ['negative', 'error', 'close-circle-line'],
+      ['notice', 'megaphone-line', 'megaphone-line'],
+      ['highlight', 'star-line', 'star-line'],
     ] as const)(
       'keeps the %s icon in the strong look, colored by the text (AC-7)',
       (tone, dataIcon, name) => {

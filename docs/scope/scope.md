@@ -35,6 +35,7 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 | 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | done     |
 | 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done     |
 | 14  | Paper components: catalog rollout and retirement                | Slice 6  | dropped  |
+| 15  | Notice and highlight roles (tokens, Badge, Alert)               | Slice 7  | done     |
 
 ## Already built
 
@@ -291,6 +292,20 @@ Every other DS component as a linked Paper component with `Library` artboards: c
 - [ ] Verify it
 - [ ] Test it
 
+## Slice 7: Status roles
+
+### 15. Notice and highlight roles · done
+
+Add the two roles spec 0010 had left for later: `notice` (orange) for announcements and maintenance advisories, and `highlight` (purple) for featured content and upsells. Each one gets its `color.status` colors and a tone on Badge and Alert, soft and strong, with its own Alert icon (a megaphone and a star).
+**Done when:** every contrast pair passes in light and dark, the maintainer approves the look and the icons, the visual baselines are reviewed and a `minor` changeset is in. Paper follows at the release, through the token sync.
+
+- [x] Design it (spec): an amendment to spec 0010, approved with the look on 2026-12-26
+- [x] Build it
+- [x] Verify it
+- [x] Test it
+
+Spec [0010](../specs/0010-brand-palette/index.md) · code in `packages/react/tokens/` and the Badge and Alert folders
+
 ## Deferred
 
 Out of scope for the current build pass, kept so the plan stays honest.
@@ -303,7 +318,6 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Dismissible alert and actions area** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern, and `Alert.Actions` for one or two buttons · needs a decision
 - **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with `motion-safe:` and the `motion.*` tokens, and a z index token scale when two overlay layers conflict · needs a decision
 - **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger, a destructive item tone (`status.negative` text and its contrast pair on `bg.subtle`); shortcut text (the trigger chevron and item icons move to feature 12) · needs a decision
-- **`notice` and `highlight` roles** (from spec 0010): orange and purple roles for announcements and highlights, added to every brand when a component needs them · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 
 ## Legend

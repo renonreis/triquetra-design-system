@@ -9,6 +9,8 @@ const TONES = [
   ['warning', 'Pending'],
   ['negative', 'Failed'],
   ['informative', 'New'],
+  ['notice', 'Updated'],
+  ['highlight', 'Featured'],
 ] as const;
 const sizes = ['sm', 'md'] as const;
 const emphases = ['soft', 'strong'] as const;
@@ -37,6 +39,10 @@ export const Warning: Story = { args: { tone: 'warning', children: 'Pending' } }
 export const Negative: Story = { args: { tone: 'negative', children: 'Failed' } };
 
 export const Informative: Story = { args: { tone: 'informative', children: 'New' } };
+
+export const Notice: Story = { args: { tone: 'notice', children: 'Updated' } };
+
+export const Highlight: Story = { args: { tone: 'highlight', children: 'Featured' } };
 
 export const Sizes: Story = {
   render: (args: BadgeProps) => (

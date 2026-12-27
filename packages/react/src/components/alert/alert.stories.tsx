@@ -2,7 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Alert, type AlertRootProps } from './alert.js';
 
-const TONES = ['informative', 'neutral', 'positive', 'warning', 'negative'] as const;
+const TONES = [
+  'informative',
+  'neutral',
+  'positive',
+  'warning',
+  'negative',
+  'notice',
+  'highlight',
+] as const;
 
 const COPY: Record<(typeof TONES)[number], [title: string, description: string]> = {
   informative: [
@@ -24,6 +32,14 @@ const COPY: Record<(typeof TONES)[number], [title: string, description: string]>
   negative: [
     'Payment failed',
     'Your card was declined. Check the card details or try another card to finish the order.',
+  ],
+  notice: [
+    'Our terms change on June 1',
+    'The main change is how long we keep deleted files. You do not need to do anything.',
+  ],
+  highlight: [
+    'Try the new report builder',
+    'Turn any table into a chart in a few clicks. It is included in your plan at no extra cost.',
   ],
 };
 
@@ -77,6 +93,10 @@ export const Positive: Story = { args: { tone: 'positive' } };
 export const Warning: Story = { args: { tone: 'warning' } };
 
 export const Negative: Story = { args: { tone: 'negative' } };
+
+export const Notice: Story = { args: { tone: 'notice' } };
+
+export const Highlight: Story = { args: { tone: 'highlight' } };
 
 export const TitleOnly: Story = {
   args: { tone: 'positive' },

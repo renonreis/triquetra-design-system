@@ -202,6 +202,40 @@
         "fg-on-strong": {
           "$value": "{brand.color.neutral.0}"
         }
+      },
+      "notice": {
+        "bg": {
+          "$value": "{brand.color.notice.100}"
+        },
+        "fg": {
+          "$value": "{brand.color.notice.700}"
+        },
+        "border": {
+          "$value": "{brand.color.notice.300}"
+        },
+        "bg-strong": {
+          "$value": "{brand.color.notice.600}"
+        },
+        "fg-on-strong": {
+          "$value": "{brand.color.neutral.0}"
+        }
+      },
+      "highlight": {
+        "bg": {
+          "$value": "{brand.color.highlight.100}"
+        },
+        "fg": {
+          "$value": "{brand.color.highlight.700}"
+        },
+        "border": {
+          "$value": "{brand.color.highlight.300}"
+        },
+        "bg-strong": {
+          "$value": "{brand.color.highlight.600}"
+        },
+        "fg-on-strong": {
+          "$value": "{brand.color.neutral.0}"
+        }
       }
     }
   },

@@ -2,6 +2,7 @@
 
 **Date**: 2026-12-16
 **Status**: Accepted
+**Amended**: 2026-12-26, the brand has the `notice` (orange) and `highlight` (purple) roles, with their `color.status` colors. Before, this spec left both out until a component needed them.
 
 ## Summary
 
@@ -126,9 +127,9 @@ The tightest pairs after the change: light `fg.muted` / `bg.subtle` 5.25 and `fg
 
 ## Follow-up
 
-- `notice` and `highlight` roles: the study defines them (notice = orange, highlight = purple). Add them when a component needs them · needs a decision.
+- `notice` and `highlight` roles (notice = orange, highlight = purple): added on 2026-12-26, with the Badge and Alert tones that use them.
 - Secondary action color: review after using orange in real screens.
-- The two proposal artboards on Paper's Foundations page: retitled as the accepted palette ("Color · Paleta da marca") on 2026-12-16, by the maintainer's decision. Their swatches show the study ladder; the header notes that the tokens use the brand's dark variants at step 400 of blue, orange and green.
+- The two proposal artboards on Paper's Foundations page: retitled as the accepted palette ("Color · Paleta da marca") on 2026-12-16, by the maintainer's decision. Their swatches show the values in the code since 2026-12-26; before, step 400 of blue, orange and green showed the study's.
 
 ## Rationale
 

@@ -129,6 +129,8 @@ const ICONS: Record<AlertTone, ReactNode> = {
   positive: <Icon name="checkbox-circle-line" data-icon="check" />,
   warning: <Icon name="alert-line" data-icon="warning" />,
   negative: <Icon name="close-circle-line" data-icon="error" />,
+  notice: <Icon name="megaphone-line" />,
+  highlight: <Icon name="star-line" />,
 };
 
 /** Inline status message. Compose with `Alert.Root`, `Alert.Indicator`, `Alert.Content`, … */
