@@ -31,6 +31,8 @@ Not sure which component or variant to use? The comment on each one says what it
 
 Set `data-mode="light|dark"` (and optionally `data-brand` and `data-theme`) on `<html>`. Without `data-mode`, the mode follows the system preference.
 
+`data-mode` alone also switches the mode of a part of the page; to switch its brand or theme, set the three attributes on the same element, and on every element inside it that sets any of them. Dialog, Menu, Popover, Select and Tooltip open in `body`, so they follow `<html>`, not the part that opens them.
+
 | Entry point                        | Contents                                                                     |
 | ---------------------------------- | ---------------------------------------------------------------------------- |
 | `@renonreis/triquetra`             | Components and their prop types                                              |

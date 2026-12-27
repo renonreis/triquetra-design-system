@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -11,6 +11,7 @@ import {
   type PaperToken,
   type SourceToken,
 } from './paper-tokens.ts';
+import { BUILD_TIMEOUT, buildCopy } from './test-build.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const read = (path: string) => JSON.parse(readFileSync(join(ROOT, path), 'utf8')) as unknown;
@@ -30,7 +31,7 @@ const css = (path: string[]) => `--tq-${path.join('-')}`;
 const theme = (layer: string) =>
   paths(read(`tokens/themes/default/${layer}.tokens.json`) as Record<string, unknown>);
 
-describe('Paper payload (spec 0001)', () => {
+describe('Paper payload (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
   it('has exactly the brand roles, base semantics and both color modes, with unique names', () => {
     const expected = [
       ...paths(read('tokens/brands/triquetra.tokens.json') as Record<string, unknown>).map(css),
@@ -83,15 +84,8 @@ describe('Paper payload (spec 0001)', () => {
 
   // covers: AC-4 (value source: terminal primitive for literals, immediate target for aliases)
   it('follows a primitive change into brand literals only, never into semantic aliases', () => {
-    // A copy of the build inside the package, so it resolves the same node_modules.
-    const dir = mkdtempSync(join(ROOT, '.paper-build-'));
-    try {
-      for (const folder of ['scripts', 'tokens'])
-        cpSync(join(ROOT, folder), join(dir, folder), {
-          recursive: true,
-          filter: (path) => !path.endsWith('.test.ts'),
-        });
-      const colors = join(dir, 'tokens/primitives/color.tokens.json');
+    const run = buildCopy((tokens) => {
+      const colors = join(tokens, 'primitives/color.tokens.json');
       const tree = JSON.parse(readFileSync(colors, 'utf8')) as {
         primitive: { color: { grey: Record<string, { $value: { components: number[] } }> } };
       };
@@ -99,26 +93,16 @@ describe('Paper payload (spec 0001)', () => {
       if (!grey800) throw new Error('primitive.color.grey.800 is missing');
       grey800.$value.components[0] = 0.4;
       writeFileSync(colors, JSON.stringify(tree));
+    });
+    expect(run.status, run.stderr).toBe(0);
+    const changed = run.paper.filter((t) => byName.get(t.name)?.value !== t.value);
 
-      const run = spawnSync(process.execPath, [join(dir, 'scripts/build-tokens.ts')], {
-        encoding: 'utf8',
-      });
-      expect(run.status, run.stderr).toBe(0);
-      const changed = (
-        JSON.parse(
-          readFileSync(join(dir, 'src/styles/generated/paper-tokens.json'), 'utf8'),
-        ) as PaperToken[]
-      ).filter((t) => byName.get(t.name)?.value !== t.value);
-
-      expect(changed.map((t) => t.name)).toContain('--tq-brand-color-neutral-800');
-      expect(changed.find((t) => t.name === '--tq-brand-color-neutral-800')?.value).toBe(
-        'oklch(40% 0.012 258.37)',
-      );
-      // Only brand role literals move; semantics keep aliasing the role.
-      for (const t of changed) expect(t.name).toMatch(/^--tq-brand-color-/);
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
+    expect(changed.map((t) => t.name)).toContain('--tq-brand-color-neutral-800');
+    expect(changed.find((t) => t.name === '--tq-brand-color-neutral-800')?.value).toBe(
+      'oklch(40% 0.012 258.37)',
+    );
+    // Only brand role literals move; semantics keep aliasing the role.
+    for (const t of changed) expect(t.name).toMatch(/^--tq-brand-color-/);
   });
 
   const src = (cssName: string, extra: Partial<SourceToken> = {}): SourceToken => ({
@@ -165,7 +149,8 @@ describe('Paper payload (spec 0001)', () => {
   });
 });
 
-describe('Paper diff (spec 0001)', () => {
+// The command also builds the tokens, when the payload is older than the source.
+describe('Paper diff (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
   const actual = parsePaperExport(fixture);
   const expected: PaperToken[] = [
     { name: '--tq-brand-color-neutral-0', type: 'color', value: 'oklch(100% 0 260)' },
