@@ -310,8 +310,8 @@ Spec [0010](../specs/0010-brand-palette/index.md) · code in `packages/react/tok
 
 Out of scope for the current build pass, kept so the plan stays honest.
 
-- **Second theme** (e.g. `black-friday`, overrides only): proves the theme axis · needs a decision
-- **Second brand**: proves the brand axis and the token manager's multi brand model · needs a decision
+- **Second theme** (e.g. `black-friday`, overrides only; issue #31): tests with a test theme prove the theme axis. Only the real theme is missing, which depends on the maintainer · needs a decision
+- **Second brand** (issue #32): tests with a test brand prove the brand axis. Only the real brand is missing, which depends on the maintainer and also proves the token manager's multi brand model · needs a decision
 - **Shadow and motion tokens in Paper** (from spec 0001): technical debt, revisit when Paper supports those token types
 - **Fieldset component** (from spec 0004): Fieldset on Ark Fieldset for `Checkbox.Group` and `RadioGroup` (legend, helper, error, required marker) · needs a decision
 - **Interactive or removable tag** (from spec 0005): its own component with a focus ring and a remove button · needs a decision

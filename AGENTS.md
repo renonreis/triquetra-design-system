@@ -176,7 +176,10 @@ Rules:
 - Every color of the `default` theme declares in `$extensions` where it is read: `{ "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["bg.canvas", "bg.surface"] } } }`. `min` is 4.5 for text and 3 for control borders and focus; `on` takes paths with no `color.` and no braces. A color nobody has to read says why instead: `{ "exempt": "disabled" }` or `{ "exempt": "decorative" }`. Only the background of another color may declare nothing.
 - `packages/react/tokens/contrast.test.ts` measures those pairs (WCAG 2.2 AA) for every brand × theme × mode, always the ones of `default`. When a component puts a color on a new background, add the background to the token. Fix the token, never the minimum.
 - To retire a token, set `$deprecated` on it: `true`, or what to use instead. Not on a group: the build would not pass it to the tokens inside. Consumers get it as `deprecated` in `tokens.json`.
-- Runtime selection uses `data-brand`, `data-theme` and `data-mode="light|dark"`, usually all on `<html>`. With no attribute set, the defaults are the default brand, the default theme and `prefers-color-scheme`. `data-mode` can be nested to switch a subtree. `data-brand` and `data-theme` must sit on the same element as `data-mode` or on an ancestor of it.
+- Runtime selection uses `data-brand`, `data-theme` and `data-mode="light|dark"`, usually all on `<html>`. With no attribute set, the defaults are the default brand, the default theme and `prefers-color-scheme`. A part of the page can switch too:
+  - `data-mode` alone switches its mode.
+  - To switch its brand or theme, set the three attributes on the same element, and on every element inside it that sets any of them.
+  - Dialog, Menu, Popover, Select and Tooltip open in `body`, so they follow `<html>`, not the part that opens them.
 - Tailwind utilities map 1:1 to semantic tokens (`packages/react/src/styles/generated/theme.css`). The default Tailwind theme is disabled (`--*: initial`), so palette classes such as `bg-blue-500` don't exist:
 
   | Token                     | Utility                |
