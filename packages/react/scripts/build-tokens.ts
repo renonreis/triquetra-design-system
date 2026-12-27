@@ -23,7 +23,7 @@ import StyleDictionary from 'style-dictionary';
 import type { Config, TransformedToken } from 'style-dictionary/types';
 import { formattedVariables, getReferences, usesReferences } from 'style-dictionary/utils';
 import { buildPaperPayload, isCodeOnly, type Layer, type SourceToken } from './paper-tokens.ts';
-import { checkTargets, type TokenTree } from './token-rules.ts';
+import { checkTargets, statusRolesIn, type TokenTree } from './token-rules.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const TOKENS = join(ROOT, 'tokens');
@@ -77,8 +77,8 @@ function tokenPaths(tree: TokenTree, prefix: string[] = [], type?: string): Map<
 }
 
 /** Every token points at the source of its own group (token-rules.ts). */
-function checkFile(file: string, perMode = false) {
-  for (const error of checkTargets(readJson(file), perMode))
+function checkFile(file: string, statusRoles: string[], perMode = false) {
+  for (const error of checkTargets(readJson(file), statusRoles, perMode))
     errors.push(`${relative(ROOT, file)}: ${error}`);
 }
 
@@ -86,10 +86,15 @@ function validate() {
   if (!BRANDS.includes(DEFAULT_BRAND)) errors.push(`Default brand "${DEFAULT_BRAND}" is missing.`);
   if (!THEMES.includes(DEFAULT_THEME)) errors.push(`Default theme "${DEFAULT_THEME}" is missing.`);
 
+  // The default theme is the complete one, so its status roles are the ones to check in every file.
+  const statusRoles = MODES.map((mode) => themeFile(DEFAULT_THEME, mode))
+    .filter((file) => existsSync(file))
+    .flatMap((file) => statusRolesIn(readJson(file)));
+
   // Every brand defines the same roles as the default brand.
   const reference = tokenPaths(readJson(brandFile(DEFAULT_BRAND)));
   for (const brand of BRANDS) {
-    checkFile(brandFile(brand));
+    checkFile(brandFile(brand), statusRoles);
     const paths = tokenPaths(readJson(brandFile(brand)));
     for (const p of reference.keys())
       if (!paths.has(p)) errors.push(`Brand "${brand}" is missing "${p}".`);
@@ -117,7 +122,7 @@ function validate() {
 
     for (const layer of ['base', ...MODES] as const) {
       const file = themeFile(theme, layer);
-      if (existsSync(file)) checkFile(file, layer !== 'base');
+      if (existsSync(file)) checkFile(file, statusRoles, layer !== 'base');
     }
   }
 }

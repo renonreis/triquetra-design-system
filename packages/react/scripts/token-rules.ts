@@ -31,9 +31,6 @@ const LITERALS = [/^color\.bg\.overlay$/, /^shadow\./];
 /** The only groups that may change between light and dark. */
 const PER_MODE = ['color', 'shadow'];
 
-/** Roles that carry a meaning. A color named after one uses that role or `neutral`. */
-const STATUS_ROLES = ['positive', 'warning', 'negative', 'informative'];
-
 /** The tokens of a file, as `[path, $value]`. */
 function tokensIn(tree: TokenTree, prefix: string[] = []): [string, unknown][] {
   return Object.entries(tree).flatMap(([key, child]): [string, unknown][] => {
@@ -44,12 +41,24 @@ function tokensIn(tree: TokenTree, prefix: string[] = []): [string, unknown][] {
   });
 }
 
+/**
+ * The roles that carry a meaning: the ones with a `color.status` group. A color named after one
+ * uses that role or `neutral`. Read them from the `default` theme, never from the file under check:
+ * a theme with overrides only may hold `color.border.negative` and no `color.status` group.
+ */
+export const statusRolesIn = (tree: TokenTree): string[] => [
+  ...new Set(tokensIn(tree).flatMap(([path]) => /^color\.status\.([^.]+)\./.exec(path)?.[1] ?? [])),
+];
+
 /** Every alias in a `$value`: the value itself, or a field of a composite one (a shadow color). */
 const aliasesIn = (value: unknown) =>
   [...JSON.stringify(value).matchAll(/"\{([^"{}]+)\}"/g)].map(([, target = '']) => target);
 
-/** Checks where the tokens of one brand or theme file point. `perMode`: the file holds one mode. */
-export function checkTargets(tree: TokenTree, perMode = false): string[] {
+/**
+ * Checks where the tokens of one brand or theme file point. `statusRoles`: the ones of the `default`
+ * theme (`statusRolesIn`). `perMode`: the file holds one mode.
+ */
+export function checkTargets(tree: TokenTree, statusRoles: string[], perMode = false): string[] {
   const errors: string[] = [];
   const tokens = new Map(tokensIn(tree));
   for (const [path, value] of tokens) {
@@ -66,7 +75,7 @@ export function checkTargets(tree: TokenTree, perMode = false): string[] {
     if (!isAlias && !LITERALS.some((literal) => literal.test(path))) {
       errors.push(`"${path}" must be an alias, not a literal value.`);
     }
-    const role = path.split('.').find((segment) => STATUS_ROLES.includes(segment));
+    const role = path.split('.').find((segment) => statusRoles.includes(segment));
     for (const target of aliasesIn(value)) {
       const used = /^brand\.color\.([^.]+)\./.exec(target)?.[1];
       if (!allowed.some((prefix) => target.startsWith(prefix))) {
