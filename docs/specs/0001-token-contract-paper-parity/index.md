@@ -2,7 +2,7 @@
 
 **Date**: 2026-11-20
 **Status**: Accepted
-**Amended**: 2026-12-26, `validate()` also checks where each token points. Before, a radius pointing at a spacing primitive and a measure that changes per mode failed only by way of the Paper payload and its tests.
+**Amended**: 2026-12-26, `validate()` also checks where each token points. Before, a radius pointing at a spacing primitive and a measure that changes per mode failed only by way of the Paper payload and its tests. On the same day the contract closed: every token reaches a utility and says when to use it, every color declares its contrast, `$deprecated` is accepted, and the two conventions review used to keep are now rules.
 
 ## Summary
 
@@ -42,10 +42,11 @@ The DTCG files stay the only place tokens are defined; Paper receives a generate
 
 **Per file grammar** (what `contract.schema.json` encodes, AC-1):
 
-- A group is an object whose keys are token or group names, plus optional `$type`, `$description`, `$extensions`. A token is an object with `$value`, plus optional `$type`, `$description`, `$extensions`. `$type` is inherited from the nearest ancestor group; every token must resolve to one.
+- A group is an object whose keys are token or group names, plus optional `$type`, `$description`, `$extensions`. A token is an object with `$value`, plus optional `$type`, `$description`, `$extensions`, `$deprecated`. `$type` is inherited from the nearest ancestor group; every token must resolve to one.
 - Segment names: lowercase letters, digits and single inner hyphens (`0`, `2xl`, `line-height`, `bg-hover`), matching `^[a-z0-9]+(-[a-z0-9]+)*$`.
 - Alias: the whole `$value` is `{segment(.segment)*}`; no partial string aliases.
-- `$extensions`: an object, any content (reserved for tools).
+- `$extensions`: an object, any content (reserved for tools), except `dev.renon.triquetra` on a token, which holds only `contrast` (below).
+- `$deprecated`: `true`, or a text that says what to use instead. On a token only: DTCG passes a group's notice to its children, Style Dictionary doesn't, and it would get lost. Consumers get it as `deprecated` in `tokens.json`.
 - Values per `$type` (or an alias):
   - `color`: `{ colorSpace: "oklch", components: [L 0..1, C >= 0, H 0..360], alpha?: 0..1, hex?: "#rrggbb" }`.
   - `dimension`: `{ value: number, unit: "px" | "rem" }`.
@@ -56,9 +57,19 @@ The DTCG files stay the only place tokens are defined; Paper receives a generate
   - `cubicBezier`: four numbers, x1 and x2 in 0..1.
   - `shadow`: an array of `{ color, offsetX, offsetY, blur, spread }` where color is a color value or alias, the others dimensions (`spread` may be negative).
 
-**Rules `validate()` enforces** (AC-2): the default brand and theme exist; every brand has exactly the default brand's token paths; the default theme has both mode files; when a theme has both modes they have the same paths; a theme never has only one mode file. `scripts/token-rules.ts` adds, for every brand and theme file: each token points at the source of its own group (brand roles at primitives of the same kind; semantic colors at brand roles or at a `color.*` path of the same file; the other semantics at brand roles or primitives of the same kind); only `color.bg.overlay` and `shadow.*` hold literal values; mode files hold only `color` and `shadow`; a color named after a status role (each group of `color.status` in the default theme) uses that role or `neutral`.
+**Rules `validate()` enforces** (AC-2; most are pure functions in `scripts/token-rules.ts` and `scripts/token-contrast.ts`):
 
-**Conventions it does not enforce** (kept by review): non default themes hold overrides only; token types stay equal across modes.
+- **Grammar**: every file follows `contract.schema.json`, as in `contract.test.ts`.
+- **Files**: the default brand and theme exist; the default theme has both mode files; a theme never has only one mode file.
+- **Parity**: every brand has exactly the default brand's token paths; light and dark have the same paths; any other theme holds only paths the default theme has in the same file. The `$type` of a path never changes. `$description`, `$extensions` and `$deprecated` are equal in light and dark; another theme may leave them out, not change them.
+- **Targets**: each token points at the source of its own group (brand roles at primitives of the same kind; semantic colors at brand roles or at a `color.*` path of the same file; the other semantics at brand roles or primitives of the same kind); only `color.bg.overlay` and `shadow.*` hold literal values; mode files hold only `color` and `shadow`; a color named after a status role (each group of `color.status` in the default theme) uses that role or `neutral`.
+- **Reach**: every semantic token has a Tailwind theme key. `tokens/utilities.test.ts` compiles `theme.css` and checks that each key gives a utility with the variable of its token.
+- **Description**: in the default theme, every `color.*` and `shadow.*` token has its own `$description`; in the other groups, the token or its group has one.
+- **Contrast**: in the default theme, every color declares a pair, is the background of one, or is exempt; every background exists.
+
+An alias to a token that doesn't exist and a circular alias stop the build in Style Dictionary, with a message that names the token.
+
+**Contrast pairs**: a color says in `$extensions` where it is read, `"dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["bg.canvas"] } }`, or why it needs no contrast, `{ "contrast": { "exempt": "disabled" } }` or `"decorative"`. `min` is 4.5 (text) or 3 (control borders and focus); the paths go without `color.`, and without braces so that Style Dictionary doesn't read them as aliases. `tokens/contrast.test.ts` measures the pairs in every brand × theme × mode, and fails on a translucent color, because the ratio ignores the alpha. The pairs always come from the default theme: an override replaces the whole token, so its own pairs would miss the very color it changes. For the same reason `description` and `deprecated` in `tokens.json` come from the default theme. Left out on purpose: `border.strong` on `bg.subtle` (2.18 in dark), because the border of a read only control contrasts with the background around it.
 
 **Naming**: the CSS name is `--tq-` plus the path with dots as dashes; brand roles become `--tq-brand-…`. In CSS, dark semantics reuse the light names (scoped by `[data-mode]`); only Paper adds `-dark`. The suffix has a single hyphen because Paper collapses `--` inside a token name to `-` (found in the first sync pilot on 2026-11-20); a code path ending in a `dark` segment would collide with a dark name, and the build's duplicate name check fails on it.
 
