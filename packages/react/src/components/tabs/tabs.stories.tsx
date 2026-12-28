@@ -104,6 +104,7 @@ export const Hover: Story = {
 };
 
 export const FocusVisible: Story = {
+  tags: ['visual-brand'],
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
       {example(args)}

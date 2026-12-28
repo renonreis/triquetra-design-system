@@ -256,6 +256,13 @@
         "$value": "{radius.control}",
         "$description": "Corners of Checkbox."
       }
+    },
+    "tabs": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control}",
+        "$description": "Corners of the focus ring around the panel of Tabs. Its text has no space around it, so a large corner cuts the letters."
+      }
     }
   }
 }

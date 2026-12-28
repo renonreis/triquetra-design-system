@@ -14,7 +14,7 @@ export const tv = createTV({
     override: { conflictingClassGroups: { 'font-size': [] } },
     extend: {
       theme: {
-        radius: ['control', 'surface', 'overlay', 'button', 'checkbox'],
+        radius: ['control', 'surface', 'overlay', 'button', 'checkbox', 'tabs'],
         ease: ['standard', 'emphasized'],
         'font-weight': ['regular'],
         container: ['page'],
