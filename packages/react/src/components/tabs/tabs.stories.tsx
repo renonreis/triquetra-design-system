@@ -60,7 +60,7 @@ export const Line: Story = {
     canvas.getByRole('tab', { name: 'Tokens' }).blur();
   },
 };
-export const Enclosed: Story = { args: { variant: 'enclosed' } };
+export const Enclosed: Story = { tags: ['visual-brand'], args: { variant: 'enclosed' } };
 export const Small: Story = { args: { size: 'sm' } };
 export const Large: Story = { args: { size: 'lg' } };
 export const Vertical: Story = { args: { orientation: 'vertical' } };

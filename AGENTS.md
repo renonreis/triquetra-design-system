@@ -73,13 +73,13 @@ pnpm test:package       # packs the package, runs publint + attw, builds clean V
 
 CI (`.github/workflows/ci.yml`) runs the same commands. These required checks block the merge into `main`:
 
-| Check                       | Runs                                                                                                  |
-| --------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `Lint & typecheck`          | `pnpm lint` (builds packages first, for typed lint of apps) + `pnpm typecheck`                        |
-| `Unit & token tests`        | `turbo run test --filter=@renonreis/triquetra` (behavior, axe, contrast, published tokens)            |
-| `Accessibility (Storybook)` | `turbo run test --filter=@triquetra/storybook` (every story in light and dark, a11y addon in `error`) |
-| `Visual regression`         | `playwright test` in `mcr.microsoft.com/playwright` (`visual` stories in both modes; high contrast)   |
-| `Build`                     | `turbo run build build-storybook`                                                                     |
+| Check                       | Runs                                                                                                     |
+| --------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `Lint & typecheck`          | `pnpm lint` (builds packages first, for typed lint of apps) + `pnpm typecheck`                           |
+| `Unit & token tests`        | `turbo run test --filter=@renonreis/triquetra` (behavior, axe, contrast, published tokens)               |
+| `Accessibility (Storybook)` | `turbo run test --filter=@triquetra/storybook` (every story in light and dark, a11y addon in `error`)    |
+| `Visual regression`         | `playwright test` in `mcr.microsoft.com/playwright` (`visual` and `visual-brand` stories; high contrast) |
+| `Build`                     | `turbo run build build-storybook`                                                                        |
 
 CI also runs `Sample app (Next.js)`, which builds `apps/sample` against the package and runs its smoke tests (hydration, styles, behavior and axe in light and dark), and `Package (packed tarball)`, which runs `pnpm test:package`.
 
@@ -319,6 +319,7 @@ A component is **ready** when it has that section, tests of its behavior, tests 
 ## Testing instructions
 
 - Tag stories that should be screenshotted with `tags: ['visual']` (usually the meta, so every story of a component counts).
+- Add `visual-brand` to the few stories that together show what a brand changes: every variant, the text, a field with an error, what opens. `tests/visual` screenshots them in `aesquina` too, only in dark, the mode it was designed for. It fails when a component has none, unless it only puts things in place, such as `Flex`. A new brand goes into the `looks` of `stories.spec.ts`.
 - Each component needs:
   - `*.test.tsx`: behavior with Testing Library (query by role and accessible name, not by test-id or class) plus `expect(await axe(container)).toHaveNoViolations()` for every meaningful state.
   - `*.stories.tsx`: one story per variant and state (default, hover via `pseudo`, disabled, invalid, loading…), rendered in **light and dark** modes. Stories are run as tests and checked with the a11y addon in `error` mode.

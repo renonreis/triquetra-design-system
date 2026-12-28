@@ -46,24 +46,28 @@ const matrix = (props: Partial<React.ComponentProps<typeof Button>> = {}) => (
   </div>
 );
 
-export const Sizes: Story = { render: () => matrix() };
+export const Sizes: Story = { tags: ['visual-brand'], render: () => matrix() };
 
 export const Hover: Story = {
+  tags: ['visual-brand'],
   render: () => matrix(),
   parameters: { pseudo: { hover: true } },
 };
 
 export const Active: Story = {
+  tags: ['visual-brand'],
   render: () => matrix(),
   parameters: { pseudo: { active: true } },
 };
 
 export const FocusVisible: Story = {
+  tags: ['visual-brand'],
   render: () => matrix(),
   parameters: { pseudo: { focusVisible: true } },
 };
 
 export const Disabled: Story = {
+  tags: ['visual-brand'],
   render: () => matrix({ disabled: true }),
 };
 

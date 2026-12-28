@@ -125,6 +125,7 @@ export const WithoutIndicator: Story = {
 
 /** The filled look, for a status that must stand out, such as a blocking error. Every tone. */
 export const Strong: Story = {
+  tags: ['visual-brand'],
   args: { emphasis: 'strong' },
   render: (args) => (
     <div className="flex flex-col gap-3">
@@ -190,6 +191,7 @@ const everyLook = () => (
  * same as outside the alert.
  */
 export const ActionsTones: Story = {
+  tags: ['visual-brand'],
   render: everyLook,
   play: async ({ canvasElement }) => {
     const look = (element: Element) => {

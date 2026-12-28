@@ -54,7 +54,11 @@ export const Closed: Story = {
 /** An open dialog would cover the docs page, so there each one gets a frame of its own. */
 const framed = { docs: { story: { inline: false, height: '360px' } } };
 
-export const Open: Story = { args: { defaultOpen: true }, parameters: framed };
+export const Open: Story = {
+  tags: ['visual-brand'],
+  args: { defaultOpen: true },
+  parameters: framed,
+};
 export const Small: Story = { args: { defaultOpen: true, size: 'sm' }, parameters: framed };
 export const Large: Story = { args: { defaultOpen: true, size: 'lg' }, parameters: framed };
 

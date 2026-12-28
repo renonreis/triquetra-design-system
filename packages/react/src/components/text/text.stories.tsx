@@ -45,7 +45,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** A paragraph. The parts inside it change one thing and keep the rest. */
-export const Default: Story = {};
+export const Default: Story = { tags: ['visual-brand'] };
 
 /** A list. The name takes the space the others leave, and what does not fit is cut. */
 export const List: Story = {

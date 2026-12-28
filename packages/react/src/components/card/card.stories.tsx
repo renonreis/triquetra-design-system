@@ -40,6 +40,7 @@ export const Small: Story = { args: { size: 'sm' } };
 export const Large: Story = { args: { size: 'lg' } };
 
 export const WithForm: Story = {
+  tags: ['visual-brand'],
   render: (args) => (
     <Card.Root {...args} asChild style={{ width: '24rem' }}>
       <form

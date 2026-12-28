@@ -45,6 +45,7 @@ export const Notice: Story = { args: { tone: 'notice', children: 'Updated' } };
 export const Highlight: Story = { args: { tone: 'highlight', children: 'Featured' } };
 
 export const Sizes: Story = {
+  tags: ['visual-brand'],
   render: (args: BadgeProps) => (
     <div className="flex flex-col gap-3">
       {sizes.map((size) => (
@@ -103,6 +104,7 @@ export const Strong: Story = {
 
 /** A decorative dot in the text color, soft and strong, in both sizes. */
 export const Dot: Story = {
+  tags: ['visual-brand'],
   args: { dot: true },
   render: (args: BadgeProps) => (
     <div className="flex flex-col gap-3">

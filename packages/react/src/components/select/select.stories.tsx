@@ -146,7 +146,10 @@ export const InvalidFocused: Story = {
   args: { invalid: true },
   parameters: { pseudo: { focusVisible: true } },
 };
-export const Disabled: Story = { args: { disabled: true, defaultValue: ['react'] } };
+export const Disabled: Story = {
+  tags: ['visual-brand'],
+  args: { disabled: true, defaultValue: ['react'] },
+};
 export const ReadOnly: Story = {
   // `clearable` shows that read-only also removes the clear button.
   args: { readOnly: true, clearable: true, defaultValue: ['react'] },
@@ -167,6 +170,7 @@ const grouped = createListCollection({
 });
 
 export const Grouped: Story = {
+  tags: ['visual-brand'],
   args: { defaultOpen: true },
   render: ({ size, defaultOpen }) => (
     <Select.Root collection={grouped} size={size} defaultOpen={defaultOpen}>
@@ -219,6 +223,7 @@ export const WithField: Story = {
 };
 
 export const WithFieldInvalid: Story = {
+  tags: ['visual-brand'],
   render: () => fieldExample({ invalid: true }),
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('combobox', { name: 'Framework' });

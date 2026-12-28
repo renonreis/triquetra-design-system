@@ -126,6 +126,7 @@ const groupsExample = (props: MenuRootProps) => (
 );
 
 export const Groups: Story = {
+  tags: ['visual-brand'],
   args: { open: true },
   render: groupsExample,
   play: pointerOpened,
@@ -246,6 +247,7 @@ export const Negative: Story = {
 
 /** The highlight is the same in both tones; the label and the icon keep the negative color. */
 export const NegativeHighlighted: Story = {
+  tags: ['visual-brand'],
   args: { open: true, defaultHighlightedValue: 'delete' },
   render: negativeExample,
   play: async () => {

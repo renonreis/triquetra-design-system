@@ -79,10 +79,14 @@ export const InvalidFocusVisible: Story = {
   },
 };
 export const Disabled: Story = { args: { disabled: true } };
-export const DisabledChecked: Story = { args: { disabled: true, defaultChecked: true } };
+export const DisabledChecked: Story = {
+  tags: ['visual-brand'],
+  args: { disabled: true, defaultChecked: true },
+};
 export const ReadOnly: Story = { args: { readOnly: true, defaultChecked: true } };
 
 export const InField: Story = {
+  tags: ['visual-brand'],
   render: (args) => (
     <Field.Root invalid={args.invalid} required>
       <Switch.Root>

@@ -60,7 +60,10 @@ export const InvalidFocused: Story = {
   args: { invalid: true, defaultValue: VALUE },
   parameters: { pseudo: { focusVisible: true } },
 };
-export const Disabled: Story = { args: { disabled: true, defaultValue: VALUE } };
+export const Disabled: Story = {
+  tags: ['visual-brand'],
+  args: { disabled: true, defaultValue: VALUE },
+};
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: VALUE } };
 
 export const Autoresize: Story = {
@@ -87,6 +90,7 @@ export const InField: Story = {
 };
 
 export const InFieldInvalid: Story = {
+  tags: ['visual-brand'],
   render: (args) => (
     <Field.Root required invalid>
       <Field.Label>
