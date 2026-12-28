@@ -1,6 +1,6 @@
 # Scope: Triquetra Design System
 
-A React design system (DTCG tokens, accessible components on Ark UI, Storybook docs) published as `@renonreis/triquetra`. It serves the engineer's own products.
+A React design system (DTCG tokens, accessible components on Ark UI, Storybook docs) published as `@renonreis/triquetra`. It is an engine for new products, first of all the maintainer's own: each one starts with the components ready. A new brand comes in through the tokens, with zero or very few adjustments to the components. A product or a team that needs its own path can start another design system from this one.
 
 **Build approach:** Tracer Bullet (each slice goes through every layer, working: tokens → component → stories and tests → visual baselines → changeset).
 **Workflow:** a feature with a real decision gets a spec in `docs/specs/` first; a feature you already know how to build goes straight to code, but a new component always gets one (_When to add a component_ in `AGENTS.md`). A feature closes `done` when its acceptance criteria are verified and tested and CI is green.
