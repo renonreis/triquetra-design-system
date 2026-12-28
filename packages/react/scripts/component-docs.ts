@@ -125,6 +125,7 @@ export const linkComponents = (
   self: string,
   href: (name: string) => string,
 ) =>
-  markdown.replace(/`([^`]+)`/g, (code, content: string) =>
-    content !== self && names.includes(content) ? `[${code}](${href(content)})` : code,
+  // A block of code (three marks) counts as one, or its marks would pair with the ones after it.
+  markdown.replace(/```[^]*?```|`([^`]+)`/g, (code, content: string | undefined) =>
+    content && content !== self && names.includes(content) ? `[${code}](${href(content)})` : code,
   );

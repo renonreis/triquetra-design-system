@@ -267,9 +267,11 @@
         },
         "fg": {
           "$value": "{brand.color.positive.700}",
-          "$description": "Text and icons on status.positive.bg.",
+          "$description": "Text and icons on status.positive.bg, and icons on cards and toasts.",
           "$extensions": {
-            "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["status.positive.bg"] } }
+            "dev.renon.triquetra": {
+              "contrast": { "min": 4.5, "on": ["status.positive.bg", "bg.surface"] }
+            }
           }
         },
         "border": {
@@ -371,9 +373,11 @@
         },
         "fg": {
           "$value": "{brand.color.informative.700}",
-          "$description": "Text and icons on status.informative.bg.",
+          "$description": "Text and icons on status.informative.bg, and icons on cards and toasts.",
           "$extensions": {
-            "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["status.informative.bg"] } }
+            "dev.renon.triquetra": {
+              "contrast": { "min": 4.5, "on": ["status.informative.bg", "bg.surface"] }
+            }
           }
         },
         "border": {
@@ -542,7 +546,7 @@
           }
         }
       ],
-      "$description": "Elevated cards, menus, selects and popovers."
+      "$description": "Elevated cards, menus, selects, popovers and toasts."
     },
     "lg": {
       "$value": [

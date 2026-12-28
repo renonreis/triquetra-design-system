@@ -111,5 +111,7 @@ describe('linkComponents', () => {
     expect(link('`Alert`, `Card`, `Alert.Root` and Alert')).toBe(
       '[`Alert`](#Alert), `Card`, `Alert.Root` and Alert',
     );
+    const block = '```tsx\nconst name = `Alert`;\n```\n\n';
+    expect(link(`${block}\`Alert\``)).toBe(`${block}[\`Alert\`](#Alert)`);
   });
 });
