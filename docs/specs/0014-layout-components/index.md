@@ -81,7 +81,7 @@ _Per width_ is one value, or one for some of the widths: `initial` (from 0), `sm
 
 `Flex` and `Grid` take the props of `Box` too. `Container` takes `as`, `hideBelow` and `hideFrom`. All of them take `asChild`, a `ref`, a `className` and the attributes of HTML.
 
-A value that is not in the table gives no class and no error, because a template with no type checking may pass one.
+A value that is not in the table gives no class and no error, because a template with no type checking may pass one. So does `null`, which such a template passes for data that is missing.
 
 ### Container
 

@@ -18,12 +18,13 @@ type Classes<T extends string> = {
 
 /**
  * The classes of a value, from the table of its prop: one per width, or `undefined` where the value
- * does not change. A value that is not in the table gives none, as in `tv`.
+ * does not change. A value that is not in the table gives none, as in `tv`. So does `null`, which a
+ * template with no type checking passes for data that is missing.
  */
-export function classesOf<T extends string>(table: Classes<T>, value?: Responsive<T>) {
+export function classesOf<T extends string>(table: Classes<T>, value?: Responsive<T> | null) {
   const at = typeof value === 'object' ? value : { initial: value };
   return widths.map((width, index) => {
-    const one = at[width];
+    const one = at?.[width];
     return one === undefined ? undefined : table[one]?.[index];
   });
 }

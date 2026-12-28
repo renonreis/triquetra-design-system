@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createElement, type ElementType } from 'react';
+import { createElement, type ElementType, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Box } from './components/box/index.js';
@@ -94,5 +94,20 @@ describe('HTML of the server', () => {
         expect(html).toMatch(/^<div class="[^"]+"><\/div>$/);
       }
     }
+  });
+
+  it.each<[string, ReactElement]>([
+    ['Box', <Box key="box" grow hideBelow="sm" hideFrom="xl" />],
+    ['a small Container', <Container key="container" size="sm" py="6" />],
+  ])('no other prop of %s becomes a style', (_name, element) => {
+    expect(renderToStaticMarkup(element)).toMatch(/^<div class="[^"]+"><\/div>$/);
+  });
+
+  // It is what a template with no type checking passes for data that is missing.
+  it.each(PROPS)('%s takes null as no value', (prop, component) => {
+    const html = (value?: unknown) =>
+      renderToStaticMarkup(createElement(component, { [prop]: value }));
+    expect(html(null)).toBe(html());
+    expect(html({ initial: null, lg: null })).toBe(html());
   });
 });

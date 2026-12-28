@@ -84,6 +84,15 @@ describe('Container', () => {
     expect(screen.getByText('Text')).toHaveClass('mx-auto w-full', { exact: true });
   });
 
+  // It is what a template with no type checking passes for data that is missing.
+  it.each([
+    [{ py: null }, PAGE],
+    [{ py: '6', pt: null }, `${PAGE} pt-6 pb-6`],
+  ])('takes null as no value: %o', (props, classes) => {
+    render(<Container {...(props as unknown as ContainerProps)}>Text</Container>);
+    expect(screen.getByText('Text')).toHaveClass(classes, { exact: true });
+  });
+
   it('is not a child of Flex or Grid: it takes no grow and no span', () => {
     // @ts-expect-error grow is not part of ContainerProps
     const grow: ContainerProps = { grow: true };

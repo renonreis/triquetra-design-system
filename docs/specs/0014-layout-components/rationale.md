@@ -68,6 +68,6 @@ Ask first items: the new public API and the new token were confirmed by the main
 A prototype was tested before this spec. The build fixed four things in it:
 
 - `py="6" pt={{ lg: '12' }}` left the page with no space above it below `lg`.
-- A value outside the table, such as `gap="7"`, stopped the whole page with an error.
+- A value outside the table, such as `gap="7"`, stopped the whole page with an error. So did `null`, which a template passes for data that is missing.
 - `role={undefined}`, which a wrapper may pass, took the role of the list away.
 - A comment gave the wrong reason for `minmax(0, …)`. A text that wraps never makes a column wider. One that is cut with an ellipsis does: without `minmax(0, …)`, a page 400 px wide got 631 px.
