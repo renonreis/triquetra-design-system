@@ -57,6 +57,7 @@ describe('token targets (spec 0001)', () => {
     ['radius.control', 'primitive.space.4'],
     ['font.size.lg', 'primitive.space.5'],
     ['font.weight.bold', 'primitive.space.4'],
+    ['font.letter-spacing.2xl', 'primitive.space.4'],
     ['motion.duration.fast', 'primitive.space.4'],
     ['component.button.radius', 'space.4'],
     ['component.button.radius', 'brand.radius.control'],

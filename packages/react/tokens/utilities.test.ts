@@ -17,6 +17,7 @@ const UTILITIES: Record<string, [utility: string, property: string]> = {
   'font.weight': ['font', 'font-weight'],
   'font.size': ['text', 'font-size'],
   'font.line-height': ['leading', 'line-height'],
+  'font.letter-spacing': ['text', 'letter-spacing'],
   'motion.duration': ['duration', 'transition-duration'],
   'motion.easing': ['ease', 'transition-timing-function'],
   'border-width': ['border', 'border-width'],
@@ -36,7 +37,11 @@ const tokens = Object.keys(resolved['triquetra/default/light']).map((path) => {
     prefix,
     property,
     utility: `${prefix}${path.slice(group.length).replaceAll('.', '-')}`,
-    declaration: `${property}: var(--tq-${path.replaceAll('.', '-')});`,
+    // The size sets the space too, and a `tracking-*` of the app still wins.
+    declaration:
+      property === 'letter-spacing'
+        ? `${property}: var(--tw-tracking, var(--tq-${path.replaceAll('.', '-')}));`
+        : `${property}: var(--tq-${path.replaceAll('.', '-')});`,
   };
 });
 
@@ -50,6 +55,13 @@ describe('Tailwind utilities (spec 0001)', () => {
   it.each(tokens)('$path gives $utility', ({ utility, declaration }) => {
     const rule = new RegExp(`^\\.${utility} \\{[^}]*\\}`, 'm').exec(css)?.[0];
     expect(rule).toContain(declaration);
+  });
+
+  // Without its own, a small text inside a large title would take the one of the title.
+  it('gives every size the space between its letters', () => {
+    const utilities = (group: string) =>
+      tokens.filter(({ path }) => path.startsWith(`${group}.`)).map(({ utility }) => utility);
+    expect(utilities('font.letter-spacing')).toEqual(utilities('font.size'));
   });
 });
 

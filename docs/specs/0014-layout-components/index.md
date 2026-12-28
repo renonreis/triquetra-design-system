@@ -147,7 +147,7 @@ One PR, in this order:
 
 ## Follow-up
 
-- [ ] `Text` and `Heading`: the next thing those screens write by hand
+- [x] `Text` and `Heading`: the next thing those screens write by hand ([spec 0015](../0015-text-heading/index.md))
 - [ ] Ready-made blocks (a form, a list with filters, the header of a page): they stay in the product until a second one needs them
 - [ ] A token for the space at the sides, when a theme needs another
 - [ ] Another proportion of columns, when a screen needs it

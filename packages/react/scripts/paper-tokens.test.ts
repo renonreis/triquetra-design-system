@@ -47,7 +47,7 @@ describe('Paper payload (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
         .filter((p) => p[0] === 'color')
         .map((p) => `${css(p)}-dark`),
     ];
-    expect(payload).toHaveLength(261);
+    expect(payload).toHaveLength(269);
     expect(new Set(payload.map((t) => t.name)).size).toBe(payload.length);
     expect(payload.map((t) => t.name).toSorted()).toEqual(expected.toSorted());
   });
@@ -69,6 +69,7 @@ describe('Paper payload (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
     expect(value('--tq-size-container-md')).toBe('448px');
     expect(value('--tq-font-weight-bold')).toBe(700);
     expect(value('--tq-font-line-height-tight')).toBe('125%');
+    expect(value('--tq-font-letter-spacing-4xl')).toBe('0px');
   });
 
   it('sends no code only token and carries descriptions', () => {

@@ -26,6 +26,7 @@ const TARGETS: Record<string, string[]> = {
   'font.weight': ['primitive.font.weight.'],
   'font.size': ['primitive.font.size.'],
   'font.line-height': ['primitive.font.line-height.'],
+  'font.letter-spacing': ['primitive.font.letter-spacing.'],
   'motion.duration': ['primitive.duration.'],
   'motion.easing': ['primitive.easing.'],
   'border-width': ['primitive.border-width.'],
@@ -34,7 +35,10 @@ const TARGETS: Record<string, string[]> = {
   'component.*.height': ['space.', 'primitive.space.'],
 };
 
-/** The Tailwind theme namespace of each semantic group. A token in no listed group fails. */
+/**
+ * The Tailwind theme namespace of each semantic group. A token in no listed group fails. The name of
+ * the token goes after the namespace, or in the place of its `*`.
+ */
 const NAMESPACES: Record<string, string> = {
   color: 'color',
   shadow: 'shadow',
@@ -45,6 +49,7 @@ const NAMESPACES: Record<string, string> = {
   'font.weight': 'font-weight',
   'font.size': 'text',
   'font.line-height': 'leading',
+  'font.letter-spacing': 'text-*--letter-spacing',
   // Missing from the list in Tailwind's docs: utilities.test.ts proves it still works.
   'motion.duration': 'transition-duration',
   'motion.easing': 'ease',
@@ -166,11 +171,13 @@ export function checkTargets(tree: TokenTree, statusRoles: string[], perMode = f
 
 /**
  * The Tailwind theme key that gives a semantic token its utilities: `font.size.sm` → `--text-sm`,
- * `component.button.radius` → `--radius-button`, `component.button.height.lg` → `--height-button-lg`.
+ * `font.letter-spacing.sm` → `--text-sm--letter-spacing`, `component.button.radius` →
+ * `--radius-button`, `component.button.height.lg` → `--height-button-lg`.
  */
 export function themeKey(path: string): string | undefined {
   const [, namespace, name] = entryOf(NAMESPACES, path) ?? [];
-  return namespace && name && `--${namespace}-${name}`;
+  if (!namespace || !name) return undefined;
+  return namespace.includes('*') ? `--${namespace.replace('*', name)}` : `--${namespace}-${name}`;
 }
 
 /** Checks that every token of a theme file reaches a Tailwind utility. */

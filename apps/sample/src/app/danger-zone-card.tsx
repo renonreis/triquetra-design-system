@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Dialog, Flex } from '@renonreis/triquetra';
+import { Button, Card, Dialog, Flex, Text } from '@renonreis/triquetra';
 import { useState } from 'react';
 
 export function DangerZoneCard() {
@@ -62,9 +62,9 @@ function DeleteDialog() {
         </Dialog.Content>
       </Dialog.Root>
       {deleted && (
-        <p role="status" className="text-sm text-fg-muted">
+        <Text as="p" role="status" size="sm" tone="muted">
           Workspace deleted (not really, this is a sample).
-        </p>
+        </Text>
       )}
     </Flex>
   );

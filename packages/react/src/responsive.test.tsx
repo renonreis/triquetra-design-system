@@ -11,16 +11,27 @@ import { Flex } from './components/flex/index.js';
 import * as flex from './components/flex/flex.variants.js';
 import { Grid } from './components/grid/index.js';
 import * as grid from './components/grid/grid.variants.js';
+import { Heading } from './components/heading/index.js';
+import { Text } from './components/text/index.js';
+import * as text from './components/text/text.variants.js';
 import { widths } from './responsive.js';
 import tokens from './styles/generated/tokens.json' with { type: 'json' };
 
-const SPACE = Object.keys(tokens['triquetra/default/light']).flatMap(
-  (path) => /^space\.(.+)$/.exec(path)?.[1] ?? [],
-);
+/** The names of the tokens of a scale: `stepsOf('space')` gives `['0', '1', …]`. */
+const stepsOf = (group: string) =>
+  Object.keys(tokens['triquetra/default/light'])
+    .filter((path) => path.startsWith(`${group}.`))
+    .map((path) => path.slice(group.length + 1));
+const SPACE = stepsOf('space');
+const SIZES = stepsOf('font.size');
 
 /** `gap` and `4` give `gap-4`. */
 const named = (utility: string, values: string[]) =>
   Object.fromEntries(values.map((value) => [value, `${utility}-${value}`]));
+
+/** A class at each width: `gap-4`, `sm:gap-4`, `md:gap-4`… */
+const atEachWidth = (name: string) =>
+  widths.map((width) => (width === 'initial' ? name : `${width}:${name}`));
 
 /** Every prop with a value per width: who takes it, its table and the class each value has to give. */
 const PROPS: [prop: string, component: ElementType, table: object, classes: object][] = [
@@ -44,26 +55,30 @@ const PROPS: [prop: string, component: ElementType, table: object, classes: obje
   ['span', Box, box.span, named('col-span', ['1', '2', '3', 'full'])],
   ['pt', Container, container.pt, named('pt', SPACE)],
   ['pb', Container, container.pb, named('pb', SPACE)],
+  ['size', Text, text.size, named('text', SIZES)],
+  ['size', Heading, text.size, named('text', SIZES)],
 ];
+
+/** An element with classes and nothing else, whatever its tag. */
+const ONLY_CLASSES = /^<(\w+) class="[^"]+"><\/\1>$/;
 
 // A wrong class in a table passes the tests of the classes, because it exists too: `md:gap-5` where
 // `md:gap-6` should be. So each table has to be what its rule gives.
-describe('tables of the layout components', () => {
+describe('tables of the values per width', () => {
   it.each(PROPS)(
     '%s has the class of each value at each width',
     (_prop, _component, table, classes) => {
       expect(table).toEqual(
         Object.fromEntries(
-          Object.entries(classes).map(([value, name]) => [
-            value,
-            widths.map((width) =>
-              width === 'initial' ? String(name) : `${width}:${String(name)}`,
-            ),
-          ]),
+          Object.entries(classes).map(([value, name]) => [value, atEachWidth(String(name))]),
         ),
       );
     },
   );
+
+  it('the line of a Text has the class of each width', () => {
+    expect(text.line).toEqual(atEachWidth('leading-normal'));
+  });
 
   it('hideBelow and hideFrom have the class of each width', () => {
     const [, ...screens] = widths;
@@ -91,7 +106,7 @@ describe('HTML of the server', () => {
       const perWidth = Object.fromEntries(widths.map((width) => [width, value]));
       for (const given of [value, perWidth]) {
         const html = renderToStaticMarkup(createElement(component, { [prop]: given }));
-        expect(html).toMatch(/^<div class="[^"]+"><\/div>$/);
+        expect(html).toMatch(ONLY_CLASSES);
       }
     }
   });
@@ -99,8 +114,10 @@ describe('HTML of the server', () => {
   it.each<[string, ReactElement]>([
     ['Box', <Box key="box" grow hideBelow="sm" hideFrom="xl" />],
     ['a small Container', <Container key="container" size="sm" py="6" />],
+    ['Text', <Text key="text" as="p" weight="bold" tone="muted" truncate />],
+    ['Heading', <Heading key="heading" as="h1" truncate />],
   ])('no other prop of %s becomes a style', (_name, element) => {
-    expect(renderToStaticMarkup(element)).toMatch(/^<div class="[^"]+"><\/div>$/);
+    expect(renderToStaticMarkup(element)).toMatch(ONLY_CLASSES);
   });
 
   // It is what a template with no type checking passes for data that is missing.

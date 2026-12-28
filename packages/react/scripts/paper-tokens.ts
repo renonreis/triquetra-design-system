@@ -31,6 +31,7 @@ const TYPE_ORDER: PaperType[] = [
   'fontSize',
   'fontWeight',
   'lineHeight',
+  'letterSpacing',
   'spacing',
   'radius',
   'container',
@@ -78,6 +79,7 @@ export function paperType(path: string[]): PaperType | null {
     if (kind === 'size') return 'fontSize';
     if (kind === 'weight') return 'fontWeight';
     if (kind === 'line-height') return 'lineHeight';
+    if (kind === 'letter-spacing') return 'letterSpacing';
   }
   return null;
 }
@@ -130,6 +132,7 @@ export function convertLiteral(type: PaperType, value: unknown, name: string): s
     case 'radius':
     case 'container':
     case 'fontSize':
+    case 'letterSpacing':
       return toPx(value, name);
     case 'fontFamily':
       return toFontFamily(value, name);
@@ -289,6 +292,7 @@ export function sameValue(type: PaperType, a: string | number, b: string | numbe
     case 'radius':
     case 'container':
     case 'fontSize':
+    case 'letterSpacing':
     case 'breakpoint':
       return Math.abs(numberOf(a, 'px') - numberOf(b, 'px')) <= 0.01;
     case 'lineHeight':

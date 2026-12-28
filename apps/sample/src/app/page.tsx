@@ -1,4 +1,4 @@
-import { Button, Container, Flex } from '@renonreis/triquetra';
+import { Button, Container, Flex, Heading, Text } from '@renonreis/triquetra';
 import { DangerZoneCard } from './danger-zone-card';
 import { ModeSwitcher } from './mode-switcher';
 import { SignupCard } from './signup-card';
@@ -12,14 +12,16 @@ export default function HomePage() {
       <Flex direction="column" gap="8">
         <Flex as="header" wrap="wrap" align="center" justify="between" gap="4">
           <Flex direction="column" gap="1">
-            <h1 className="font-heading text-2xl leading-tight font-semibold">Triquetra Sample</h1>
-            <p className="text-sm text-fg-muted">
+            <Heading as="h1" size="2xl">
+              Triquetra Sample
+            </Heading>
+            <Text as="p" size="sm" tone="muted">
               Next.js App Router consuming{' '}
               <a className="text-fg-link underline" href="https://triquetra.renon.dev">
                 @renonreis/triquetra
               </a>
               .
-            </p>
+            </Text>
           </Flex>
           <ModeSwitcher />
         </Flex>

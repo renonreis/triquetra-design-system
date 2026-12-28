@@ -19,4 +19,6 @@ export * from './components/box/index.js';
 export * from './components/flex/index.js';
 export * from './components/grid/index.js';
 export * from './components/container/index.js';
+export * from './components/text/index.js';
+export * from './components/heading/index.js';
 export type { Responsive } from './responsive.js';

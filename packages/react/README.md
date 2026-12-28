@@ -85,6 +85,31 @@ A value may change with the width of the screen. Each one holds from its width u
 
 They only write classes, never a `style`, so they work in the HTML of the server under a strict Content Security Policy. In a template that passes the children as HTML, such as `.astro`, pick the element with `as` (`as="ul"`). There, `asChild` loses its classes.
 
+### Text
+
+`Heading` and `Text` write the titles and the texts of a page. The font, the weight of a title, the height of the lines and the space between the letters come from the theme:
+
+```tsx
+import { Flex, Heading, Text } from '@renonreis/triquetra';
+
+export function Intro() {
+  return (
+    <Flex as="header" direction="column" gap="2">
+      <Heading as="h1" size={{ initial: '2xl', lg: '4xl' }}>
+        Handbook <Text tone="muted">2027</Text>
+      </Heading>
+      <Text as="p" size="lg">
+        How we work, from the first day.
+      </Text>
+    </Flex>
+  );
+}
+```
+
+`as` is the level of the title in the page, and `size` is only its look. A `Text` keeps the size, the weight and the color of what is around it, and changes only what you ask for.
+
+A text with no component keeps the font, the color and the lines that `styles.css` gives to `body`.
+
 ### Next.js (App Router) and React Server Components
 
 The bundle is a client module (`'use client'`), so you can import components from Server Components. Simple components such as `Button` render there directly. Compound components (`Card.Root`, `Dialog.Content`…) can't be accessed with a dot from a Server Component, so use them inside your own `'use client'` component:
@@ -124,12 +149,13 @@ Instead of `styles.css`, import the font, the tokens and the theme into your own
     background-color: var(--tq-color-bg-canvas);
     color: var(--tq-color-fg-default);
     font-family: var(--tq-font-family-body);
+    line-height: var(--tq-font-line-height-normal);
     -webkit-font-smoothing: antialiased;
   }
 }
 ```
 
-The `body` rule is up to you here: `styles.css` has it, but `tokens.css` and `theme.css` only define variables. Without it, the page keeps the browser's white background and black text, also in dark mode. The same in classes: `<body class="bg-bg-canvas font-body text-fg-default antialiased">`.
+The `body` rule is up to you here: `styles.css` has it, but `tokens.css` and `theme.css` only define variables. Without it, the page keeps the browser's white background and black text, also in dark mode. The same in classes: `<body class="bg-bg-canvas font-body leading-normal text-fg-default antialiased">`.
 
 `theme.css` replaces Tailwind's default theme: only Triquetra's semantic utilities exist (`bg-bg-surface`, `text-fg-muted`, `p-4`…). Import it without `layer()`: it defines a utility, `focus-ring`, and Tailwind stops the build when one is inside a layer. See [`apps/sample`](https://github.com/renonreis/triquetra-design-system/tree/main/apps/sample) for a complete Next.js example.
 
