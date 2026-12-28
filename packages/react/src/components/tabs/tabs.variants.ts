@@ -12,7 +12,7 @@ export const tabsVariants = tv({
       'data-[selected]:text-fg-default',
       'data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled',
     ],
-    content: 'flex-1 rounded-control text-sm leading-normal focus-visible:focus-ring',
+    content: 'flex-1 rounded-tabs text-sm leading-normal focus-visible:focus-ring',
   },
   variants: {
     variant: {

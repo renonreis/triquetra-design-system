@@ -1,5 +1,5 @@
 {
-  "$description": "Theme of the aesquina brand: pill buttons with a taller large size, a Checkbox that stays a square, text that starts at 14 px with its lines closer, and bold titles with their letters closer.",
+  "$description": "Theme of the aesquina brand: pill buttons with a taller large size, a Checkbox that stays a square, a focus ring that does not cut the text of Tabs, text that starts at 14 px with its lines closer, and bold titles with their letters closer.",
   "font": {
     "weight": {
       "$type": "fontWeight",
@@ -58,6 +58,12 @@
       }
     },
     "checkbox": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{primitive.radius.md}"
+      }
+    },
+    "tabs": {
       "radius": {
         "$type": "dimension",
         "$value": "{primitive.radius.md}"

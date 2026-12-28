@@ -25,6 +25,7 @@ const UTILITIES: Record<string, [utility: string, property: string]> = {
   'component.button.radius': ['rounded-button', 'border-radius'],
   'component.button.height': ['h-button', 'height'],
   'component.checkbox.radius': ['rounded-checkbox', 'border-radius'],
+  'component.tabs.radius': ['rounded-tabs', 'border-radius'],
 };
 
 const tokens = Object.keys(resolved['triquetra/default/light']).map((path) => {
