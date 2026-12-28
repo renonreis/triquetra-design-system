@@ -69,7 +69,16 @@ const preview: Preview = {
     docs: { theme: light, page: DocsPage, source: { type: 'dynamic', transform: completeCode } },
     jsx: storyCode,
     options: {
-      storySort: { order: ['Introduction', 'Brand', ['Guide'], 'Foundations', 'Components'] },
+      storySort: {
+        order: [
+          'Introduction',
+          'Component status',
+          'Brand',
+          ['Guide'],
+          'Foundations',
+          'Components',
+        ],
+      },
     },
   },
   tags: ['autodocs'],

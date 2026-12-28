@@ -3,7 +3,7 @@
 A React design system (DTCG tokens, accessible components on Ark UI, Storybook docs) published as `@renonreis/triquetra`. It serves the engineer's own products.
 
 **Build approach:** Tracer Bullet (each slice goes through every layer, working: tokens → component → stories and tests → visual baselines → changeset).
-**Workflow:** a feature with a real decision gets a spec in `docs/specs/` first; a feature you already know how to build goes straight to code. A feature closes `done` when its acceptance criteria are verified and tested and CI is green.
+**Workflow:** a feature with a real decision gets a spec in `docs/specs/` first; a feature you already know how to build goes straight to code, but a new component always gets one (_When to add a component_ in `AGENTS.md`). A feature closes `done` when its acceptance criteria are verified and tested and CI is green.
 
 _These are recommendations to keep your build orderly, not requirements. Skip anything that does not fit. You decide when a feature is `done`._
 
@@ -53,7 +53,7 @@ Same conventions as B, released in 0.4.0. Drawn in Paper, light and dark (featur
 
 ### D. Storybook docs and PR previews · existing
 
-Storybook is the dev environment and the docs site: token foundations, a story per variant and state, previews per PR on Cloudflare Pages, `main` on triquetra.renon.dev. code in `apps/storybook/`
+Storybook is the dev environment and the docs site: token foundations, a story per variant and state, a page with what each component has, previews per PR on Cloudflare Pages, `main` on triquetra.renon.dev. code in `apps/storybook/`
 
 ### E. Next.js sample app · existing
 
@@ -308,7 +308,7 @@ Spec [0010](../specs/0010-brand-palette/index.md) · code in `packages/react/tok
 
 ## Deferred
 
-Out of scope for the current build pass, kept so the plan stays honest.
+Out of scope for the current build pass, kept so the plan stays honest. A component here waits for a product that needs it, and a recipe for a second one (_When to add a component_ in `AGENTS.md`).
 
 - **Second theme** (e.g. `black-friday`, overrides only; issue #31): tests with a test theme prove the theme axis. Only the real theme is missing, which depends on the maintainer · needs a decision
 - **Second brand** (issue #32): tests with a test brand prove the brand axis. Only the real brand is missing, which depends on the maintainer and also proves the token manager's multi brand model · needs a decision
@@ -318,6 +318,7 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Dismissible alert** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern · needs a decision
 - **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with the `motion.*` tokens, and a z index scale when two overlay layers conflict (today the layer is one token, `z-index.overlay`) · needs a decision
 - **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger; shortcut text (the trigger chevron and item icons move to feature 12, and the destructive item tone is done) · needs a decision
+- **Right-to-left languages**: with only `dir="rtl"` on `<html>`, the disc of a checked `Switch` leaves its track, because Ark writes `dir="ltr"` on each component unless the app uses its `LocaleProvider`. The other components were not checked · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 
 ## Legend

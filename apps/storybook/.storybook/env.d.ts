@@ -3,9 +3,10 @@ interface ImportMetaEnv {
   readonly STORYBOOK_TEST_MODE?: 'light' | 'dark';
 }
 
-/** The comments of the components (component-docs-plugin.ts). */
+/** The comments and the status of the components (component-docs-plugin.ts). */
 declare module 'virtual:component-docs' {
-  // The shape of `ComponentDocs`: an ambient module cannot import a relative path.
+  // The shape of `Component` there: an ambient module cannot import a relative path. Only
+  // component-status.mdx reads `href` and `status`, and no type reaches an MDX file.
   const components: { name: string; text: string; parts: { name: string; text: string }[] }[];
   export default components;
 }

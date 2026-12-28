@@ -1,0 +1,31 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+import components from 'virtual:component-docs';
+
+<Meta title="Component status" />
+
+# Component status
+
+Counted in the files of each component, every time this site is built. A component is ready when it has tests of its behavior, tests with [axe](https://github.com/dequelabs/axe-core), stories, images and the text that says when to use it. A new one also needs a spec that says why it is a component. While something is missing, a pull request fails.
+
+<Markdown>
+  {[
+    '| Component | State | Behavior tests | axe tests | Stories | With image |',
+    '| :-- | :-- | --: | --: | --: | --: |',
+    ...components.map(({ name, href, status: { behavior, axe, stories, images, missing } }) => {
+      const state = missing.length > 0 ? `Missing: ${missing.join(', ')}` : 'Ready';
+      return `| [${name}](${href}) | ${state} | ${behavior} | ${axe} | ${stories} | ${images} |`;
+    }),
+  ].join('\n')}
+</Markdown>
+
+## What every pull request checks
+
+- **Accessibility:** axe runs on every story, in light and dark.
+- **Look:** a story with an image has to match it, in light and dark.
+- **High contrast:** no story loses a shape when the system replaces the colors, and a state such as the selected tab still looks different.
+- **Reduced motion:** every transition takes no time. Only the spinner of a loading Button still turns.
+- **Contrast:** each color of the tokens is measured on the backgrounds it declares.
+
+## What nothing checks
+
+How a component sounds in a screen reader. axe finds a missing name or a wrong role, not a confusing announcement.

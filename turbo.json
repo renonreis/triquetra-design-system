@@ -22,7 +22,7 @@
     },
     "build-storybook": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/assets/**"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/assets/**", "$TURBO_ROOT$/docs/specs/*/index.md"],
       "outputs": ["storybook-static/**"],
       "env": ["STORYBOOK_*"]
     },
@@ -34,7 +34,11 @@
     },
     "@renonreis/triquetra#test": {
       "dependsOn": ["^build", "tokens:build"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.changeset/*.md"]
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/.changeset/*.md",
+        "$TURBO_ROOT$/docs/specs/*/index.md"
+      ]
     },
     "dev": {
       "dependsOn": ["^build"],
