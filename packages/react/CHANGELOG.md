@@ -1,5 +1,29 @@
 # @renonreis/triquetra
 
+## 0.18.0
+
+### Minor Changes
+
+- 773f3d1: In the `aesquina` theme, errors and destructive actions are red. Before, they had the grays of the brand, and a `negative` `Button` looked like a `secondary` one. The red is the one of the `triquetra` brand. It is not a color of `aesquina`: it only marks what goes wrong or cannot be undone.
+  
+  It reaches everything that uses the `negative` tokens, in light and in dark:
+  
+  - `Button` with `variant="negative"`, with a color of its own on hover again.
+  - The `negative` items of a `Menu`.
+  - `Alert` and `Badge` with `tone="negative"`, and the error of a `Toast`.
+  - The border and the message of a field with an error, and the mark of a required one.
+  
+  No name changes, and the `triquetra` brand does not change. If your app has a color of its own in place of these grays, check whether it still needs it.
+- 90a6f8c: New component: `Toast`, a short message on top of the page about something that just happened. Create a toaster with `createToaster()`, render `<Toast toaster={toaster} />` once near the root of the app, and call `toaster.success()`, `toaster.error()` or `toaster.info()` from any place in the code, such as after a request finishes. A toast can have one action, such as "Undo".
+  
+  - An error, or any toast with an action, stays until the person closes it or uses the action. The others leave after 8 seconds, and the time stops while the pointer or the focus is on a toast or the page is in a hidden tab.
+  - Alt+T moves the focus to the toasts and Escape closes one. While a `Dialog` is open, the keyboard stays in it.
+  - For a message that belongs to the page, keep using `Alert`.
+
+### Patch Changes
+
+- 50f9306: An empty `as` on `Box`, `Flex`, `Grid` or `Container` gives a `div`, as without it. Before, `as=""` stopped the page with an error, and `null` or `false` wrote `<null>` or `<false>` in the HTML. A template with no type checking passes one of them for data that is missing.
+
 ## 0.17.0
 
 ### Minor Changes
