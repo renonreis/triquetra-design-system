@@ -97,6 +97,7 @@ const formExample = (props: PopoverRootProps) => (
 );
 
 export const WithForm: Story = {
+  tags: ['visual-brand'],
   args: { open: true },
   render: formExample,
   play: waitForPlacement('bottom'),

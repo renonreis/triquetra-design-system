@@ -59,7 +59,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { args: { open: true }, play: waitForPlacement('top') };
+export const Default: Story = {
+  tags: ['visual-brand'],
+  args: { open: true },
+  play: waitForPlacement('top'),
+};
 
 // Placement stories turn `flip` off so they always show the asked side, even in the narrow
 // viewport of the story tests, where Ark would rightly flip to the side with room.

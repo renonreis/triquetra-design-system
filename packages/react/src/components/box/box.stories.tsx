@@ -56,7 +56,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The field takes the space the button leaves. */
-export const Default: Story = {};
+export const Default: Story = { tags: ['visual-brand'] };
 
 /** The first card takes the whole row from 640 px, and two of the three columns from 1024 px. */
 export const Span: Story = {

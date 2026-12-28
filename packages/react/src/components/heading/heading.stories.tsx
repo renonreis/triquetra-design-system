@@ -39,10 +39,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The top of a page that people work in. The count is a `Text`, which only changes the color. */
-export const Default: Story = {};
+export const Default: Story = { tags: ['visual-brand'] };
 
 /** A page that people read. Each level has a size, and each title is closer to its own text. */
 export const Article: Story = {
+  tags: ['visual-brand'],
   render: () => (
     <Container as="article" size="sm" py="8">
       <Flex direction="column" gap="8">

@@ -66,6 +66,7 @@ export const Success: Story = {
 
 /** Something failed. It stays until the person closes it. */
 export const Failure: Story = {
+  tags: ['visual-brand'],
   render: () => (
     <>
       <Button
@@ -132,6 +133,7 @@ export const Action: Story = {
 
 /** The newest one is on top. Each keeps its own time. */
 export const Several: Story = {
+  tags: ['visual-brand'],
   render: () => (
     <>
       <Button

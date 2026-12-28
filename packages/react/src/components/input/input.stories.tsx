@@ -34,6 +34,7 @@ export const Default: Story = {
 export const WithValue: Story = { args: { defaultValue: 'ada@triquetra.dev' } };
 
 export const Sizes: Story = {
+  tags: ['visual-brand'],
   render: (args) => (
     <div className="flex flex-col gap-3">
       {sizes.map((size) => (
@@ -44,11 +45,17 @@ export const Sizes: Story = {
 };
 
 export const Hover: Story = { parameters: { pseudo: { hover: true } } };
-export const FocusVisible: Story = { parameters: { pseudo: { focusVisible: true } } };
+export const FocusVisible: Story = {
+  tags: ['visual-brand'],
+  parameters: { pseudo: { focusVisible: true } },
+};
 export const Invalid: Story = { args: { invalid: true, defaultValue: 'not-an-email' } };
 export const InvalidFocused: Story = {
   args: { invalid: true, defaultValue: 'not-an-email' },
   parameters: { pseudo: { focusVisible: true } },
 };
-export const Disabled: Story = { args: { disabled: true, defaultValue: 'ada@triquetra.dev' } };
+export const Disabled: Story = {
+  tags: ['visual-brand'],
+  args: { disabled: true, defaultValue: 'ada@triquetra.dev' },
+};
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'ada@triquetra.dev' } };

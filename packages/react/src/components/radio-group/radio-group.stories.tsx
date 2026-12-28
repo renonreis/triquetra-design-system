@@ -119,6 +119,7 @@ export const InvalidFocusVisible: Story = {
 };
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'email' } };
 export const DisabledItem: Story = {
+  tags: ['visual-brand'],
   args: { defaultValue: 'email' },
   render: (args) => (
     <RadioGroup.Root {...args}>
@@ -130,6 +131,7 @@ export const DisabledItem: Story = {
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'email' } };
 
 export const InForm: Story = {
+  tags: ['visual-brand'],
   args: { required: true, invalid: true },
   render: (args) => (
     <form className="flex flex-col gap-2">

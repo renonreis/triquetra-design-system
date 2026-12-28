@@ -60,7 +60,7 @@ export const Line: Story = {
     canvas.getByRole('tab', { name: 'Tokens' }).blur();
   },
 };
-export const Enclosed: Story = { args: { variant: 'enclosed' } };
+export const Enclosed: Story = { tags: ['visual-brand'], args: { variant: 'enclosed' } };
 export const Small: Story = { args: { size: 'sm' } };
 export const Large: Story = { args: { size: 'lg' } };
 export const Vertical: Story = { args: { orientation: 'vertical' } };
@@ -103,6 +103,7 @@ export const Hover: Story = {
 };
 
 export const FocusVisible: Story = {
+  tags: ['visual-brand'],
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
       {example(args)}

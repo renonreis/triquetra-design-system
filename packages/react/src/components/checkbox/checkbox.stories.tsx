@@ -39,6 +39,7 @@ export const Checked: Story = { args: { defaultChecked: true } };
 export const Indeterminate: Story = { args: { checked: 'indeterminate' } };
 
 export const Sizes: Story = {
+  tags: ['visual-brand'],
   render: (args) => (
     <div className="flex flex-col gap-3">
       {sizes.map((size) => (
@@ -66,11 +67,12 @@ export const FocusVisible: Story = {
   },
 };
 export const Invalid: Story = { args: { invalid: true } };
-export const Disabled: Story = { args: { disabled: true } };
+export const Disabled: Story = { tags: ['visual-brand'], args: { disabled: true } };
 export const DisabledChecked: Story = { args: { disabled: true, defaultChecked: true } };
 export const ReadOnly: Story = { args: { readOnly: true, defaultChecked: true } };
 
 export const InField: Story = {
+  tags: ['visual-brand'],
   render: (args) => (
     <Field.Root invalid={args.invalid} required>
       <Checkbox.Root>

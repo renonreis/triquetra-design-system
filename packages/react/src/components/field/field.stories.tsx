@@ -45,6 +45,7 @@ export const Default: Story = {
 export const Required: Story = { args: { required: true } };
 
 export const Invalid: Story = {
+  tags: ['visual-brand'],
   args: { invalid: true, required: true },
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Email' });
@@ -55,7 +56,7 @@ export const Invalid: Story = {
   },
 };
 
-export const Disabled: Story = { args: { disabled: true } };
+export const Disabled: Story = { tags: ['visual-brand'], args: { disabled: true } };
 export const ReadOnly: Story = { args: { readOnly: true } };
 
 export const Validation: Story = {
