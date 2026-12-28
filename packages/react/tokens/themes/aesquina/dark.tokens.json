@@ -1,5 +1,5 @@
 {
-  "$description": "Theme of the aesquina brand: links, disabled text, borders, focus ring and hover of the actions.",
+  "$description": "Theme of the aesquina brand: links, disabled text, borders, focus ring and hover of the primary action.",
   "color": {
     "$type": "color",
     "fg": {
@@ -22,11 +22,6 @@
       "primary": {
         "bg-hover": {
           "$value": "{brand.color.primary.400}"
-        }
-      },
-      "negative": {
-        "bg-hover": {
-          "$value": "{brand.color.negative.200}"
         }
       }
     }

@@ -170,36 +170,36 @@
       },
       "negative": {
         "0": {
-          "$value": "{primitive.color.charcoal.0}"
+          "$value": "{primitive.color.red.0}"
         },
         "100": {
-          "$value": "{primitive.color.charcoal.150}"
+          "$value": "{primitive.color.red.100}"
         },
         "200": {
-          "$value": "{primitive.color.charcoal.100}"
+          "$value": "{primitive.color.red.200}"
         },
         "300": {
-          "$value": "{primitive.color.charcoal.200}"
+          "$value": "{primitive.color.red.300}"
         },
         "400": {
-          "$value": "{primitive.color.charcoal.0}"
+          "$value": "{primitive.color.red.400}"
         },
         "500": {
-          "$value": "{primitive.color.charcoal.500}"
+          "$value": "{primitive.color.red.500}"
         },
         "600": {
-          "$value": "{primitive.color.charcoal.600}"
+          "$value": "{primitive.color.red.600}"
         },
         "700": {
-          "$value": "{primitive.color.charcoal.600}"
+          "$value": "{primitive.color.red.700}"
         },
         "800": {
-          "$value": "{primitive.color.charcoal.700}"
+          "$value": "{primitive.color.red.800}"
         },
         "900": {
-          "$value": "{primitive.color.charcoal.600}"
+          "$value": "{primitive.color.red.900}"
         },
-        "$description": "Errors and destructive actions. The brand has no red: the text has to say it."
+        "$description": "Errors and destructive actions. This red is not a color of the brand: it only marks what goes wrong or cannot be undone."
       },
       "informative": {
         "0": {
