@@ -18,7 +18,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />
       </head>
-      <body className="bg-bg-canvas font-body text-fg-default antialiased">{children}</body>
+      <body className="bg-bg-canvas font-body leading-normal text-fg-default antialiased">
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
 /**
- * The widths where a value of a layout component may change: the breakpoints of theme.css, 640, 768,
- * 1024 and 1280 px. `initial` is the value from zero up.
+ * The widths where a value may change: the breakpoints of theme.css, 640, 768, 1024 and 1280 px.
+ * `initial` is the value from zero up.
  */
 export const widths = ['initial', 'sm', 'md', 'lg', 'xl'] as const;
 export type Width = Exclude<(typeof widths)[number], 'initial'>;

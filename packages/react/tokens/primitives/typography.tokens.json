@@ -113,6 +113,33 @@
         "normal": {
           "$value": 1.5
         }
+      },
+      "letter-spacing": {
+        "$type": "dimension",
+        "normal": {
+          "$value": {
+            "value": 0,
+            "unit": "rem"
+          }
+        },
+        "snug": {
+          "$value": {
+            "value": -0.0125,
+            "unit": "rem"
+          }
+        },
+        "tight": {
+          "$value": {
+            "value": -0.028125,
+            "unit": "rem"
+          }
+        },
+        "tighter": {
+          "$value": {
+            "value": -0.055,
+            "unit": "rem"
+          }
+        }
       }
     }
   }

@@ -147,7 +147,15 @@ export const Typography: Story = {
           .map(([path, token]) => (
             <li key={path} className="flex items-baseline gap-4">
               <code className="w-24 font-mono text-xs text-fg-muted">{path}</code>
-              <span style={{ fontSize: cssVar(path) }}>Triquetra design system</span>
+              <span
+                style={{
+                  fontSize: cssVar(path),
+                  // It comes with the size, as in `text-2xl`. In the default theme it is zero.
+                  letterSpacing: cssVar(path.replace('font.size', 'font.letter-spacing')),
+                }}
+              >
+                Triquetra design system
+              </span>
               <code className="font-mono text-xs text-fg-muted">{String(token.value)}</code>
             </li>
           ))}

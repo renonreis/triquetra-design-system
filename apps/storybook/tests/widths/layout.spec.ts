@@ -1,41 +1,15 @@
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { Box, Container, Flex, Grid } from '@renonreis/triquetra';
-import { createElement, type ElementType, type ReactElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { Box, Container, Flex, Grid, Text } from '@renonreis/triquetra';
+import { createElement, type ElementType } from 'react';
+import { EDGES, open, resize, tokens, WIDTHS } from './page.ts';
 
 // The layout components at each side of every width where a value may change. The images of
-// tests/visual show only 1024 px. This keeps no image: it measures what the browser computes, with the
-// JavaScript and the CSS of the built package.
+// tests/visual show only 1024 px. This keeps no image: it measures what the browser computes.
 
 // One worker for the file, so it loads the package once.
 test.describe.configure({ mode: 'default' });
 
 const COMPONENTS: Record<string, ElementType> = { Box, Container, Flex, Grid };
-
-const read = (file: string) =>
-  readFileSync(fileURLToPath(import.meta.resolve(`@renonreis/triquetra/${file}`)), 'utf8');
-/** The CSS of the package, and a text that stays on one line, cut where its box ends. */
-const css = `${read('styles.css')} p { overflow: hidden; white-space: nowrap }`;
-
-/** Opens a page as a server sends it: no JavaScript, and a policy that ignores any `style=""`. */
-async function open(page: Page, ...elements: ReactElement[]) {
-  await page.route('http://layout.test/**', (route) =>
-    route.request().url().endsWith('.css')
-      ? route.fulfill({ contentType: 'text/css', body: css })
-      : route.fulfill({
-          contentType: 'text/html',
-          headers: { 'content-security-policy': "default-src 'none'; style-src 'self'" },
-          body:
-            '<!doctype html><link rel="stylesheet" href="/styles.css">' +
-            elements.map((element) => renderToStaticMarkup(element)).join(''),
-        }),
-  );
-  await page.goto('http://layout.test/');
-}
-
-const resize = (page: Page, width: number) => page.setViewportSize({ width, height: 600 });
 
 /** Where each of these elements starts, and how wide it is. */
 const places = (page: Page, selector: string) =>
@@ -69,25 +43,11 @@ const compute = (page: Page, property: string, values: string[]) =>
     { property, values },
   );
 
-const WIDTHS = ['initial', 'sm', 'md', 'lg', 'xl'];
-/** The last pixel of each width and the first one of the next, with their place in `WIDTHS`. */
-const EDGES = [
-  [639, 0],
-  [640, 1],
-  [767, 1],
-  [768, 2],
-  [1023, 2],
-  [1024, 3],
-  [1279, 3],
-  [1280, 4],
-] as const;
-
-const tokens = JSON.parse(read('tokens.json')) as Record<string, Record<string, { value: string }>>;
 /** Every step of the scale: `{ '4': '1rem' }`. */
 const SPACE = Object.fromEntries(
   Object.entries(tokens['triquetra/default/light'] ?? {})
     .filter(([path]) => path.startsWith('space.'))
-    .map(([path, { value }]) => [path.replace('space.', ''), value]),
+    .map(([path, { value }]) => [path.replace('space.', ''), String(value)]),
 );
 const ITEMS = {
   start: 'flex-start',
@@ -216,7 +176,8 @@ for (const size of ['lg', 'sm'] as const) {
   });
 }
 
-const text = (content: string) => createElement('p', { key: 'text' }, content);
+const text = (content: string) =>
+  createElement(Text, { key: 'text', as: 'p', truncate: true }, content);
 const LONG = 'A long text. '.repeat(50);
 
 test('Grid: a long text does not make a column wider, or the page', async ({ page }) => {

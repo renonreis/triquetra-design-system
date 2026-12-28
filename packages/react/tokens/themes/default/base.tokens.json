@@ -134,6 +134,34 @@
       "normal": {
         "$value": "{primitive.font.line-height.normal}"
       }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "$description": "The space between the letters of each size, which comes with it. A theme may close it in large titles.",
+      "xs": {
+        "$value": "{primitive.font.letter-spacing.normal}"
+      },
+      "sm": {
+        "$value": "{primitive.font.letter-spacing.normal}"
+      },
+      "md": {
+        "$value": "{primitive.font.letter-spacing.normal}"
+      },
+      "lg": {
+        "$value": "{primitive.font.letter-spacing.normal}"
+      },
+      "xl": {
+        "$value": "{primitive.font.letter-spacing.normal}"
+      },
+      "2xl": {
+        "$value": "{primitive.font.letter-spacing.normal}"
+      },
+      "3xl": {
+        "$value": "{primitive.font.letter-spacing.normal}"
+      },
+      "4xl": {
+        "$value": "{primitive.font.letter-spacing.normal}"
+      }
     }
   },
   "motion": {

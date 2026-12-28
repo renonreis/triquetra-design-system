@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-20
 **Status**: Accepted
+**Amended**: 2026-12-28, `font.letter-spacing`, the space between the letters of each step of `font.size`, with its primitives. It has no utility of its own: `text-2xl` sets the size and that space. Paper gets it as `letterSpacing`. Before, no theme could bring the letters of its titles closer ([spec 0015](../0015-text-heading/index.md)).
 **Amended**: 2026-12-28, `component.<name>` also holds `height`, one token per size, with `component.button.height`. Before, `Button` took its height from the spacing scale, as `Input` does, so no theme could make its large button taller.
 **Amended**: 2026-12-27, a test keeps the rule on breaking changes, and a token leaves only after a release that says so. Before, nothing checked it: renaming `color.fg.muted` everywhere passed every test, with any changeset.
 **Amended**: 2026-12-27, the root group `component`, the shape of one component, with `component.button.radius`. It stays in code only. Before, `radius.control` was the corner of ten components at once, so a theme with pill buttons also turned Checkbox into a circle.
@@ -68,7 +69,7 @@ The DTCG files stay the only place tokens are defined; Paper receives a generate
 - **Files**: the default brand and theme exist; the default theme has both mode files; a theme never has only one mode file.
 - **Parity**: every brand has exactly the default brand's token paths; light and dark have the same paths; any other theme holds only paths the default theme has in the same file. The `$type` of a path never changes. `$description`, `$extensions` and `$deprecated` are equal in light and dark; another theme may leave them out, not change them.
 - **Targets**: each token points at the source of its own group (brand roles at primitives of the same kind; semantic colors at brand roles or at a `color.*` path of the same file; `component.<name>.radius` at `radius.*` or `primitive.radius.*`; `component.<name>.height.<size>` at `space.*` or `primitive.space.*`; the other semantics at brand roles or primitives of the same kind); only `color.bg.overlay` and `shadow.*` hold literal values; mode files hold only `color` and `shadow`; a color named after a status role (each group of `color.status` in the default theme) uses that role or `neutral`.
-- **Reach**: every semantic token has a Tailwind theme key. `tokens/utilities.test.ts` compiles `theme.css` and checks that each key gives a utility with the variable of its token. The key of a component token has the name of the component, not of a step: `component.button.radius` gives `rounded-button`, and `component.button.height.lg` gives `h-button-lg`. The same test checks that the component uses it, and `scripts/class-rules.test.ts` that no other one does.
+- **Reach**: every semantic token has a Tailwind theme key. `tokens/utilities.test.ts` compiles `theme.css` and checks that each key gives a utility with the variable of its token. Two tokens share one utility: `text-2xl` sets `font.size.2xl` and `font.letter-spacing.2xl`, and the test checks that every size has both. The key of a component token has the name of the component, not of a step: `component.button.radius` gives `rounded-button`, and `component.button.height.lg` gives `h-button-lg`. The same test checks that the component uses it, and `scripts/class-rules.test.ts` that no other one does.
 - **Description**: in the default theme, every `color.*` and `shadow.*` token has its own `$description`; in the other groups, the token or its group has one.
 - **Contrast**: in the default theme, every color declares a pair, is the background of one, or is exempt; every background exists.
 
@@ -84,24 +85,25 @@ An alias to a token that doesn't exist and a circular alias stop the build in St
 
 Generated inside `scripts/build-tokens.ts` (or a module it imports) from the Style Dictionary results it already builds (brand, base, light, dark): `isSource` selects the rows, the token `name` gives the CSS name, `original.$value` plus `getReferences` give the immediate alias target, and the transformed `$value` gives the resolved literal. `tokens.json` is not an input and stays unchanged.
 
-| Code token             | Paper type   | Paper name                 | Value                              |
-| ---------------------- | ------------ | -------------------------- | ---------------------------------- |
-| `brand.color.*`        | `color`      | `--tq-brand-color-…`       | OKLCH literal                      |
-| `brand.font.family.*`  | `fontFamily` | `--tq-brand-font-family-…` | first family, literal              |
-| `brand.radius.*`       | `radius`     | `--tq-brand-radius-…`      | px literal                         |
-| `color.*` light        | `color`      | `--tq-color-…`             | alias, or OKLCH literal            |
-| `color.*` dark         | `color`      | `--tq-color-…-dark`        | alias, or OKLCH literal            |
-| `space.*`              | `spacing`    | `--tq-space-…`             | px literal                         |
-| `radius.*`             | `radius`     | `--tq-radius-…`            | alias to brand role, or px literal |
-| `size.container.*`     | `container`  | `--tq-size-container-…`    | px literal                         |
-| `font.family.*`        | `fontFamily` | `--tq-font-family-…`       | alias to brand role                |
-| `font.size.*`          | `fontSize`   | `--tq-font-size-…`         | px literal                         |
-| `font.weight.*`        | `fontWeight` | `--tq-font-weight-…`       | number                             |
-| `font.line-height.*`   | `lineHeight` | `--tq-font-line-height-…`  | percent literal                    |
-| `shadow.*`, `motion.*` | none         | not sent                   | code only, owed (Follow-up)        |
-| `border-width.*`       | none         | not sent                   | code only                          |
-| `z-index.*`            | none         | not sent                   | code only                          |
-| `component.*`          | none         | not sent                   | code only                          |
+| Code token              | Paper type      | Paper name                   | Value                              |
+| ----------------------- | --------------- | ---------------------------- | ---------------------------------- |
+| `brand.color.*`         | `color`         | `--tq-brand-color-…`         | OKLCH literal                      |
+| `brand.font.family.*`   | `fontFamily`    | `--tq-brand-font-family-…`   | first family, literal              |
+| `brand.radius.*`        | `radius`        | `--tq-brand-radius-…`        | px literal                         |
+| `color.*` light         | `color`         | `--tq-color-…`               | alias, or OKLCH literal            |
+| `color.*` dark          | `color`         | `--tq-color-…-dark`          | alias, or OKLCH literal            |
+| `space.*`               | `spacing`       | `--tq-space-…`               | px literal                         |
+| `radius.*`              | `radius`        | `--tq-radius-…`              | alias to brand role, or px literal |
+| `size.container.*`      | `container`     | `--tq-size-container-…`      | px literal                         |
+| `font.family.*`         | `fontFamily`    | `--tq-font-family-…`         | alias to brand role                |
+| `font.size.*`           | `fontSize`      | `--tq-font-size-…`           | px literal                         |
+| `font.weight.*`         | `fontWeight`    | `--tq-font-weight-…`         | number                             |
+| `font.line-height.*`    | `lineHeight`    | `--tq-font-line-height-…`    | percent literal                    |
+| `font.letter-spacing.*` | `letterSpacing` | `--tq-font-letter-spacing-…` | px literal                         |
+| `shadow.*`, `motion.*`  | none            | not sent                     | code only, owed (Follow-up)        |
+| `border-width.*`        | none            | not sent                     | code only                          |
+| `z-index.*`             | none            | not sent                     | code only                          |
+| `component.*`           | none            | not sent                     | code only                          |
 
 **Conversions** (from the terminal original value, not the CSS string): `dimension` in `rem` × 16 → px, in `px` unchanged, zero → `0px`; integer px without decimals. Color → `oklch(L% C H)` with L × 100 to at most 1 decimal, C to 3 decimals, H as written, and ` / A%` only when alpha < 1. `fontFamily` → the first array entry wrapped in double quotes (inner quotes escaped). `fontWeight` → number. `number` line height → percent string (`1.25` → `125%`, at most 1 decimal). Description → the token's own `$description` only (not group or primitive text); omitted when absent; the build fails when one exceeds 1024 characters.
 

@@ -17,6 +17,7 @@
     background-color: var(--tq-color-bg-canvas);
     color: var(--tq-color-fg-default);
     font-family: var(--tq-font-family-body);
+    line-height: var(--tq-font-line-height-normal);
     -webkit-font-smoothing: antialiased;
   }
 }

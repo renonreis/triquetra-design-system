@@ -209,7 +209,8 @@ export const NarrowAfterRender: Story = {
     await expectInView(tab);
 
     const { width } = tab.getBoundingClientRect();
-    container.style.letterSpacing = '0.1em';
+    // On each tab: a size sets the space between its letters, so one around the list does not reach it.
+    for (const one of canvas.getAllByRole('tab')) one.style.letterSpacing = '0.1em';
     await waitFor(() => expect(tab.getBoundingClientRect().width).toBeGreaterThan(width));
     await expectInView(tab);
   },

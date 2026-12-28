@@ -1,14 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
-// The stories of the layout components are the pages that people copy. None of them may scroll
-// sideways, from the narrowest screen (320 px, WCAG 1.4.10) to a wide one.
+// The stories of the layout components, and of the texts that go in them, are the pages that people
+// copy. None of them may scroll sideways, from the narrowest screen (320 px, WCAG 1.4.10) to a wide one.
 
 const { entries } = JSON.parse(readFileSync('storybook-static/index.json', 'utf8')) as {
   entries: Record<string, { id: string; title: string; name: string; type: 'story' | 'docs' }>;
 };
 const stories = Object.values(entries).filter(
-  ({ type, title }) => type === 'story' && /^Components\/(Box|Container|Flex|Grid)$/.test(title),
+  ({ type, title }) =>
+    type === 'story' && /^Components\/(Box|Container|Flex|Grid|Heading|Text)$/.test(title),
 );
 
 for (const { id, title, name } of stories) {

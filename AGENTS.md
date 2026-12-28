@@ -141,7 +141,7 @@ apps/
     tests/preferences/            # Playwright check of every story in high contrast
     tests/tokens/                 # Playwright check of brand, theme and mode, with two of each
     tests/visual/                 # Playwright specs + committed snapshots
-    tests/widths/                 # Playwright check of the layout components at each width, with no image
+    tests/widths/                 # Playwright check of the layout components, Text and Heading at each width, with no image
     scripts/visual-docker.sh
   sample/                         # Next.js App Router app consuming the package (private)
     src/app/                      # Server Component page + 'use client' islands
@@ -212,6 +212,7 @@ Rules:
   | `space.4`                    | `p-4`, `gap-4`… (1rem) |
   | `size.container.md`          | `max-w-md` (28rem)     |
   | `font.size.sm`               | `text-sm`              |
+  | `font.letter-spacing.sm`     | `text-sm`, too         |
   | `font.weight.medium`         | `font-medium`          |
   | `font.family.mono`           | `font-mono`            |
   | `font.line-height.tight`     | `leading-tight`        |
@@ -222,6 +223,7 @@ Rules:
   | `component.button.radius`    | `rounded-button`       |
   | `component.button.height.lg` | `h-button-lg`          |
 
+- A size brings the space between its letters, so every step of `font.size.*` has one in `font.letter-spacing.*`, also when it is zero: without its own, a small text inside a large title would take the one of the title. `tokens/utilities.test.ts` fails when one is missing.
 - After editing tokens, run `pnpm --filter @renonreis/triquetra tokens:build` (`dev`, `test`, `build` and `prepare` already run it). Commit only the source JSON. Generated files are git-ignored.
 - **Contract** ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): the token files are the contract a future token manager reads and writes. `tokens/contract.schema.json` holds the per file grammar, and `scripts/token-rules.ts` and `scripts/token-contrast.ts` the rules across files. `validate()` runs them all. Change the schema and the spec together.
 - Published entry points:
@@ -295,7 +297,8 @@ A component is **ready** when it has that section, tests of its behavior, tests 
 - A utility with the name of a component, such as `rounded-button` or `h-button-lg`, is for that component only: `scripts/class-rules.test.ts` fails when another one uses it, and `tokens/utilities.test.ts` when its own component doesn't. In the default theme a mix-up looks right, so no image shows it.
 - Import `tv` from `src/tv.ts`, never from `tailwind-variants` (ESLint fails): only ours knows the names of the tokens, so a class of the app replaces the one of the component, and that our `text-*` sets no line height, unlike the one of Tailwind, so a `leading-*` stays. `tokens/utilities.test.ts` fails when a new token is missing there.
 - **Layout:** `Flex`, `Grid`, `Container` and `Box` put things in place ([spec 0014](docs/specs/0014-layout-components/index.md)). In `apps/sample` and in new stories, use them and not loose classes such as `flex gap-4`: people copy those examples, and an app without Tailwind doesn't have the classes. The parts inside a component keep their classes in `tv()`.
-- **A value per width** (`columns={{ initial: '1', lg: '2' }}`): the prop has a table in `<name>.variants.ts`, with one whole class for each value at each width. Never build a class from parts (`` `${width}:gap-4` ``), because Tailwind doesn't find it, and never write a `style`, which a strict Content Security Policy ignores in the HTML of the server. A new value, or a new step of `space.*`, goes into the tables, and `src/responsive.test.tsx` checks each one by its rule: a class in the wrong place exists too, so `class-rules.test.ts` passes.
+- **Text:** in the same places, a title is a `Heading` and any other text a `Text` ([spec 0015](docs/specs/0015-text-heading/index.md)), not loose classes such as `text-sm text-fg-muted`. A component with a part for the text, such as `Card.Title` or `Field.HelperText`, keeps using it.
+- **A value per width** (`columns={{ initial: '1', lg: '2' }}`): the prop has a table in `<name>.variants.ts`, with one whole class for each value at each width. Never build a class from parts (`` `${width}:gap-4` ``), because Tailwind doesn't find it, and never write a `style`, which a strict Content Security Policy ignores in the HTML of the server. A new value, or a new step of `space.*` or `font.size.*`, goes into the tables, and `src/responsive.test.tsx` checks each one by its rule: a class in the wrong place exists too, so `class-rules.test.ts` passes.
 - **Motion:** a change of color is `duration-fast`, what turns or slides is `duration-normal`, a large surface is `duration-slow`. Don't write `motion-reduce:` or `motion-safe:`: with reduced motion, the tokens are already zero.
 - **High contrast** (forced colors): the browser replaces the colors and drops the shadows. A shape that only a background or a shadow draws needs `forced-colors:border`, and a state needs more than a color, such as a thicker border. A disabled text needs only `text-fg-disabled`, which takes the gray of the system. `apps/storybook/tests/preferences` opens every story that way and fails when a shape is gone. It can't guess the states: add a new one to its list.
 - **Never use `dark:` in components.** Modes switch through tokens, not through class variants.

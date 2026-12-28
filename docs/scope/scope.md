@@ -37,6 +37,7 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 | 14  | Paper components: catalog rollout and retirement                | Slice 6  | dropped  |
 | 15  | Notice and highlight roles (tokens, Badge, Alert)               | Slice 7  | done     |
 | 16  | Layout components (Flex, Grid, Container, Box)                  | Slice 8  | done     |
+| 17  | Text and Heading                                                | Slice 9  | done     |
 
 ## Already built
 
@@ -321,6 +322,20 @@ Put the other components in place: `Flex` for a row or a column, `Grid` for colu
 
 Spec [0014](../specs/0014-layout-components/index.md) · code in `packages/react/src/responsive.ts` and the Flex, Grid, Container and Box folders
 
+## Slice 9: Text
+
+### 17. Text and Heading · done
+
+The titles and the texts of a page, in the sizes, the weights and the colors of the theme. `Heading` asks for the level, and takes the font, the weight and the lines from the theme. `Text` keeps from what is around it all it does not get. Each size also brings the space between its letters, a new token, which the `aesquina` theme closes in large titles. The first product that needs them is the one of feature 16.
+**Done when:** both work at every width in a browser, in a theme where the space between the letters is not zero too, no `style` reaches the HTML of the server, `apps/sample` writes its titles and texts with them, no image of another component changes, and a `minor` changeset is in. Paper gets the new tokens at the release, through the token sync.
+
+- [x] Design it (spec): the maintainer confirmed the API and the changes to the `aesquina` theme on 2026-12-28
+- [x] Build it
+- [x] Verify it ([verify.md](../specs/0015-text-heading/verify.md))
+- [x] Test it
+
+Spec [0015](../specs/0015-text-heading/index.md) · code in the Text and Heading folders and `packages/react/tokens/`
+
 ## Deferred
 
 Out of scope for the current build pass, kept so the plan stays honest. A component here waits for a product that needs it, and a recipe for a second one (_When to add a component_ in `AGENTS.md`).
@@ -332,8 +347,8 @@ Out of scope for the current build pass, kept so the plan stays honest. A compon
 - **Dismissible alert** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern · needs a decision
 - **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with the `motion.*` tokens, and a z index scale when two overlay layers conflict (today the layer is one token, `z-index.overlay`) · needs a decision
 - **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger; shortcut text (the trigger chevron and item icons move to feature 12, and the destructive item tone is done) · needs a decision
-- **Text and Heading** (from spec 0014): the next thing that the screens of the first product write by hand · needs a decision
 - **Ready-made blocks** (from spec 0014): a form, a list with filters and the header of a page. They are recipes made of our components, so they stay in the product until a second one needs them
+- **A weight between `regular` and `medium`** (from spec 0015): in the `aesquina` theme, `medium` is already 600, so a text has nothing between 400 and 600. A theme can only change the weights that exist, so this is a new token · needs a decision
 - **Right-to-left languages**: with only `dir="rtl"` on `<html>`, the disc of a checked `Switch` leaves its track, because Ark writes `dir="ltr"` on each component unless the app uses its `LocaleProvider`. The other components were not checked · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 

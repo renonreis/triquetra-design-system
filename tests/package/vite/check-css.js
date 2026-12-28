@@ -14,6 +14,8 @@ const expected = [
   // A layout component, at one width. Tailwind has neither of these names without our theme.
   '.lg\\:grid-cols-2-1',
   '.max-w-page',
+  // The size of a Text or a Heading brings the space between its letters.
+  'letter-spacing:var(--tw-tracking,var(--tq-font-letter-spacing-2xl))',
   'font-family:Geist',
 ];
 const missing = expected.filter((needle) => !css.includes(needle));
