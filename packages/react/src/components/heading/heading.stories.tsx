@@ -41,7 +41,7 @@ type Story = StoryObj<typeof meta>;
 /** The top of a page that people work in. The count is a `Text`, which only changes the color. */
 export const Default: Story = {};
 
-/** A page that people read. Each level has a size, and the space comes from the `gap` around. */
+/** A page that people read. Each level has a size, and each title is closer to its own text. */
 export const Article: Story = {
   render: () => (
     <Container as="article" size="sm" py="8">
@@ -54,18 +54,22 @@ export const Article: Story = {
             One meeting on Monday, and a short note every day.
           </Text>
         </Flex>
-        <Flex as="section" direction="column" gap="4">
-          <Heading as="h2">On Monday</Heading>
-          <Text as="p" size="md">
-            Each person says what they want to finish by Friday, and what may get in the way. We
-            write it down in the project, so that nobody has to ask twice.
-          </Text>
-          <Heading as="h3" size="lg">
-            When the plan changes
-          </Heading>
-          <Text as="p" size="md">
-            Say it on the same day. A plan that nobody updates is worse than no plan.
-          </Text>
+        <Flex as="section" direction="column" gap="6">
+          <Flex direction="column" gap="2">
+            <Heading as="h2">On Monday</Heading>
+            <Text as="p" size="md">
+              Each person says what they want to finish by Friday, and what may get in the way. We
+              write it down in the project, so that nobody has to ask twice.
+            </Text>
+          </Flex>
+          <Flex direction="column" gap="2">
+            <Heading as="h3" size="lg">
+              When the plan changes
+            </Heading>
+            <Text as="p" size="md">
+              Say it on the same day. A plan that nobody updates is worse than no plan.
+            </Text>
+          </Flex>
         </Flex>
       </Flex>
     </Container>

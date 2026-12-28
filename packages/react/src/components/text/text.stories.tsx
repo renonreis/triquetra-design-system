@@ -56,10 +56,10 @@ export const List: Story = {
           {FILES.map(({ name, date, size }) => (
             <Flex key={name} as="li" align="center" gap="4">
               <Box grow>
-                <Text size="sm" weight="medium" truncate>
+                <Text as="p" size="sm" weight="medium" truncate>
                   {name}
                 </Text>
-                <Text size="xs" tone="muted">
+                <Text as="p" size="xs" tone="muted">
                   {date}
                 </Text>
               </Box>

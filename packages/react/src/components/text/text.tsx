@@ -62,7 +62,9 @@ export interface TextProps extends HTMLArkProps<'span'> {
  * ## Which element
  *
  * - `span` (default): a part of a line. It may go inside a paragraph, a title or a button.
- * - `p`: a paragraph. `div`: a text with blocks inside, such as a list.
+ * - `p`: a paragraph, or a short text in a line of its own, such as the date under a name. A `span`
+ *   there would keep the taller line of what is around it.
+ * - `div`: a text with blocks inside, such as a list.
  * - `strong`: what matters more in a sentence. The browser writes it in bold, and `weight` changes
  *   that.
  * - For a link, a `time` or another element, use `asChild` around it. In an `.astro` file, write that

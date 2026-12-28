@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { Box, Flex, Heading, Text } from '@renonreis/triquetra';
+import { Box, Flex, Heading, Text, type TextProps } from '@renonreis/triquetra';
 import { createElement } from 'react';
 import { EDGES, open, resize, tokens, WIDTHS } from './page.ts';
 
@@ -21,15 +21,16 @@ type Look = [size: number, line: number, letters: number];
 
 const round = (px: number) => Number(px.toFixed(3));
 
+const valueOf = (theme: string, path: string) =>
+  Number.parseFloat(String(tokens[`${theme}/light`]?.[path]?.value));
+
 /** What a size gives in a theme. A title has a tight line, and a text the normal one. */
 function lookOf(theme: string, size: string, line: 'tight' | 'normal'): Look {
-  const number = (path: string) =>
-    Number.parseFloat(String(tokens[`${theme}/light`]?.[path]?.value));
-  const px = number(`font.size.${size}`) * 16;
+  const px = valueOf(theme, `font.size.${size}`) * 16;
   return [
     round(px),
-    round(px * number(`font.line-height.${line}`)),
-    round(number(`font.letter-spacing.${size}`) * 16),
+    round(px * valueOf(theme, `font.line-height.${line}`)),
+    round(valueOf(theme, `font.letter-spacing.${size}`) * 16),
   ];
 }
 
@@ -55,11 +56,15 @@ const setTheme = (page: Page, theme: string) => {
   });
 };
 
-const THEMES = ['triquetra/default', 'aesquina/aesquina'];
+const AESQUINA = 'aesquina/aesquina';
+const THEMES = ['triquetra/default', AESQUINA];
 
-test('the theme of aesquina has a space between the letters to measure', () => {
-  const spaces = SIZES.map((size) => lookOf('aesquina/aesquina', size, 'tight')[2]);
-  expect(spaces).toEqual([0, 0, 0, 0, 0, -0.2, -0.45, -0.88]);
+// No image shows this theme, and the other tests compare it with its own tokens.
+test('aesquina has bolder titles, closer lines and, in large sizes, closer letters', () => {
+  expect(valueOf(AESQUINA, 'font.weight.semibold')).toBe(700);
+  expect(valueOf(AESQUINA, 'font.line-height.normal')).toBe(1.375);
+  const letters = SIZES.map((size) => lookOf(AESQUINA, size, 'tight')[2]);
+  expect(letters).toEqual([0, 0, 0, 0, 0, -0.2, -0.45, -0.88]);
 });
 
 for (const theme of THEMES) {
@@ -117,6 +122,30 @@ for (const theme of THEMES) {
         lookOf(theme, 'md', 'normal'),
       ]);
     }
+  });
+}
+
+for (const theme of THEMES) {
+  test(`the weight of a title and of a text, in ${theme}`, async ({ page }) => {
+    const text = (weight?: TextProps['weight']) => createElement(Text, { weight }, 'A text');
+    await open(
+      page,
+      createElement(Heading, { as: 'h1' }, text(), text('regular')),
+      text(),
+      text('medium'),
+      text('bold'),
+    );
+    await setTheme(page, theme);
+    const weights = page.locator('h1, span');
+    expect(
+      await weights.evaluateAll((all) =>
+        all.map((one) => Number(getComputedStyle(one).fontWeight)),
+      ),
+    ).toEqual(
+      ['semibold', 'semibold', 'regular', 'regular', 'medium', 'bold'].map((weight) =>
+        valueOf(theme, `font.weight.${weight}`),
+      ),
+    );
   });
 }
 

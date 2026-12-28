@@ -8,6 +8,7 @@ import {
   diffPaper,
   hasDrift,
   parsePaperExport,
+  sameValue,
   type PaperToken,
   type SourceToken,
 } from './paper-tokens.ts';
@@ -69,7 +70,10 @@ describe('Paper payload (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
     expect(value('--tq-size-container-md')).toBe('448px');
     expect(value('--tq-font-weight-bold')).toBe(700);
     expect(value('--tq-font-line-height-tight')).toBe('125%');
-    expect(value('--tq-font-letter-spacing-4xl')).toBe('0px');
+    expect(byName.get('--tq-font-letter-spacing-4xl')).toMatchObject({
+      type: 'letterSpacing',
+      value: '0px',
+    });
   });
 
   it('sends no code only token and carries descriptions', () => {
@@ -238,6 +242,12 @@ describe('Paper diff (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
       '--tq-font-line-height-snug',
     ])
       expect(names).not.toContain(name);
+  });
+
+  it('compares the space between the letters as a number', () => {
+    expect(sameValue('letterSpacing', '0px', 0)).toBe(true);
+    expect(sameValue('letterSpacing', '-0.45px', '-0.450px')).toBe(true);
+    expect(sameValue('letterSpacing', '-0.45px', '-0.88px')).toBe(false);
   });
 
   const cli = (file: string) =>
