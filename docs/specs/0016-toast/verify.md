@@ -10,6 +10,6 @@
 - [ ] AC-7, by ear → VoiceOver or NVDA announces a toast once, and an error that comes while something else is being read
 - [x] AC-8 → story `Narrow` at 320 px
 - [x] AC-9 → every story in light and dark with axe, `contrast.test.ts` for both brands, `tests/preferences` for high contrast
-- [ ] AC-9, images → made by CI from the stories `Success`, `Failure`, `Info`, `Action` and `Several` (10 images), then reviewed. The two of `Foundations/Icons` change too: its list says where `Toast` uses each icon
+- [x] AC-9, images → made by CI and approved by the maintainer on 2026-12-28: 10 new ones, from the stories `Success`, `Failure`, `Info`, `Action` and `Several`, and 4 that change only in their text: two of `Foundations/Icons` (its list says where `Toast` uses each icon) and two of `Semantic Colors` (the descriptions of `status.positive.fg` and `status.informative.fg`)
 - [x] AC-10 → `apps/sample`: the root layout renders the toasts, and deleting the workspace shows one with "Undo"
 - [x] AC-11 → `component-status.test.ts`, `tests/docs` and `.changeset/toast.md`
