@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Field } from '@renonreis/triquetra';
+import { Button, Card, Field, Flex } from '@renonreis/triquetra';
 import { type SubmitEvent, useState } from 'react';
 
 type Status = 'idle' | 'submitting' | 'done';
@@ -52,34 +52,36 @@ function SignupForm() {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <Field.Root required invalid={invalid} disabled={status === 'submitting'}>
-        <Field.Label>
-          Email <Field.RequiredIndicator />
-        </Field.Label>
-        <Field.Input
-          type="email"
-          name="email"
-          autoComplete="email"
-          placeholder="you@example.com"
-          value={email}
-          onChange={(event) => {
-            setEmail(event.target.value);
-          }}
-          onBlur={() => {
-            setTouched(true);
-          }}
-        />
-        <Field.HelperText>We only use it to send release notes.</Field.HelperText>
-        <Field.ErrorText>Enter a valid email address.</Field.ErrorText>
-      </Field.Root>
-      <Field.Root disabled={status === 'submitting'}>
-        <Field.Label>Message</Field.Label>
-        <Field.Textarea name="message" autoresize />
-      </Field.Root>
-      <Button type="submit" variant="primary" loading={status === 'submitting'}>
-        Subscribe
-      </Button>
-    </form>
+    <Flex asChild direction="column" gap="4">
+      <form noValidate onSubmit={handleSubmit}>
+        <Field.Root required invalid={invalid} disabled={status === 'submitting'}>
+          <Field.Label>
+            Email <Field.RequiredIndicator />
+          </Field.Label>
+          <Field.Input
+            type="email"
+            name="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+            }}
+            onBlur={() => {
+              setTouched(true);
+            }}
+          />
+          <Field.HelperText>We only use it to send release notes.</Field.HelperText>
+          <Field.ErrorText>Enter a valid email address.</Field.ErrorText>
+        </Field.Root>
+        <Field.Root disabled={status === 'submitting'}>
+          <Field.Label>Message</Field.Label>
+          <Field.Textarea name="message" autoresize />
+        </Field.Root>
+        <Button type="submit" variant="primary" loading={status === 'submitting'}>
+          Subscribe
+        </Button>
+      </form>
+    </Flex>
   );
 }

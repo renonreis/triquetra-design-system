@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@renonreis/triquetra';
+import { Button, Flex } from '@renonreis/triquetra';
 import { useSyncExternalStore } from 'react';
 import { MODE_STORAGE_KEY, type Mode, modes } from './mode';
 
@@ -38,7 +38,7 @@ export function ModeSwitcher() {
   const current = useSyncExternalStore(subscribe, readMode, () => 'system' as const);
 
   return (
-    <div role="group" aria-label="Color mode" className="flex gap-1">
+    <Flex role="group" aria-label="Color mode" gap="1">
       {modes.map((mode) => (
         <Button
           key={mode}
@@ -52,6 +52,6 @@ export function ModeSwitcher() {
           {labels[mode]}
         </Button>
       ))}
-    </div>
+    </Flex>
   );
 }

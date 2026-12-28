@@ -15,10 +15,12 @@ export const tv = createTV({
         radius: ['control', 'surface', 'overlay', 'button', 'checkbox'],
         ease: ['standard', 'emphasized'],
         'font-weight': ['regular'],
+        container: ['page'],
       },
       classGroups: {
         h: [{ h: ['button-sm', 'button-md', 'button-lg'] }],
         'border-w': [{ border: ['focus'] }],
+        'grid-cols': [{ 'grid-cols': ['2-1', '5-4'] }],
         duration: [{ duration: ['fast', 'normal', 'slow'] }],
         z: [{ z: ['overlay'] }],
       },

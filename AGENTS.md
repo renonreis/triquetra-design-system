@@ -124,6 +124,7 @@ packages/
         <name>.test.tsx           # behavior + axe tests
         index.ts
       tv.ts                       # `tv()` that knows the names of our tokens
+      responsive.ts               # one value per width: picks the classes from the table of a prop
       styles/
         generated/                # tokens.css, theme.css (Tailwind @theme), tokens.json, fonts.css + fonts/. NEVER edit by hand
         index.css                 # Tailwind entry: imports generated tokens + theme
@@ -140,6 +141,7 @@ apps/
     tests/preferences/            # Playwright check of every story in high contrast
     tests/tokens/                 # Playwright check of brand, theme and mode, with two of each
     tests/visual/                 # Playwright specs + committed snapshots
+    tests/widths/                 # Playwright check of the layout components at each width, with no image
     scripts/visual-docker.sh
   sample/                         # Next.js App Router app consuming the package (private)
     src/app/                      # Server Component page + 'use client' islands
@@ -292,6 +294,8 @@ A component is **ready** when it has that section, tests of its behavior, tests 
 - All styling goes through `tv()` in `<name>.variants.ts`. Use **semantic token utilities only**: no hex values, no arbitrary values (`bg-[#…]`, `p-[13px]`), no primitive palette classes, no number in `duration-`, `delay-`, `z-` or `outline-`. `scripts/class-rules.test.ts` fails on those and on a class that generates no CSS, such as a token name with a typo.
 - A utility with the name of a component, such as `rounded-button` or `h-button-lg`, is for that component only: `scripts/class-rules.test.ts` fails when another one uses it, and `tokens/utilities.test.ts` when its own component doesn't. In the default theme a mix-up looks right, so no image shows it.
 - Import `tv` from `src/tv.ts`, never from `tailwind-variants` (ESLint fails): only ours knows the names of the tokens, so a class of the app replaces the one of the component. `tokens/utilities.test.ts` fails when a new token is missing there.
+- **Layout:** `Flex`, `Grid`, `Container` and `Box` put things in place ([spec 0014](docs/specs/0014-layout-components/index.md)). In `apps/sample` and in new stories, use them and not loose classes such as `flex gap-4`: people copy those examples, and an app without Tailwind doesn't have the classes. The parts inside a component keep their classes in `tv()`.
+- **A value per width** (`columns={{ initial: '1', lg: '2' }}`): the prop has a table in `<name>.variants.ts`, with one whole class for each value at each width. Never build a class from parts (`` `${width}:gap-4` ``), because Tailwind doesn't find it, and never write a `style`, which a strict Content Security Policy ignores in the HTML of the server. A new value, or a new step of `space.*`, goes into the tables, and `src/responsive.test.tsx` checks each one by its rule: a class in the wrong place exists too, so `class-rules.test.ts` passes.
 - **Motion:** a change of color is `duration-fast`, what turns or slides is `duration-normal`, a large surface is `duration-slow`. Don't write `motion-reduce:` or `motion-safe:`: with reduced motion, the tokens are already zero.
 - **High contrast** (forced colors): the browser replaces the colors and drops the shadows. A shape that only a background or a shadow draws needs `forced-colors:border`, and a state needs more than a color, such as a thicker border. A disabled text needs only `text-fg-disabled`, which takes the gray of the system. `apps/storybook/tests/preferences` opens every story that way and fails when a shape is gone. It can't guess the states: add a new one to its list.
 - **Never use `dark:` in components.** Modes switch through tokens, not through class variants.
@@ -315,7 +319,7 @@ A component is **ready** when it has that section, tests of its behavior, tests 
   - `*.test.tsx`: behavior with Testing Library (query by role and accessible name, not by test-id or class) plus `expect(await axe(container)).toHaveNoViolations()` for every meaningful state.
   - `*.stories.tsx`: one story per variant and state (default, hover via `pseudo`, disabled, invalid, loading…), rendered in **light and dark** modes. Stories are run as tests and checked with the a11y addon in `error` mode.
   - The docs page shows the code of each story, and people and agents copy it. Share markup between stories with a plain function (`render: example`, `{example(args)}`), never with a component: the code would show only its name. `apps/storybook/.storybook/story-code.ts` writes that code, and `tests/docs` fails when an example has a syntax error or a component the package does not export.
-  - Visual snapshots: Playwright screenshots the stories tagged `visual`.
+  - Visual snapshots: Playwright screenshots the stories tagged `visual`, on a screen 1024 px wide. What changes with the width goes in `apps/storybook/tests/widths`, which measures it on both sides of each breakpoint.
 - Visual snapshots are OS- and architecture-sensitive. Generate and update them **only in the Playwright Docker image** (`linux/amd64`, the same as CI):
   - `pnpm test:visual:docker` compares against the committed baselines in `apps/storybook/tests/visual/__screenshots__/`.
   - `pnpm test:visual:update` rewrites them. Review every changed PNG before committing.
@@ -324,6 +328,7 @@ A component is **ready** when it has that section, tests of its behavior, tests 
   - Never commit snapshots generated on macOS. Docker (OrbStack) must be running.
   - When you bump `@playwright/test`, also bump the image tag in `.github/workflows/ci.yml`.
 - Run one test file: `pnpm --filter @renonreis/triquetra exec vitest run src/components/button`.
+- Run one Playwright folder, in `apps/storybook`: `pnpm exec playwright test tests/widths`. Keep the `tests/`: the filter reads the whole path, so in a folder named `feat-layout`, `layout` alone runs every test, and the ones in `tests/visual` write macOS images.
 - Add or update tests for any change in behavior, even if nobody asked.
 
 ## PR and commit instructions

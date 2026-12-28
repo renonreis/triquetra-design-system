@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Dialog } from '@renonreis/triquetra';
+import { Button, Card, Dialog, Flex } from '@renonreis/triquetra';
 import { useState } from 'react';
 
 export function DangerZoneCard() {
@@ -24,7 +24,7 @@ function DeleteDialog() {
   const [deleted, setDeleted] = useState(false);
 
   return (
-    <div className="flex flex-wrap items-center gap-4">
+    <Flex wrap="wrap" align="center" gap="4">
       <Dialog.Root
         open={open}
         onOpenChange={(details) => {
@@ -66,6 +66,6 @@ function DeleteDialog() {
           Workspace deleted (not really, this is a sample).
         </p>
       )}
-    </div>
+    </Flex>
   );
 }

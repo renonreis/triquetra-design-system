@@ -47,7 +47,7 @@ describe('Paper payload (spec 0001)', { timeout: BUILD_TIMEOUT }, () => {
         .filter((p) => p[0] === 'color')
         .map((p) => `${css(p)}-dark`),
     ];
-    expect(payload).toHaveLength(260);
+    expect(payload).toHaveLength(261);
     expect(new Set(payload.map((t) => t.name)).size).toBe(payload.length);
     expect(payload.map((t) => t.name).toSorted()).toEqual(expected.toSorted());
   });

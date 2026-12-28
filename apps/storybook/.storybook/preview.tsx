@@ -29,6 +29,20 @@ const checkRepeatedIds: Preview['afterEach'] = ({ viewMode }) => {
   if (repeated.size > 0) throw new Error(`Repeated id in the page: ${[...repeated].join(', ')}`);
 };
 
+/**
+ * For a prop that takes a list of values, the table of props would say only `union`. This writes the
+ * values, which the control has.
+ */
+const nameValues: NonNullable<Preview['argTypesEnhancers']>[number] = ({ argTypes }) =>
+  Object.fromEntries(
+    Object.entries(argTypes).map(([name, argType]) => {
+      const { options, table } = argType;
+      if (!options || !table?.type) return [name, argType];
+      const summary = options.map((value) => `'${String(value)}'`).join(' | ');
+      return [name, { ...argType, table: { ...table, type: { summary } } }];
+    }),
+  );
+
 const preview: Preview = {
   globalTypes: {
     brand: {
@@ -59,6 +73,7 @@ const preview: Preview = {
     mode: import.meta.env.STORYBOOK_TEST_MODE ?? 'light',
   },
   decorators: [withTokens],
+  argTypesEnhancers: [nameValues],
   afterEach: checkRepeatedIds,
   parameters: {
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },

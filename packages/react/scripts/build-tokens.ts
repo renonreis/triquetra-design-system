@@ -377,6 +377,9 @@ function tailwindTheme(tokens: TransformedToken[]): string {
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 96rem;
+  /* Two columns by their share, for Grid. From 0, so what is inside never makes one wider. */
+  --grid-template-columns-2-1: minmax(0, 2fr) minmax(0, 1fr);
+  --grid-template-columns-5-4: minmax(0, 5fr) minmax(0, 4fr);
   --animate-spin: spin 1s linear infinite;
   @keyframes spin {
     to {
