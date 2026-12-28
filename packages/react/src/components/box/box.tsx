@@ -20,9 +20,9 @@ type LayoutElement =
 
 export interface BoxProps extends HTMLArkProps<'div'> {
   /**
-   * The HTML element. In a template that passes the children as HTML, such as `.astro`, use it and
-   * not `asChild`, which needs a React element to give its classes to: without one, they are lost
-   * with no warning.
+   * The HTML element, a `div` by default. In a template that passes the children as HTML, such as
+   * `.astro`, use it and not `asChild`, which needs a React element to give its classes to: without
+   * one, they are lost with no warning.
    */
   as?: LayoutElement;
   /** In a `Flex`, takes the space the others leave. A long text inside wraps or truncates. */
@@ -73,7 +73,7 @@ export interface BoxProps extends HTMLArkProps<'div'> {
  */
 export const Box = forwardRef<HTMLElement, BoxProps>(function Box(
   {
-    as = 'div',
+    as,
     // Safari announces a list with no bullets only when it has the role.
     role = as === 'ul' || as === 'ol' ? 'list' : undefined,
     grow,
@@ -85,7 +85,9 @@ export const Box = forwardRef<HTMLElement, BoxProps>(function Box(
   },
   ref,
 ) {
-  const Tag = ark[as] as typeof ark.div;
+  // A template with no type checking passes an empty value for data that is missing. React would write
+  // `<null>`, or stop the page with an empty text.
+  const Tag = ark[as || 'div'] as typeof ark.div;
   const classes = styles.boxVariants({
     grow,
     hideBelow,
