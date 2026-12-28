@@ -83,8 +83,8 @@ function merge(tree: TokenTree, changes: TokenTree): TokenTree {
  *   not. The CSS writes each of these cases in a different block.
  * - `campaign` changes a duration. Without it, tests would pass on a build where a theme takes back
  *   the time that reduced motion removes.
- * - `campaign` gives `Button` corners of its own, different from `radius.control`. With one value for
- *   both, tests would pass on a `Button` that still follows the other controls.
+ * - `campaign` gives `Button` and `Checkbox` corners of their own, different from `radius.control`.
+ *   With one value for all, tests would pass on a `Button` that still follows the other controls.
  */
 export function buildMatrix() {
   const { status, stderr, css, values } = buildCopy((tokens) => {

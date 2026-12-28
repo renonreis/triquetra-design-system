@@ -12,7 +12,7 @@ export const tv = createTV({
   twMerge: extendTailwindMerge({
     extend: {
       theme: {
-        radius: ['control', 'surface', 'overlay', 'button'],
+        radius: ['control', 'surface', 'overlay', 'button', 'checkbox'],
         ease: ['standard', 'emphasized'],
         'font-weight': ['regular'],
       },

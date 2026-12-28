@@ -159,7 +159,7 @@ Hierarchy: **Brand → Theme → Mode (light/dark)**.
 3. **Semantic** (`tokens/themes/<theme>/`): intent-based, such as `color.bg.surface`, `color.fg.muted`, `color.border.focus`, `color.action.primary.bg`, `radius.control` and `shadow.md`. Semantic tokens reference brand roles, so they are emitted as `var(--tq-brand-…)` and work with any brand. `base` holds mode-agnostic tokens. `light` and `dark` hold colors and shadows.
 4. **Component** (`component.<name>` in `base`, sparing): the shape of one component, by the name of its folder, such as `component.button.radius`. It holds only `radius`, an alias to `radius.*` or `primitive.radius.*`; colors stay semantic. The `default` theme points it at the shared token, so a theme that changes only `radius.control` still changes `Button`. Add one only when a theme has to change one component and not the others.
 
-For pill buttons, a theme changes `component.button.radius`. Never point `radius.control` at `full`: a Checkbox becomes a circle, like a Radio, and the border of a Textarea cuts its text.
+For pill buttons, a theme changes `component.button.radius`. Never point `radius.control` at `full`: a Checkbox becomes a circle, like a Radio, and the border of a Textarea cuts its text. With 8 px or more there, the small Checkbox (16 px) is already a circle, so the theme also changes `component.checkbox.radius`.
 
 Themes: `default` is complete and mandatory. Another theme (for example `black-friday`) contains **only overrides** on top of `default`. If it overrides a token in one mode, it must also override it in the other.
 

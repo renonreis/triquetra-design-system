@@ -117,7 +117,7 @@ test('in high contrast, a disabled text is gray in all of them', async ({ page }
 for (const [story, element, token] of [
   ['components-button--sizes', 'button', 'component.button.radius'],
   ['components-input--sizes', 'input', 'radius.control'],
-  ['components-checkbox--sizes', '[data-part="control"]', 'radius.control'],
+  ['components-checkbox--sizes', '[data-part="control"]', 'component.checkbox.radius'],
 ] as const) {
   test(`${story} takes its corners from ${token}`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${story}&viewMode=story`);

@@ -204,6 +204,13 @@
         "$value": "{radius.control}",
         "$description": "Corners of Button."
       }
+    },
+    "checkbox": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control}",
+        "$description": "Corners of Checkbox."
+      }
     }
   }
 }

@@ -8,7 +8,7 @@ export const checkboxVariants = tv({
     ],
     control: [
       'inline-flex shrink-0 items-center justify-center',
-      'rounded-control border border-border-strong bg-bg-surface text-action-primary-fg',
+      'rounded-checkbox border border-border-strong bg-bg-surface text-action-primary-fg',
       'transition-colors duration-fast',
       'data-hover:border-fg-muted',
       'data-focus-visible:focus-ring',
