@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import * as triquetra from '../../../packages/react/src/index.js';
 import { Icon, ICON_PATHS } from '../../../packages/react/src/icons/icons.js';
+import { widths } from '../../../packages/react/src/responsive.js';
 
 const isComponent = (value: object) => typeof value === 'function' || '$$typeof' in value;
 
@@ -71,6 +72,20 @@ export const storyCode = {
   functionValue: () => '() => {}',
 };
 
+/** A value per width in the code of an example: `{{ initial: '1', lg: '3', sm: '2' }}`. */
+const PER_WIDTH = new RegExp(`\\{\\{\\s*((?:(?:${widths.join('|')}): '[^']*',?\\s*)+)\\}\\}`, 'g');
+
+/**
+ * Storybook writes the keys of an object in alphabetical order, one per line. This writes the widths
+ * of a value on one line, from the narrowest up.
+ */
+const sortWidths = (code: string) =>
+  code.replace(PER_WIDTH, (_, text: string) => {
+    const values = text.trim().split(/,\s*/);
+    const sorted = widths.flatMap((width) => values.filter((one) => one.startsWith(`${width}:`)));
+    return `{{ ${sorted.join(', ')} }}`;
+  });
+
 /** Completes the code (`parameters.docs.source.transform`). */
 export const completeCode = (code: string) => {
   // An example with state (`type: 'code'`) comes as the whole story. Only its component matters.
@@ -80,10 +95,11 @@ export const completeCode = (code: string) => {
       .replace(/(,\n {2}play: [\s\S]*)?\n\}$/, '')
       .replace(/^ {2}/gm, '');
   }
+  const sorted = sortWidths(code);
   for (const [text, collection] of collections) {
     const prop = `collection={${text}}`;
-    if (!code.includes(prop)) continue;
-    return `${collectionCode(collection)}\n\n${code.replaceAll(prop, 'collection={collection}')}`;
+    if (!sorted.includes(prop)) continue;
+    return `${collectionCode(collection)}\n\n${sorted.replaceAll(prop, 'collection={collection}')}`;
   }
-  return code;
+  return sorted;
 };

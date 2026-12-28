@@ -216,15 +216,18 @@ for (const size of ['lg', 'sm'] as const) {
   });
 }
 
-const text = createElement('p', { key: 'text' }, 'A long text. '.repeat(50));
+const text = (content: string) => createElement('p', { key: 'text' }, content);
+const LONG = 'A long text. '.repeat(50);
 
 test('Grid: a long text does not make a column wider, or the page', async ({ page }) => {
+  // Inside another element, as in a card. A text that is itself the item never makes it wider.
+  const item = createElement(Box, null, text(LONG));
   await open(
     page,
-    createElement(Grid, null, text),
-    createElement(Grid, { columns: '2' }, text, text),
-    createElement(Grid, { columns: '2fr 1fr' }, text, text),
-    createElement(Grid, { columns: '5fr 4fr' }, text, text),
+    createElement(Grid, null, item),
+    createElement(Grid, { columns: '2' }, item, item),
+    createElement(Grid, { columns: '2fr 1fr' }, item, item),
+    createElement(Grid, { columns: '5fr 4fr' }, item, item),
   );
   await resize(page, 360);
   expect(await places(page, 'p')).toEqual([
@@ -242,12 +245,13 @@ test('Box: grow takes the space the others leave, and a long text does not push 
   page,
 }) => {
   const other = createElement('canvas', { key: 'other', width: 100, height: 40 });
-  await open(
-    page,
-    createElement(Flex, { gap: '4' }, createElement(Box, { grow: true }, text), other),
-  );
+  const row = (content: string) =>
+    createElement(Flex, { gap: '4' }, createElement(Box, { grow: true }, text(content)), other);
+  await open(page, row('Short'), row(LONG));
   await resize(page, 360);
   expect(await places(page, 'p, canvas')).toEqual([
+    [0, 244],
+    [260, 100],
     [0, 244],
     [260, 100],
   ]);

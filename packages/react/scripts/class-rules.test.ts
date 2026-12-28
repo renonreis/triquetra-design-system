@@ -18,7 +18,9 @@ describe('classes of the components', () => {
     }
   });
 
-  it('use only utilities of semantic tokens that exist', () => {
+  // Tailwind compiles them one at a time, each time with all the ones before. Alone it takes a second or
+  // two, and on a busy machine it may pass the 5 seconds a test has.
+  it('use only utilities of semantic tokens that exist', { timeout: 30_000 }, () => {
     const problems = files.flatMap((file) =>
       usedClasses(file, readFileSync(file, 'utf8')).flatMap(({ name, line }) => {
         const problem = classProblem(name, basename(dirname(file)));
