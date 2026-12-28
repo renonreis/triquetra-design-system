@@ -18,8 +18,9 @@ const tagged = (tag: string) => stories.filter(({ tags }) => tags?.includes(tag)
 
 /**
  * What each image shows. The default brand has one of every story with the tag `visual`, in both
- * modes. Another brand has only the stories with `visual-brand`, which together read every token it
- * changes, and only in the modes someone designed: `aesquina` was made for the dark one.
+ * modes. Another brand has only the stories with `visual-brand`. Together they read every token it
+ * changes that some story of a component reads. The modes are the ones someone designed: `aesquina`
+ * was made for the dark one.
  */
 const looks = [
   { tag: 'visual', brand: 'triquetra', theme: 'default', mode: 'light', font: 'Geist' },
