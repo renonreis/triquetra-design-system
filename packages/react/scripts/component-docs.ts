@@ -65,7 +65,7 @@ export function componentDocs(file: string, source = readFileSync(file, 'utf8'))
 }
 
 /** Splits a text into its lead (under `''`) and its `##` sections. */
-const sectionsOf = (text: string) =>
+export const sectionsOf = (text: string) =>
   new Map(
     `\n${text}`.split(/\n## /).map((section, index) => {
       if (index === 0) return ['', section.trim()] as const;
@@ -74,7 +74,8 @@ const sectionsOf = (text: string) =>
     }),
   );
 
-const mentions = (text: string, names: string[]) =>
+/** The names that a text cites in code marks. */
+export const mentions = (text: string, names: string[]) =>
   names.filter((name) => new RegExp(`\`${name}\\b`).test(text));
 
 /** What is missing from the text of a component. `names` are all the components. */

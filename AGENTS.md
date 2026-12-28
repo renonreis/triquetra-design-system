@@ -37,7 +37,7 @@ Triquetra is a React design system: design tokens, accessible components, and th
 ## Workflow
 
 - Scope: `docs/scope/scope.md`. Specs: `docs/specs/NNNN-title.md`. Read both before building a feature.
-- A feature with a real decision gets a spec first, confirmed by the maintainer. A feature you already know how to build can skip it.
+- A feature with a real decision gets a spec first, confirmed by the maintainer. A feature you already know how to build can skip it, but a new component can't (_When to add a component_).
 - A feature is `done` when its spec's acceptance criteria are checked (the spec's `verify.md`), its tests cover the durable ones and CI is green.
 
 ## Git
@@ -112,6 +112,7 @@ packages/
     scripts/tokens-diff.ts        # CLI: the report of token-changes.ts, which CI comments on the PR
     scripts/class-rules.ts        # rules for the classes of a component; its test checks every component
     scripts/component-docs.ts     # reads the comments of the components, and the rules they follow
+    scripts/component-status.ts   # counts what each component has; its test fails when one is not ready
     scripts/paper-tokens.ts       # Paper payload and diff (pure); paper-tokens-diff.ts is the CLI
     scripts/test-build.ts         # the token build on a copy: with a second brand and theme, or of another commit
     scripts/build-fonts.ts        # copies Geist Sans (@fontsource-variable/geist) and writes fonts.css
@@ -134,6 +135,7 @@ apps/
     src/brand/                    # brand guide and logo stories
     src/foundations/              # token documentation stories
     src/introduction.mdx
+    src/component-status.mdx      # what each component has, counted at each build
     tests/docs/                   # Playwright checks on the built docs pages
     tests/preferences/            # Playwright check of every story in high contrast
     tests/tokens/                 # Playwright check of brand, theme and mode, with two of each
@@ -267,6 +269,19 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 - The code is the source and Storybook is the documentation. Don't read a component's props, values or states from Paper.
 - No component sync at a release, no new definitions, no updates to the [registry](docs/specs/0012-paper-components/registry.md) or to the saved exports.
 - Only the maintainer reopens this, for a component they want to design with in Paper. The component rules of spec 0012 then apply to that component alone.
+
+## When to add a component
+
+The catalog grows by need. Before a new component, answer these four questions, in order:
+
+1. **Is it a variation of one we have?** Then add a variant, a size, a tone or a part to it.
+2. **Is it a difference of brand or theme?** Then change a token, such as `component.button.radius`.
+3. **Can the ones we have compose it?** Then it is a recipe. It lives in the product that needs it, as `danger-zone-card.tsx` does in `apps/sample`, and becomes a component when a second product needs it too. Note it in _Deferred_ (`docs/scope/scope.md`), so the second one finds it.
+4. **Which product needs it, and in which screen?** With no answer, it waits in _Deferred_. This repository is public: describe a private product, don't name it.
+
+When the first three are "no", or a second product needs the recipe, and the fourth has an answer, write its spec. It opens with `## Why a component`: the name in code marks, then the four answers as a numbered list.
+
+A component is **ready** when it has that section, tests of its behavior, tests with axe, stories, images and the text that says when to use it. `scripts/component-status.test.ts` fails while something is missing, and the page "Component status" of Storybook says what.
 
 ## Component conventions
 
