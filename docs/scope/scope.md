@@ -11,31 +11,32 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 
 ## At a glance
 
-| #   | Feature                                                         | Phase    | Status   |
-| --- | --------------------------------------------------------------- | -------- | -------- |
-| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing |
-| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing |
-| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing |
-| D   | Storybook docs and PR previews                                  | Existing | existing |
-| E   | Next.js sample app                                              | Existing | existing |
-| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing |
-| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing |
-| H   | AI review gate (Pullfrog)                                       | Existing | existing |
-| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done     |
-| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done     |
-| 3   | Next components                                                 | Slice 2  | done     |
-| 4   | Textarea                                                        | Slice 2  | done     |
-| 5   | Radio Group                                                     | Slice 2  | done     |
-| 6   | Badge                                                           | Slice 2  | done     |
-| 7   | Alert                                                           | Slice 2  | done     |
-| 8   | Tooltip                                                         | Slice 2  | done     |
-| 9   | Popover                                                         | Slice 3  | done     |
-| 10  | Menu                                                            | Slice 3  | done     |
-| 11  | Brand palette (Estudo C)                                        | Slice 4  | done     |
-| 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | done     |
-| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done     |
-| 14  | Paper components: catalog rollout and retirement                | Slice 6  | dropped  |
-| 15  | Notice and highlight roles (tokens, Badge, Alert)               | Slice 7  | done     |
+| #   | Feature                                                         | Phase    | Status      |
+| --- | --------------------------------------------------------------- | -------- | ----------- |
+| A   | Token pipeline (Brand × Theme × Mode)                           | Existing | existing    |
+| B   | Base components (Button, Input, Card, Field, Dialog)            | Existing | existing    |
+| C   | Form and navigation components (Checkbox, Switch, Select, Tabs) | Existing | existing    |
+| D   | Storybook docs and PR previews                                  | Existing | existing    |
+| E   | Next.js sample app                                              | Existing | existing    |
+| F   | Quality gates (CI, a11y, contrast, visual, packed tarball)      | Existing | existing    |
+| G   | Release pipeline (Changesets, GitHub Packages)                  | Existing | existing    |
+| H   | AI review gate (Pullfrog)                                       | Existing | existing    |
+| 1   | UI foundation: token contract and Paper parity                  | Slice 1  | done        |
+| 2   | Paper artboards for Checkbox, Switch, Select, Tabs              | Slice 1  | done        |
+| 3   | Next components                                                 | Slice 2  | done        |
+| 4   | Textarea                                                        | Slice 2  | done        |
+| 5   | Radio Group                                                     | Slice 2  | done        |
+| 6   | Badge                                                           | Slice 2  | done        |
+| 7   | Alert                                                           | Slice 2  | done        |
+| 8   | Tooltip                                                         | Slice 2  | done        |
+| 9   | Popover                                                         | Slice 3  | done        |
+| 10  | Menu                                                            | Slice 3  | done        |
+| 11  | Brand palette (Estudo C)                                        | Slice 4  | done        |
+| 12  | Icons (Remix Icon) and status emphasis                          | Slice 5  | done        |
+| 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done        |
+| 14  | Paper components: catalog rollout and retirement                | Slice 6  | dropped     |
+| 15  | Notice and highlight roles (tokens, Badge, Alert)               | Slice 7  | done        |
+| 16  | Toast                                                           | Slice 8  | in-progress |
 
 ## Already built
 
@@ -306,6 +307,20 @@ Add the two roles spec 0010 had left for later: `notice` (orange) for announceme
 
 Spec [0010](../specs/0010-brand-palette/index.md) · code in `packages/react/tokens/` and the Badge and Alert folders
 
+## Slice 8: Messages over the page
+
+### 16. Toast · in-progress
+
+A short message over the page, called from any code, on Ark's Toast: success, failure or information, with one optional action. A product needs it to confirm that a link was copied, on six screens of its public site.
+**Done when:** an app shows each type from outside React, a failure and a toast with an action stay until someone acts on them, no toast takes the focus, it works at 320 px in light and dark with axe passing, the visual baselines from CI are approved and a `minor` changeset is in.
+
+- [x] Design it (spec)
+- [x] Build it
+- [ ] Verify it: the images from CI wait for approval
+- [x] Test it
+
+Spec [0014](../specs/0014-toast/index.md) · code in `packages/react/src/components/toast/`
+
 ## Deferred
 
 Out of scope for the current build pass, kept so the plan stays honest. A component here waits for a product that needs it, and a recipe for a second one (_When to add a component_ in `AGENTS.md`).
@@ -315,6 +330,7 @@ Out of scope for the current build pass, kept so the plan stays honest. A compon
 - **Fieldset component** (from spec 0004): Fieldset on Ark Fieldset for `Checkbox.Group` and `RadioGroup` (legend, helper, error, required marker) · needs a decision
 - **Interactive or removable tag** (from spec 0005): its own component with a focus ring and a remove button · needs a decision
 - **Dismissible alert** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern · needs a decision
+- **Toast follow ups** (from spec 0014): close or change a toast from code, a toast that follows a promise, a `warning` type, and reaching a toast with the keyboard while a `Dialog` is open · needs a decision
 - **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with the `motion.*` tokens, and a z index scale when two overlay layers conflict (today the layer is one token, `z-index.overlay`) · needs a decision
 - **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger; shortcut text (the trigger chevron and item icons move to feature 12, and the destructive item tone is done) · needs a decision
 - **Right-to-left languages**: with only `dir="rtl"` on `<html>`, the disc of a checked `Switch` leaves its track, because Ark writes `dir="ltr"` on each component unless the app uses its `LocaleProvider`. The other components were not checked · needs a decision

@@ -193,7 +193,7 @@ Rules:
 - Runtime selection uses `data-brand`, `data-theme` and `data-mode="light|dark"`, usually all on `<html>`. With no attribute set, the defaults are the default brand, the default theme and `prefers-color-scheme`. A part of the page can switch too:
   - `data-mode` alone switches its mode.
   - To switch its brand or theme, set the three attributes on the same element, and on every element inside it that sets any of them.
-  - Dialog, Menu, Popover, Select and Tooltip open in `body`, so they follow `<html>`, not the part that opens them.
+  - Dialog, Menu, Popover, Select, Toast and Tooltip open in `body`, so they follow `<html>`, not the part that opens them.
 - Tailwind utilities map 1:1 to semantic tokens (`packages/react/src/styles/generated/theme.css`). The default Tailwind theme is disabled (`--*: initial`), so palette classes such as `bg-blue-500` don't exist:
 
   | Token                     | Utility                |
@@ -302,6 +302,7 @@ A component is **ready** when it has that section, tests of its behavior, tests 
 - The comment of a part goes on its key in the exported object (`export const Card = { /** … */ Root }`), never on the inner `const`, which TypeScript leaves out of the types. `scripts/component-docs.test.ts` fails without these texts, and `pnpm test:package` checks them in the tarball.
 - Visible focus is mandatory: `focus-visible:focus-ring`. Where the ring has to touch the element, add `focus-visible:outline-offset-0` or `focus-visible:-outline-offset-2`.
 - Overlays (tooltip, popover, menu, select, dialog) follow the _Overlay pattern_ of [spec 0007](docs/specs/0007-tooltip/index.md): `Content` owns `Portal` → `Positioner` → content; `Root` defaults `lazyMount` and `unmountOnExit` to `true`; default positioning merges under the caller's (`{ ...defaults, ...positioning }`); every positioner uses `z-overlay`; visual stories open with the controlled `open` prop and wait for `data-placement` before the screenshot.
+- `Toast` is the exception ([spec 0014](docs/specs/0014-toast/index.md)): the app renders `Toast.Toaster` once and any code calls the store of `createToaster`. It keeps Ark's `z-index`, above every overlay, because it is in `body` before the dialog that opens later. A failure never leaves by itself and no toast takes the focus.
 - Names: files `kebab-case`, components `PascalCase`, variants `camelCase`. Named exports only, no default exports (except Storybook meta).
 - Every public export goes through `packages/react/src/index.ts`. Adding a public export is a `minor` changeset. Removing or renaming one is a `major` changeset.
 

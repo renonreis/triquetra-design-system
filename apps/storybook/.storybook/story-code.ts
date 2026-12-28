@@ -6,7 +6,8 @@ const isComponent = (value: object) => typeof value === 'function' || '$$typeof'
 
 /** The name each public component has in the code of an app: `Button`, `Card.Root`… */
 const names = new Map<unknown, string>();
-const exported = Object.entries(triquetra).filter(([name]) => /^[A-Z]/.test(name));
+// `<object>`: without it, TypeScript compares the types of every export, and `pnpm lint` runs out of memory.
+const exported = Object.entries<object>(triquetra).filter(([name]) => /^[A-Z]/.test(name));
 for (const [name, value] of exported) if (isComponent(value)) names.set(value, name);
 for (const [name, value] of exported) {
   if (isComponent(value)) continue;
