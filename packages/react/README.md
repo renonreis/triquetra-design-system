@@ -114,7 +114,7 @@ A text with no component keeps the font, the color and the lines that `styles.cs
 
 ### Next.js (App Router) and React Server Components
 
-The bundle is a client module (`'use client'`), so you can import components from Server Components. Simple components such as `Button` render there directly. Compound components (`Card.Root`, `Dialog.Content`…) can't be accessed with a dot from a Server Component, so use them inside your own `'use client'` component:
+Each component is a client module (`'use client'`), so you can import it from a Server Component. Simple components such as `Button` render there directly. Compound components (`Card.Root`, `Dialog.Content`…) can't be accessed with a dot from a Server Component, so use them inside your own `'use client'` component:
 
 ```tsx
 'use client';
