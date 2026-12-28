@@ -190,6 +190,12 @@
             "value": 40,
             "unit": "rem"
           }
+        },
+        "page": {
+          "$value": {
+            "value": 90,
+            "unit": "rem"
+          }
         }
       }
     },

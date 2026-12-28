@@ -141,3 +141,20 @@ for (const { id, title } of pages.filter(({ title }) => title.startsWith('Compon
     }
   });
 }
+
+test('the table of props names the values of a prop', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-grid--docs&viewMode=docs');
+  const columns = page.locator('.docblock-argstable tr', { hasText: /^columns/ });
+  await expect(columns.getByText("'2fr 1fr'", { exact: true })).toBeVisible();
+});
+
+test('an example has the widths of a value from the narrowest up', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-grid--docs&viewMode=docs');
+  const example = page.locator('#anchor--components-grid--default');
+  await expect(example).toBeVisible();
+  await storiesSettled(page);
+  await example.locator('.docblock-code-toggle').click({ force: true });
+  await expect(example.locator('pre').last()).toContainText(
+    "columns={{ initial: '1', sm: '2', lg: '3' }}",
+  );
+});

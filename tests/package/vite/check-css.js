@@ -11,6 +11,9 @@ const expected = [
   '--tq-color-bg-canvas',
   '.bg-action-secondary-bg',
   '.rounded-control',
+  // A layout component, at one width. Tailwind has neither of these names without our theme.
+  '.lg\\:grid-cols-2-1',
+  '.max-w-page',
   'font-family:Geist',
 ];
 const missing = expected.filter((needle) => !css.includes(needle));

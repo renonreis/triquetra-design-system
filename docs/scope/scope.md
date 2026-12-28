@@ -36,6 +36,7 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 | 13  | Paper components linked to code: pilot (Badge, Button)          | Slice 6  | done     |
 | 14  | Paper components: catalog rollout and retirement                | Slice 6  | dropped  |
 | 15  | Notice and highlight roles (tokens, Badge, Alert)               | Slice 7  | done     |
+| 16  | Layout components (Flex, Grid, Container, Box)                  | Slice 8  | done     |
 
 ## Already built
 
@@ -306,6 +307,20 @@ Add the two roles spec 0010 had left for later: `notice` (orange) for announceme
 
 Spec [0010](../specs/0010-brand-palette/index.md) · code in `packages/react/tokens/` and the Badge and Alert folders
 
+## Slice 8: Layout
+
+### 16. Layout components · done
+
+Put the other components in place: `Flex` for a row or a column, `Grid` for columns, `Container` for the width of a page and `Box` for one block inside the others. Almost every value may change with the width of the screen. They only write classes, so they work on a page that comes from the server under a strict Content Security Policy, and in an app without Tailwind. The first product that needs them is a public site rendered on the server.
+**Done when:** the four components work at every width in a browser, no `style` reaches the HTML of the server, `apps/sample` is laid out only with them, the visual baselines are reviewed and a `minor` changeset is in. Paper gets the new token, the width of a page, at the release, through the token sync.
+
+- [x] Design it (spec): the maintainer confirmed the proposal and its API on 2026-12-28
+- [x] Build it
+- [x] Verify it ([verify.md](../specs/0014-layout-components/verify.md))
+- [x] Test it
+
+Spec [0014](../specs/0014-layout-components/index.md) · code in `packages/react/src/responsive.ts` and the Flex, Grid, Container and Box folders
+
 ## Deferred
 
 Out of scope for the current build pass, kept so the plan stays honest. A component here waits for a product that needs it, and a recipe for a second one (_When to add a component_ in `AGENTS.md`).
@@ -317,6 +332,8 @@ Out of scope for the current build pass, kept so the plan stays honest. A compon
 - **Dismissible alert** (from spec 0006): `Alert.CloseTrigger` with an `onDismiss` pattern · needs a decision
 - **Overlay follow ups** (from spec 0007): `Tooltip.Arrow` once an arrow size token exists, enter and exit motion for every overlay with the `motion.*` tokens, and a z index scale when two overlay layers conflict (today the layer is one token, `z-index.overlay`) · needs a decision
 - **Menu follow ups** (from spec 0009): checkbox and radio items, submenus and the context menu trigger; shortcut text (the trigger chevron and item icons move to feature 12, and the destructive item tone is done) · needs a decision
+- **Text and Heading** (from spec 0014): the next thing that the screens of the first product write by hand · needs a decision
+- **Ready-made blocks** (from spec 0014): a form, a list with filters and the header of a page. They are recipes made of our components, so they stay in the product until a second one needs them
 - **Right-to-left languages**: with only `dir="rtl"` on `<html>`, the disc of a checked `Switch` leaves its track, because Ark writes `dir="ltr"` on each component unless the app uses its `LocaleProvider`. The other components were not checked · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 

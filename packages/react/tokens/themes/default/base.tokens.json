@@ -179,7 +179,11 @@
       "xl": {
         "$value": "{primitive.size.container.xl}"
       },
-      "$description": "Max widths for containers. Tailwind: max-w-{xs..xl}."
+      "page": {
+        "$value": "{primitive.size.container.page}",
+        "$description": "A whole page, with the space at its sides."
+      },
+      "$description": "Max widths for containers. Tailwind: max-w-{xs..xl} and max-w-page."
     }
   },
   "border-width": {
