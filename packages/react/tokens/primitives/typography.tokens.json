@@ -7,6 +7,10 @@
           "$value": ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
           "$description": "Geist Sans (variable, SIL OFL 1.1). Shipped by the package in fonts.css."
         },
+        "archivo": {
+          "$value": ["Archivo", "ui-sans-serif", "system-ui", "sans-serif"],
+          "$description": "Archivo (variable, SIL OFL 1.1). Not shipped by the package: the app loads it."
+        },
         "system": {
           "$value": ["ui-sans-serif", "system-ui", "sans-serif"]
         },
@@ -42,9 +46,21 @@
             "unit": "rem"
           }
         },
+        "15": {
+          "$value": {
+            "value": 0.9375,
+            "unit": "rem"
+          }
+        },
         "16": {
           "$value": {
             "value": 1,
+            "unit": "rem"
+          }
+        },
+        "17": {
+          "$value": {
+            "value": 1.0625,
             "unit": "rem"
           }
         },
@@ -75,6 +91,12 @@
         "36": {
           "$value": {
             "value": 2.25,
+            "unit": "rem"
+          }
+        },
+        "44": {
+          "$value": {
+            "value": 2.75,
             "unit": "rem"
           }
         },

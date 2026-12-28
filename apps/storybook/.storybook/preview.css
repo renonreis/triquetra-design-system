@@ -2,3 +2,11 @@
 @import '../../../packages/react/src/styles/index.css';
 @source '../src/**/*.{tsx,mdx}';
 @source '../../../packages/react/src/**/*.stories.tsx';
+
+/* The font of the aesquina brand. The package ships only Geist, so an app with that brand does this too. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}

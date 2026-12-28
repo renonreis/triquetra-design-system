@@ -506,6 +506,157 @@
           }
         }
       },
+      "lime": {
+        "0": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.9867, 0.0214, 118.21],
+            "hex": "#f9fded"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.9669, 0.0522, 120.18],
+            "hex": "#effad3"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.9425, 0.0879, 121.79],
+            "hex": "#e2f6b4"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.9203, 0.1184, 122.81],
+            "hex": "#d6f298"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.8943, 0.1424, 123.76],
+            "hex": "#c9ec7e"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.545, 0.1095, 123.8],
+            "hex": "#637a2a"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.5018, 0.1008, 123.83],
+            "hex": "#586d25"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.4425, 0.0856, 124.35],
+            "hex": "#495b21"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.3934, 0.0665, 124.6],
+            "hex": "#3e4c22"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.3588, 0.0343, 123.78],
+            "hex": "#39402c"
+          }
+        }
+      },
+      "charcoal": {
+        "0": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.9578, 0.0095, 93.57],
+            "hex": "#f3f1ea"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.9127, 0.0084, 91.49],
+            "hex": "#e4e2dc"
+          }
+        },
+        "150": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.86, 0.0078, 91.5],
+            "hex": "#d3d1cb"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.718, 0.0115, 286.11],
+            "hex": "#a3a3ab"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.6496, 0.0132, 286.03],
+            "hex": "#8e8e97"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.5893, 0.0136, 285.98],
+            "hex": "#7c7c85"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.5165, 0.0125, 285.95],
+            "hex": "#67676f"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.3274, 0.0105, 285.81],
+            "hex": "#34343a"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.2536, 0.0075, 285.86],
+            "hex": "#222226"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.1966, 0.004, 286.03],
+            "hex": "#151517"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.1452, 0.0021, 286.13],
+            "hex": "#0a0a0b"
+          }
+        }
+      },
       "$description": "Primitive palettes. 0 is the lightest and 900 the darkest step. Never referenced by components; brands map them to roles."
     }
   }

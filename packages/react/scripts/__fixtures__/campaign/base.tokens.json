@@ -13,6 +13,9 @@
   "component": {
     "button": {
       "radius": { "$type": "dimension", "$value": "{radius.full}" }
+    },
+    "checkbox": {
+      "radius": { "$type": "dimension", "$value": "{primitive.radius.xs}" }
     }
   }
 }

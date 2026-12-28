@@ -1,0 +1,329 @@
+{
+  "brand": {
+    "$description": "aesquina brand: maps primitives to brand roles. Every brand must define the same token paths.",
+    "color": {
+      "$type": "color",
+      "primary": {
+        "0": {
+          "$value": "{primitive.color.lime.0}"
+        },
+        "100": {
+          "$value": "{primitive.color.lime.100}"
+        },
+        "200": {
+          "$value": "{primitive.color.lime.200}"
+        },
+        "300": {
+          "$value": "{primitive.color.lime.300}"
+        },
+        "400": {
+          "$value": "{primitive.color.lime.400}"
+        },
+        "500": {
+          "$value": "{primitive.color.lime.500}"
+        },
+        "600": {
+          "$value": "{primitive.color.lime.600}"
+        },
+        "700": {
+          "$value": "{primitive.color.lime.700}"
+        },
+        "800": {
+          "$value": "{primitive.color.lime.800}"
+        },
+        "900": {
+          "$value": "{primitive.color.lime.900}"
+        },
+        "$description": "Main brand color (lime): primary actions and links."
+      },
+      "secondary": {
+        "0": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "100": {
+          "$value": "{primitive.color.charcoal.100}"
+        },
+        "200": {
+          "$value": "{primitive.color.charcoal.200}"
+        },
+        "300": {
+          "$value": "{primitive.color.charcoal.100}"
+        },
+        "400": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "500": {
+          "$value": "{primitive.color.charcoal.500}"
+        },
+        "600": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "700": {
+          "$value": "{primitive.color.charcoal.700}"
+        },
+        "800": {
+          "$value": "{primitive.color.charcoal.800}"
+        },
+        "900": {
+          "$value": "{primitive.color.charcoal.900}"
+        },
+        "$description": "Secondary actions, in the neutrals of the brand."
+      },
+      "neutral": {
+        "0": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "100": {
+          "$value": "{primitive.color.charcoal.100}"
+        },
+        "200": {
+          "$value": "{primitive.color.charcoal.200}"
+        },
+        "300": {
+          "$value": "{primitive.color.charcoal.300}"
+        },
+        "400": {
+          "$value": "{primitive.color.charcoal.400}"
+        },
+        "500": {
+          "$value": "{primitive.color.charcoal.500}"
+        },
+        "600": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "700": {
+          "$value": "{primitive.color.charcoal.700}"
+        },
+        "800": {
+          "$value": "{primitive.color.charcoal.800}"
+        },
+        "900": {
+          "$value": "{primitive.color.charcoal.900}"
+        },
+        "$description": "Surfaces, text and borders."
+      },
+      "positive": {
+        "0": {
+          "$value": "{primitive.color.lime.0}"
+        },
+        "100": {
+          "$value": "{primitive.color.lime.100}"
+        },
+        "200": {
+          "$value": "{primitive.color.lime.400}"
+        },
+        "300": {
+          "$value": "{primitive.color.lime.400}"
+        },
+        "400": {
+          "$value": "{primitive.color.lime.400}"
+        },
+        "500": {
+          "$value": "{primitive.color.lime.500}"
+        },
+        "600": {
+          "$value": "{primitive.color.lime.600}"
+        },
+        "700": {
+          "$value": "{primitive.color.lime.700}"
+        },
+        "800": {
+          "$value": "{primitive.color.lime.800}"
+        },
+        "900": {
+          "$value": "{primitive.color.lime.900}"
+        },
+        "$description": "Positive feedback and success, in the main color."
+      },
+      "warning": {
+        "0": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "100": {
+          "$value": "{primitive.color.charcoal.150}"
+        },
+        "200": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "300": {
+          "$value": "{primitive.color.charcoal.200}"
+        },
+        "400": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "500": {
+          "$value": "{primitive.color.charcoal.500}"
+        },
+        "600": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "700": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "800": {
+          "$value": "{primitive.color.charcoal.700}"
+        },
+        "900": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "$description": "Caution feedback. No color of its own: the text has to say it."
+      },
+      "negative": {
+        "0": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "100": {
+          "$value": "{primitive.color.charcoal.150}"
+        },
+        "200": {
+          "$value": "{primitive.color.charcoal.100}"
+        },
+        "300": {
+          "$value": "{primitive.color.charcoal.200}"
+        },
+        "400": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "500": {
+          "$value": "{primitive.color.charcoal.500}"
+        },
+        "600": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "700": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "800": {
+          "$value": "{primitive.color.charcoal.700}"
+        },
+        "900": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "$description": "Errors and destructive actions. The brand has no red: the text has to say it."
+      },
+      "informative": {
+        "0": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "100": {
+          "$value": "{primitive.color.charcoal.150}"
+        },
+        "200": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "300": {
+          "$value": "{primitive.color.charcoal.200}"
+        },
+        "400": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "500": {
+          "$value": "{primitive.color.charcoal.500}"
+        },
+        "600": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "700": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "800": {
+          "$value": "{primitive.color.charcoal.700}"
+        },
+        "900": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "$description": "Neutral informative feedback."
+      },
+      "notice": {
+        "0": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "100": {
+          "$value": "{primitive.color.charcoal.150}"
+        },
+        "200": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "300": {
+          "$value": "{primitive.color.charcoal.200}"
+        },
+        "400": {
+          "$value": "{primitive.color.charcoal.0}"
+        },
+        "500": {
+          "$value": "{primitive.color.charcoal.500}"
+        },
+        "600": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "700": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "800": {
+          "$value": "{primitive.color.charcoal.700}"
+        },
+        "900": {
+          "$value": "{primitive.color.charcoal.600}"
+        },
+        "$description": "Important announcements. No color of its own: the text has to say it."
+      },
+      "highlight": {
+        "0": {
+          "$value": "{primitive.color.lime.0}"
+        },
+        "100": {
+          "$value": "{primitive.color.lime.100}"
+        },
+        "200": {
+          "$value": "{primitive.color.lime.400}"
+        },
+        "300": {
+          "$value": "{primitive.color.lime.400}"
+        },
+        "400": {
+          "$value": "{primitive.color.lime.400}"
+        },
+        "500": {
+          "$value": "{primitive.color.lime.500}"
+        },
+        "600": {
+          "$value": "{primitive.color.lime.600}"
+        },
+        "700": {
+          "$value": "{primitive.color.lime.700}"
+        },
+        "800": {
+          "$value": "{primitive.color.lime.800}"
+        },
+        "900": {
+          "$value": "{primitive.color.lime.900}"
+        },
+        "$description": "Featured content, active selections, focal callouts, in the main color."
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "sans": {
+          "$value": "{primitive.font.family.archivo}"
+        },
+        "mono": {
+          "$value": "{primitive.font.family.mono}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$description": "Radius personality of the brand.",
+      "control": {
+        "$value": "{primitive.radius.14}"
+      },
+      "surface": {
+        "$value": "{primitive.radius.18}"
+      },
+      "overlay": {
+        "$value": "{primitive.radius.22}"
+      }
+    }
+  }
+}

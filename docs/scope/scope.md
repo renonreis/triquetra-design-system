@@ -41,7 +41,7 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 
 ### A. Token pipeline (Brand × Theme × Mode) · existing
 
-DTCG 2025.10 source in `packages/react/tokens/` (primitives, brand `triquetra`, theme `default` in light and dark), compiled by Style Dictionary into CSS variables, a Tailwind v4 `@theme` and `tokens.json`, with build time validation and WCAG contrast tests. Geist Sans ships as the brand font. code in `packages/react/tokens/`, `packages/react/scripts/`
+DTCG 2025.10 source in `packages/react/tokens/` (primitives, brands `triquetra` and `aesquina`, themes `default` and `aesquina` in light and dark), compiled by Style Dictionary into CSS variables, a Tailwind v4 `@theme` and `tokens.json`, with build time validation and WCAG contrast tests. Geist Sans, the font of `triquetra`, ships with the package. code in `packages/react/tokens/`, `packages/react/scripts/`
 
 ### B. Base components (Button, Input, Card, Field, Dialog) · existing
 
@@ -310,8 +310,7 @@ Spec [0010](../specs/0010-brand-palette/index.md) · code in `packages/react/tok
 
 Out of scope for the current build pass, kept so the plan stays honest. A component here waits for a product that needs it, and a recipe for a second one (_When to add a component_ in `AGENTS.md`).
 
-- **Second theme** (e.g. `black-friday`, overrides only; issue #31): tests with a test theme prove the theme axis. Only the real theme is missing, which depends on the maintainer · needs a decision
-- **Second brand** (issue #32): tests with a test brand prove the brand axis. Only the real brand is missing, which depends on the maintainer and also proves the token manager's multi brand model · needs a decision
+- **Campaign theme** (e.g. `black-friday`, overrides only; issue #31): the only theme besides `default` is `aesquina`, made for a brand. One for a campaign depends on the maintainer · needs a decision
 - **Shadow and motion tokens in Paper** (from spec 0001): technical debt, revisit when Paper supports those token types
 - **Fieldset component** (from spec 0004): Fieldset on Ark Fieldset for `Checkbox.Group` and `RadioGroup` (legend, helper, error, required marker) · needs a decision
 - **Interactive or removable tag** (from spec 0005): its own component with a focus ring and a remove button · needs a decision
