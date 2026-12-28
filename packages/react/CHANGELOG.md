@@ -1,5 +1,31 @@
 # @renonreis/triquetra
 
+## 0.16.0
+
+### Minor Changes
+
+- cc7f152: A theme can change the height of `Button` alone, one size at a time. The new tokens `component.button.height.sm`, `component.button.height.md` and `component.button.height.lg` come with their CSS variables (such as `--tq-component-button-height-lg`) and Tailwind utilities (such as `h-button-lg`). They point at `space.8`, `space.10` and `space.12`, the heights `Button` already had, so nothing changes in the `default` theme.
+  
+  In the `aesquina` theme, the `lg` button is 56 px tall instead of 48. Its other sizes and the other components do not change. An `lg` `Input` or `Select` keeps its 48 px, so on the same row give the button that height with `className="h-12"`.
+  
+  If you merge the classes of `buttonVariants` on your own, with `extend: buttonVariants` or `twMerge`, a height you pass no longer replaces ours. Add `!` to it, such as `h-16!`.
+  
+  If your own CSS sets one of those three spaces on a part of the page (any element other than `<html>`, `body` too), set the height next to it, such as `--tq-component-button-height-lg: var(--tq-space-12)`. Without it, the buttons inside keep the height of the page.
+- b9868c3: Four components put the others in place, with the spaces of the design system. Your app needs no Tailwind for them:
+  
+  - `Flex`: a row or a column, with `direction`, `align`, `justify`, `wrap` and `gap`.
+  - `Grid`: up to four equal columns, or two in a proportion, `2fr 1fr` or `5fr 4fr`.
+  - `Container`: the width of a page and the space at its sides. `size="sm"` is for a text or a form alone in the page.
+  - `Box`: one block inside the others. `grow` takes the space left, `span` takes more than one column, and `hideBelow` and `hideFrom` show it only on some screens. `Flex` and `Grid` take these props too.
+  
+  Almost every value may change with the width of the screen, such as `columns={{ initial: '1', lg: '2' }}`. `Responsive` is the type of such a value.
+  
+  They only write classes, never a `style`, so they work in the HTML of the server under a strict Content Security Policy. In a template that passes the children as HTML, such as `.astro`, use `as` and not `asChild`.
+  
+  The width of a page is a new token, `size.container.page` (1440 px), with its CSS variable (`--tq-size-container-page`) and Tailwind utility (`max-w-page`). `theme.css` also has the utilities `grid-cols-2-1` and `grid-cols-5-4`.
+  
+  `styles.css` grows by 13 kB (1.7 kB in gzip) and the JavaScript by 8 kB (1.9 kB in gzip). The other components do not change.
+
 ## 0.15.0
 
 ### Minor Changes
