@@ -39,6 +39,7 @@ One scope for the whole monorepo: `apps/storybook` and `apps/sample` exist only 
 | 16  | Layout components (Flex, Grid, Container, Box)                  | Slice 8  | done        |
 | 17  | Text and Heading                                                | Slice 9  | done        |
 | 18  | Toast                                                           | Slice 10 | in-progress |
+| 19  | Link                                                            | Slice 11 | done        |
 
 ## Already built
 
@@ -351,6 +352,20 @@ A short message on top of the page about something that just happened (issue #30
 
 Spec [0016](../specs/0016-toast/index.md) · code in `packages/react/src/components/toast/`
 
+## Slice 11: Links
+
+### 19. Link · done
+
+A link in a text of the page, or on its own. It takes the size and the weight of the text around it, and has the line, what the pointer does and the ring of the keyboard. The line is always there, except in a link on its own that shows it only under the pointer. In the `aesquina` theme, its color is now the one of the text. The first product that needs it is the one of feature 16.
+**Done when:** in a browser, in both themes, the line, the ring and the size of what people touch are the ones of the spec, a link with no address looks like a text, the links written by hand are gone, no image of another component changes, and a `minor` changeset is in.
+
+- [x] Design it (spec): the maintainer confirmed what it does and the color of the `aesquina` theme on 2026-12-28
+- [x] Build it
+- [x] Verify it ([verify.md](../specs/0017-link/verify.md))
+- [x] Test it
+
+Spec [0017](../specs/0017-link/index.md) · code in `packages/react/src/components/link/` and `packages/react/tokens/themes/aesquina/`
+
 ## Deferred
 
 Out of scope for the current build pass, kept so the plan stays honest. A component here waits for a product that needs it, and a recipe for a second one (_When to add a component_ in `AGENTS.md`).
@@ -365,6 +380,7 @@ Out of scope for the current build pass, kept so the plan stays honest. A compon
 - **Ready-made blocks** (from spec 0014): a form, a list with filters and the header of a page. They are recipes made of our components, so they stay in the product until a second one needs them
 - **A weight between `regular` and `medium`** (from spec 0015): in the `aesquina` theme, `medium` is already 600, so a text has nothing between 400 and 600. A theme can only change the weights that exist, so this is a new token · needs a decision
 - **Toast follow ups** (from spec 0016): the `warning` type, a toast that follows a request while it runs, another corner, and reaching a toast with the keyboard while a `Dialog` is open · needs a decision
+- **Link in the color of the text around it** (from spec 0017): for a `strong` `Alert` or another background with a color, where neither tone can be read. Until then, a `Button` goes there · needs a decision
 - **Right-to-left languages**: with only `dir="rtl"` on `<html>`, the disc of a checked `Switch` leaves its track, because Ark writes `dir="ltr"` on each component unless the app uses its `LocaleProvider`. The other components were not checked · needs a decision
 - **Token manager**: a separate product in the portfolio, not this repo; Triquetra only keeps the contract it consumes (feature 1)
 

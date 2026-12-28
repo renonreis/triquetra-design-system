@@ -16,6 +16,15 @@ export const tokens = JSON.parse(read('tokens.json')) as Record<
   Record<string, { value: string | number }>
 >;
 
+/** The names of the sizes of a text: `xs`, `sm`… */
+export const SIZES = Object.keys(tokens['triquetra/default/light'] ?? {}).flatMap(
+  (path) => /^font\.size\.(.+)$/.exec(path)?.[1] ?? [],
+);
+
+/** The brand and the theme of each product. */
+export const AESQUINA = 'aesquina/aesquina';
+export const THEMES = ['triquetra/default', AESQUINA];
+
 /** Opens a page as a server sends it: no JavaScript, and a policy that ignores any `style=""`. */
 export async function open(page: Page, ...elements: ReactElement[]) {
   await page.route('http://widths.test/**', (route) =>
@@ -31,6 +40,16 @@ export async function open(page: Page, ...elements: ReactElement[]) {
   );
   await page.goto('http://widths.test/');
 }
+
+/** Sets the brand, the theme and the mode on `<html>`, as an app does. */
+export const setTheme = (page: Page, theme: string, mode = 'light') => {
+  const [brand, name] = theme.split('/');
+  return page.evaluate((axes) => Object.assign(document.documentElement.dataset, axes), {
+    brand,
+    theme: name,
+    mode,
+  });
+};
 
 export const resize = (page: Page, width: number) => page.setViewportSize({ width, height: 600 });
 

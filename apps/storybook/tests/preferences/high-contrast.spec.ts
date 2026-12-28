@@ -103,6 +103,7 @@ const click = async (page: Page, element: ElementHandle) => {
 };
 const arrowDown = (page: Page) =>
   page.locator('[role="menu"], [role="listbox"]').press('ArrowDown');
+const hover = (_page: Page, element: ElementHandle) => element.hover();
 
 for (const [story, selector, change] of [
   ['checkbox--default', '[data-part="control"]', click],
@@ -114,6 +115,8 @@ for (const [story, selector, change] of [
   ['tabs--vertical-enclosed', TAB, click],
   ['menu--default', '[role="menuitem"]', arrowDown],
   ['select--open', '[role="option"]', arrowDown],
+  ['link--default', '#storybook-root a', hover],
+  ['link--footer', '#storybook-root a', hover],
 ] as const) {
   test(`${story} shows its state in high contrast`, async ({ page }) => {
     await open(page, `components-${story}`);

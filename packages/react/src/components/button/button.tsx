@@ -20,7 +20,7 @@ export interface ButtonProps extends HTMLArkProps<'button'>, ButtonVariants {
  *
  * ## When not to use
  *
- * - To go to another page from a sentence or a list. Use a plain link (`a`).
+ * - To go to another page from a sentence or a list. Use `Link`.
  * - For several actions on the same item. Use one button that opens a `Menu`.
  * - To turn a setting on or off. Use `Switch`.
  * - To move between views of the same content. Use `Tabs`.

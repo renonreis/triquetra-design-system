@@ -34,7 +34,7 @@
         "900": {
           "$value": "{primitive.color.lime.900}"
         },
-        "$description": "Main brand color (lime): primary actions and links."
+        "$description": "Main brand color (lime): primary actions."
       },
       "secondary": {
         "0": {

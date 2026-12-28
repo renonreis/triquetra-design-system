@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '../button/index.js';
 import { Field } from '../field/index.js';
+import { Link } from '../link/index.js';
 import { Dialog, type DialogRootProps } from './dialog.js';
 
 const example = (props: DialogRootProps) => (
@@ -74,9 +75,7 @@ export const AlertDialog: Story = {
           <Dialog.Title>Delete project?</Dialog.Title>
         </Dialog.Header>
         <Dialog.Body>
-          <a className="text-fg-link underline" href="https://triquetra.renon.dev">
-            See what is removed
-          </a>
+          <Link href="https://triquetra.renon.dev">See what is removed</Link>
         </Dialog.Body>
         <Dialog.Footer>
           <Dialog.CloseTrigger asChild>
