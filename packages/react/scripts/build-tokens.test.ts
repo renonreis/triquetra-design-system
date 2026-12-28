@@ -7,7 +7,7 @@ import { contrastPairs, measure } from './token-contrast.ts';
 
 // The values of tokens.json. apps/storybook/tests/tokens checks in a browser that the CSS of the
 // same build gives them.
-describe('a second brand and a second theme', () => {
+describe('one more brand and one more theme', () => {
   let values: ReturnType<typeof buildMatrix>['values'];
   beforeAll(() => {
     ({ values } = buildMatrix());

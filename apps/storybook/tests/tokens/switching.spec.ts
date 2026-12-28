@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { BUILD_TIMEOUT, buildMatrix } from '../../../../packages/react/scripts/test-build.ts';
 
-// Switching brand, theme and mode, in the ways "Runtime selection" in AGENTS.md allows. The package
-// has one brand and one theme, so the CSS comes from a build with two of each: alone in a plain page,
-// to check the variables, and on top of the one of Storybook, to check what the components read.
+// Switching brand, theme and mode, in the ways "Runtime selection" in AGENTS.md allows. The brands
+// and themes of the package follow their products, so the CSS comes from a build with one more of
+// each, made for the tests: alone in a plain page, to check the variables, and on top of the one of
+// Storybook, to check what the components read.
 
 const AXES = ['brand', 'theme', 'mode'] as const;
 const BRANDS = ['triquetra', 'acme'];

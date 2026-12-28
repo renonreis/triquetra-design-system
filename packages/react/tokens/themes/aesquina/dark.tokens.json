@@ -1,0 +1,34 @@
+{
+  "$description": "Theme of the aesquina brand: links, disabled text, borders, focus ring and hover of the actions.",
+  "color": {
+    "$type": "color",
+    "fg": {
+      "link": {
+        "$value": "{brand.color.primary.400}"
+      },
+      "disabled": {
+        "$value": "{brand.color.neutral.500}"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{brand.color.neutral.600}"
+      },
+      "focus": {
+        "$value": "{brand.color.neutral.0}"
+      }
+    },
+    "action": {
+      "primary": {
+        "bg-hover": {
+          "$value": "{brand.color.primary.400}"
+        }
+      },
+      "negative": {
+        "bg-hover": {
+          "$value": "{brand.color.negative.200}"
+        }
+      }
+    }
+  }
+}

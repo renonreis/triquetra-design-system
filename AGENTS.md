@@ -114,7 +114,7 @@ packages/
     scripts/component-docs.ts     # reads the comments of the components, and the rules they follow
     scripts/component-status.ts   # counts what each component has; its test fails when one is not ready
     scripts/paper-tokens.ts       # Paper payload and diff (pure); paper-tokens-diff.ts is the CLI
-    scripts/test-build.ts         # the token build on a copy: with a second brand and theme, or of another commit
+    scripts/test-build.ts         # the token build on a copy: with a test brand and theme, or of another commit
     scripts/build-fonts.ts        # copies Geist Sans (@fontsource-variable/geist) and writes fonts.css
     src/
       components/<name>/
@@ -161,7 +161,7 @@ Hierarchy: **Brand → Theme → Mode (light/dark)**.
 
 For pill buttons, a theme changes `component.button.radius`. Never point `radius.control` at `full`: a Checkbox becomes a circle, like a Radio, and the border of a Textarea cuts its text. With 8 px or more there, the small Checkbox (16 px) is already a circle, so the theme also changes `component.checkbox.radius`.
 
-Themes: `default` is complete and mandatory. Another theme (for example `black-friday`) contains **only overrides** on top of `default`. If it overrides a token in one mode, it must also override it in the other.
+Themes: `default` is complete and mandatory. Another theme (such as `aesquina`, for the brand of the same name) contains **only overrides** on top of `default`. If it overrides a token in one mode, it must also override it in the other.
 
 Rules:
 
@@ -221,7 +221,7 @@ Rules:
 - **Contract** ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): the token files are the contract a future token manager reads and writes. `tokens/contract.schema.json` holds the per file grammar, and `scripts/token-rules.ts` and `scripts/token-contrast.ts` the rules across files. `validate()` runs them all. Change the schema and the spec together.
 - Published entry points:
   - `styles.css`: everything compiled (includes the font)
-  - `fonts.css`: `@font-face` for Geist Sans, the brand sans font (files in `dist/fonts/`, SIL OFL 1.1)
+  - `fonts.css`: `@font-face` for Geist Sans, the sans font of `triquetra` (files in `dist/fonts/`, SIL OFL 1.1). An app with `aesquina` loads Archivo itself
   - `tokens.css`: CSS variables only
   - `theme.css`: the Tailwind v4 `@theme` and the `focus-ring` utility, for apps that use Tailwind themselves
   - `tokens.json`: resolved values, with each token's own `description` and `deprecated`

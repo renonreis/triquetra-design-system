@@ -31,6 +31,14 @@ Not sure which component or variant to use? The comment on each one says what it
 
 Set `data-mode="light|dark"` (and optionally `data-brand` and `data-theme`) on `<html>`. Without `data-mode`, the mode follows the system preference.
 
+The package has two brands. `triquetra` is the default, with the `default` theme. `aesquina` goes with the theme of the same name:
+
+```html
+<html data-brand="aesquina" data-theme="aesquina" data-mode="dark"></html>
+```
+
+Its font, Archivo, is not in the package, so the app loads it. It was designed for dark mode: the light one passes the contrast checks, but nobody designed it.
+
 `data-mode` alone also switches the mode of a part of the page; to switch its brand or theme, set the three attributes on the same element, and on every element inside it that sets any of them. Dialog, Menu, Popover, Select and Tooltip open in `body`, so they follow `<html>`, not the part that opens them.
 
 When the system asks for reduced motion, the duration tokens are zero in every theme, so no transition takes time. The spinner of a loading `Button` still turns.

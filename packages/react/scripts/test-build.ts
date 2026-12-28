@@ -74,7 +74,7 @@ function merge(tree: TokenTree, changes: TokenTree): TokenTree {
 }
 
 /**
- * The build with a second brand, `acme`, and a second theme, `campaign`, so tests can switch both.
+ * The build with one more brand, `acme`, and one more theme, `campaign`, so tests can switch both.
  * Four things to keep when you change them:
  *
  * - `acme` sorts before `triquetra`. With a brand after it, tests would pass on a build that writes
