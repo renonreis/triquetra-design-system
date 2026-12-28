@@ -43,6 +43,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Line: Story = {
+  tags: ['visual-brand'],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('tab', { name: 'Components' }));
@@ -103,7 +104,6 @@ export const Hover: Story = {
 };
 
 export const FocusVisible: Story = {
-  tags: ['visual-brand'],
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
       {example(args)}
