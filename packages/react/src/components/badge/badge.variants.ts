@@ -8,7 +8,7 @@ export const badgeVariants = tv({
       // An icon passed as a direct child keeps its size next to the text.
       '[&>svg]:shrink-0',
     ],
-    dot: 'size-2 shrink-0 rounded-full bg-current',
+    dot: 'size-2 shrink-0 rounded-full bg-current forced-colors:border-4',
   },
   variants: {
     tone: {

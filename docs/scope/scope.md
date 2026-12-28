@@ -61,7 +61,7 @@ App Router consumer that proves SSR and RSC use (`'use client'` bundle), with Pl
 
 ### F. Quality gates (CI, a11y, contrast, visual, packed tarball) · existing
 
-Required checks on `main`: lint and typecheck, unit and token tests, Storybook accessibility, visual regression in the Playwright Docker image, build. Also the sample app and the packed tarball (publint, attw, clean Vite and Next.js apps). A PR that changes tokens gets a comment with each value before and after. code in `.github/workflows/ci.yml`, `tests/package/`
+Required checks on `main`: lint and typecheck, unit and token tests, Storybook accessibility, visual regression and high contrast in the Playwright Docker image, build. Also the sample app and the packed tarball (publint, attw, clean Vite and Next.js apps). A PR that changes tokens gets a comment with each value before and after. code in `.github/workflows/ci.yml`, `tests/package/`
 
 ### G. Release pipeline (Changesets, GitHub Packages) · existing
 

@@ -8,6 +8,6 @@ export const tooltipVariants = tv({
     // Ark's inline `min-width: max-content`, so the text also wraps on narrow screens.
     positioner: 'z-overlay min-w-0!',
     content:
-      'max-w-xs rounded-control bg-bg-inverse px-2 py-1 text-start font-body text-xs leading-4 font-regular text-fg-inverse',
+      'max-w-xs rounded-control bg-bg-inverse px-2 py-1 text-start font-body text-xs leading-4 font-regular text-fg-inverse forced-colors:border',
   },
 });

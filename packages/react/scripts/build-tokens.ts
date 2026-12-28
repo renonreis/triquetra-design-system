@@ -24,7 +24,7 @@ import type { Config, TransformedToken } from 'style-dictionary/types';
 import { formattedVariables, getReferences, usesReferences } from 'style-dictionary/utils';
 import { buildPaperPayload, isCodeOnly, type Layer, type SourceToken } from './paper-tokens.ts';
 import { checkGrammar } from './schema-check.ts';
-import { checkContrast } from './token-contrast.ts';
+import { checkContrast, isDisabledText } from './token-contrast.ts';
 import {
   checkDescriptions,
   checkMetadata,
@@ -337,6 +337,17 @@ async function build() {
     .join('\n');
   css.push(
     `/* reduced motion */\n${media('prefers-reduced-motion: reduce', block([':root', '[data-theme]'], still))}`,
+  );
+
+  // In high contrast the browser picks the colors, and a disabled text would look like any other. It
+  // keeps the gray of the system. `!important`, because each mode declares the color again, and in a
+  // theme it weighs more than these selectors.
+  const gray = [...semanticNames.values()]
+    .filter(isDisabledText)
+    .map((token) => `  --${token.name}: GrayText !important;`)
+    .join('\n');
+  css.push(
+    `/* high contrast */\n${media('forced-colors: active', block([':root', '[data-mode]'], gray))}`,
   );
 
   mkdirSync(OUT, { recursive: true });

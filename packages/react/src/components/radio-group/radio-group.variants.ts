@@ -32,14 +32,18 @@ export const radioGroupVariants = tv({
       // Two attributes, so they outrank the single-attribute checked fill.
       'data-disabled:data-[state=checked]:border-border-default data-disabled:data-[state=checked]:bg-bg-disabled',
     ],
-    dot: 'hidden rounded-full bg-current group-data-[state=checked]/radio-control:block',
+    dot: 'hidden rounded-full bg-current group-data-[state=checked]/radio-control:block forced-colors:border-4',
     itemText: 'select-none data-disabled:text-fg-disabled',
   },
   variants: {
     size: {
       sm: { control: 'size-4', dot: 'size-2', itemText: 'text-sm leading-4' },
       md: { control: 'size-5', dot: 'size-2', itemText: 'text-sm leading-5' },
-      lg: { control: 'size-6', dot: 'size-3', itemText: 'text-md leading-6' },
+      lg: {
+        control: 'size-6',
+        dot: 'size-3 forced-colors:border-6',
+        itemText: 'text-md leading-6',
+      },
     },
   },
   defaultVariants: { size: 'md' },

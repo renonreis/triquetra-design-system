@@ -5,7 +5,7 @@ export const dialogVariants = tv({
     backdrop: 'fixed inset-0 z-overlay bg-bg-overlay',
     positioner: 'fixed inset-0 z-overlay flex items-center justify-center overflow-y-auto p-4',
     content: [
-      'rounded-overlay bg-bg-surface font-body text-fg-default shadow-lg',
+      'rounded-overlay bg-bg-surface font-body text-fg-default shadow-lg forced-colors:border',
       'relative flex max-h-full w-full flex-col gap-4 p-6',
       'focus-visible:focus-ring',
     ],

@@ -78,7 +78,7 @@ CI (`.github/workflows/ci.yml`) runs the same commands. These required checks bl
 | `Lint & typecheck`          | `pnpm lint` (builds packages first, for typed lint of apps) + `pnpm typecheck`                        |
 | `Unit & token tests`        | `turbo run test --filter=@renonreis/triquetra` (behavior, axe, contrast, published tokens)            |
 | `Accessibility (Storybook)` | `turbo run test --filter=@triquetra/storybook` (every story in light and dark, a11y addon in `error`) |
-| `Visual regression`         | `playwright test` in `mcr.microsoft.com/playwright` (stories tagged `visual`, light and dark)         |
+| `Visual regression`         | `playwright test` in `mcr.microsoft.com/playwright` (`visual` stories in both modes; high contrast)   |
 | `Build`                     | `turbo run build build-storybook`                                                                     |
 
 CI also runs `Sample app (Next.js)`, which builds `apps/sample` against the package and runs its smoke tests (hydration, styles, behavior and axe in light and dark), and `Package (packed tarball)`, which runs `pnpm test:package`.
@@ -135,6 +135,7 @@ apps/
     src/foundations/              # token documentation stories
     src/introduction.mdx
     tests/docs/                   # Playwright checks on the built docs pages
+    tests/preferences/            # Playwright check of every story in high contrast
     tests/tokens/                 # Playwright check of brand, theme and mode, with two of each
     tests/visual/                 # Playwright specs + committed snapshots
     scripts/visual-docker.sh
@@ -184,7 +185,7 @@ Rules:
   - a color or a shadow has no `$description`, or a token of a scale has none and its group doesn't either
   - a color declares no contrast, or a background that doesn't exist (see below)
 - `$description` says when to use the token, in one short sentence, not which color it is.
-- Every color of the `default` theme declares in `$extensions` where it is read: `{ "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["bg.canvas", "bg.surface"] } } }`. `min` is 4.5 for text and 3 for control borders and focus; `on` takes paths with no `color.` and no braces. A color nobody has to read says why instead: `{ "exempt": "disabled" }` or `{ "exempt": "decorative" }`. Only the background of another color may declare nothing.
+- Every color of the `default` theme declares in `$extensions` where it is read: `{ "dev.renon.triquetra": { "contrast": { "min": 4.5, "on": ["bg.canvas", "bg.surface"] } } }`. `min` is 4.5 for text and 3 for control borders and focus; `on` takes paths with no `color.` and no braces. A color nobody has to read says why instead: `{ "exempt": "disabled" }` or `{ "exempt": "decorative" }`. In high contrast, a `color.fg.*` with `disabled` becomes the gray of the system. Only the background of another color may declare nothing.
 - `packages/react/tokens/contrast.test.ts` measures those pairs (WCAG 2.2 AA) for every brand × theme × mode, always the ones of `default`. When a component puts a color on a new background, add the background to the token. Fix the token, never the minimum.
 - To remove a token, first set `$deprecated` on it: `true`, or what to use instead. Not on a group: the build would not pass it to the tokens inside. Consumers get it as `deprecated` in `tokens.json`. After a release with that notice, remove it with a `major` changeset. To rename a token, add the new one and remove the old one this way. `tokens/published.test.ts` compares with the last release and fails otherwise. A token that no release has yet may change freely.
 - Runtime selection uses `data-brand`, `data-theme` and `data-mode="light|dark"`, usually all on `<html>`. With no attribute set, the defaults are the default brand, the default theme and `prefers-color-scheme`. A part of the page can switch too:
@@ -274,6 +275,7 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 - A utility with the name of a component, such as `rounded-button`, is for that component only: `scripts/class-rules.test.ts` fails when another one uses it, and `tokens/utilities.test.ts` when its own component doesn't. In the default theme a mix-up looks right, so no image shows it.
 - Import `tv` from `src/tv.ts`, never from `tailwind-variants` (ESLint fails): only ours knows the names of the tokens, so a class of the app replaces the one of the component. `tokens/utilities.test.ts` fails when a new token is missing there.
 - **Motion:** a change of color is `duration-fast`, what turns or slides is `duration-normal`, a large surface is `duration-slow`. Don't write `motion-reduce:` or `motion-safe:`: with reduced motion, the tokens are already zero.
+- **High contrast** (forced colors): the browser replaces the colors and drops the shadows. A shape that only a background or a shadow draws needs `forced-colors:border`, and a state needs more than a color, such as a thicker border. A disabled text needs only `text-fg-disabled`, which takes the gray of the system. `apps/storybook/tests/preferences` opens every story that way and fails when a shape is gone. It can't guess the states: add a new one to its list.
 - **Never use `dark:` in components.** Modes switch through tokens, not through class variants.
 - Style Ark state with its data attributes (`data-[disabled]:`, `data-[invalid]:`, `data-[state=open]:`), not with JS-computed class names.
 - Merge user classes through `tv`'s built-in `class`/`className` handling (tailwind-merge). Don't concatenate strings.
@@ -299,7 +301,7 @@ Paper mirrors the tokens, not the components. The maintainer stopped the compone
 - Visual snapshots are OS- and architecture-sensitive. Generate and update them **only in the Playwright Docker image** (`linux/amd64`, the same as CI):
   - `pnpm test:visual:docker` compares against the committed baselines in `apps/storybook/tests/visual/__screenshots__/`.
   - `pnpm test:visual:update` rewrites them. Review every changed PNG before committing.
-  - Both accept a filter on the story title: `pnpm test:visual:docker -g Button`. The image is emulated on Apple Silicon and is heavy there, so agents don't start Docker on the maintainer's Mac without asking: CI runs the full suite on every PR in about 2 minutes.
+  - Both accept a filter on the story title: `pnpm test:visual:docker -g Button`. The image is emulated on Apple Silicon and is heavy there, so agents don't start Docker on the maintainer's Mac without asking: CI runs the full suite on every PR in about 5 minutes.
   - The comparison is strict (`threshold: 0.01`): a small color change fails too, and the PR that causes it updates the images from the `visual-report` artifact of its CI run.
   - Never commit snapshots generated on macOS. Docker (OrbStack) must be running.
   - When you bump `@playwright/test`, also bump the image tag in `.github/workflows/ci.yml`.

@@ -89,18 +89,27 @@ for (const [situation, pages] of Object.entries(situations)) {
   }
 }
 
+/** Checks the same values for these properties in all the situations above. */
+async function expectInAll(page: Page, properties: Record<string, string>) {
+  for (const { html, section } of Object.values(situations).flat()) {
+    const markup = await open(page, html, section);
+    expect(await computed(page, Object.keys(properties)), markup).toEqual(properties);
+  }
+}
+
 test('with reduced motion, every duration is zero in all of them', async ({ page }) => {
   const durations = Object.entries(build.values['triquetra/default/light'] ?? {})
     .filter(([, { type }]) => type === 'duration')
     .map(([path]) => property(path));
   expect(durations).toContain('--tq-motion-duration-fast');
-  const zeros = Object.fromEntries(durations.map((name) => [name, '0ms']));
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const { html, section } of Object.values(situations).flat()) {
-    const markup = await open(page, html, section);
-    expect(await computed(page, durations), markup).toEqual(zeros);
-  }
+  await expectInAll(page, Object.fromEntries(durations.map((name) => [name, '0ms'])));
+});
+
+test('in high contrast, a disabled text is gray in all of them', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expectInAll(page, { '--tq-color-fg-disabled': 'GrayText' });
 });
 
 // The tests above pass even when a component reads the wrong variable. These stories show every size

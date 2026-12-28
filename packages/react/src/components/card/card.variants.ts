@@ -12,7 +12,7 @@ export const cardVariants = tv({
   variants: {
     variant: {
       outline: { root: 'border border-border-default' },
-      elevated: { root: 'shadow-md' },
+      elevated: { root: 'shadow-md forced-colors:border' },
     },
     size: {
       sm: { root: 'gap-3 p-4', title: 'text-md' },
