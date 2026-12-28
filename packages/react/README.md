@@ -39,7 +39,7 @@ The package has two brands. `triquetra` is the default, with the `default` theme
 
 Its font, Archivo, is not in the package, so the app loads it. It was designed for dark mode: the light one passes the contrast checks, but nobody designed it.
 
-`data-mode` alone also switches the mode of a part of the page; to switch its brand or theme, set the three attributes on the same element, and on every element inside it that sets any of them. Dialog, Menu, Popover, Select and Tooltip open in `body`, so they follow `<html>`, not the part that opens them.
+`data-mode` alone also switches the mode of a part of the page; to switch its brand or theme, set the three attributes on the same element, and on every element inside it that sets any of them. Dialog, Menu, Popover, Select, Toast and Tooltip open in `body`, so they follow `<html>`, not the part that opens them.
 
 When the system asks for reduced motion, the duration tokens are zero in every theme, so no transition takes time. The spinner of a loading `Button` still turns.
 
@@ -132,6 +132,19 @@ export function ProfileCard() {
 ```
 
 `Card.Title` renders an `h3` by default. Use `asChild` to pick the heading level that fits your page outline.
+
+`createToaster` runs in the browser, so call it in a `'use client'` file. Render its `Toast` once, in the root layout, and import `toaster` in any client code that has something to say:
+
+```tsx
+'use client';
+import { createToaster, Toast } from '@renonreis/triquetra';
+
+export const toaster = createToaster();
+
+export function Toasts() {
+  return <Toast toaster={toaster} />;
+}
+```
 
 ### Apps that use Tailwind CSS v4
 

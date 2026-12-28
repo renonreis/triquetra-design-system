@@ -129,7 +129,16 @@ test('confirms in a dialog and restores focus', async ({ page }) => {
 
   await trigger.click();
   await page.getByRole('dialog').getByRole('button', { name: 'Delete', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('Workspace deleted');
+
+  // The toast comes from code outside the component that shows it, and stays until it is used.
+  const toast = page.getByRole('status', { name: 'Workspace deleted' });
+  await expect(toast).toBeVisible();
+  await expect(trigger).toBeDisabled();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await toast.getByRole('button', { name: 'Undo' }).click();
+  await expect(toast).toBeHidden();
+  await expect(trigger).toBeEnabled();
+  expect(errors).toEqual([]);
 });
 
 test('switches and remembers the color mode', async ({ page }) => {

@@ -1,7 +1,8 @@
 'use client';
 
-import { Button, Card, Dialog, Flex, Text } from '@renonreis/triquetra';
+import { Button, Card, Dialog, Flex } from '@renonreis/triquetra';
 import { useState } from 'react';
+import { toaster } from './toaster';
 
 export function DangerZoneCard() {
   return (
@@ -24,7 +25,7 @@ function DeleteDialog() {
   const [deleted, setDeleted] = useState(false);
 
   return (
-    <Flex wrap="wrap" align="center" gap="4">
+    <Flex>
       <Dialog.Root
         open={open}
         onOpenChange={(details) => {
@@ -40,9 +41,7 @@ function DeleteDialog() {
         <Dialog.Content>
           <Dialog.Header>
             <Dialog.Title>Delete workspace?</Dialog.Title>
-            <Dialog.Description>
-              This removes every project in the workspace. This cannot be undone.
-            </Dialog.Description>
+            <Dialog.Description>This removes every project in the workspace.</Dialog.Description>
           </Dialog.Header>
           <Dialog.Footer>
             <Dialog.CloseTrigger asChild>
@@ -53,6 +52,16 @@ function DeleteDialog() {
               onClick={() => {
                 setDeleted(true);
                 setOpen(false);
+                toaster.success({
+                  title: 'Workspace deleted',
+                  description: 'Not really, this is a sample.',
+                  action: {
+                    label: 'Undo',
+                    onClick: () => {
+                      setDeleted(false);
+                    },
+                  },
+                });
               }}
             >
               Delete
@@ -61,11 +70,6 @@ function DeleteDialog() {
           <Dialog.CloseTrigger />
         </Dialog.Content>
       </Dialog.Root>
-      {deleted && (
-        <Text as="p" role="status" size="sm" tone="muted">
-          Workspace deleted (not really, this is a sample).
-        </Text>
-      )}
     </Flex>
   );
 }

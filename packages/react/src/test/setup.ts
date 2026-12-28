@@ -18,3 +18,12 @@ class ResizeObserverStub {
 globalThis.ResizeObserver = ResizeObserverStub;
 Element.prototype.scrollTo = () => {};
 Element.prototype.scrollIntoView = () => {};
+
+// jsdom counts the time of a frame from the start of its window, and `performance.now()` from the
+// start of the process. Browsers use one clock for both, and so do the timers of Ark UI (Toast): here
+// they would run late by the difference, over a second on a busy machine.
+const requestFrame = globalThis.requestAnimationFrame;
+globalThis.requestAnimationFrame = (callback) =>
+  requestFrame(() => {
+    callback(performance.now());
+  });

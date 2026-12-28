@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { MODE_STORAGE_KEY } from './mode';
+import { Toasts } from './toaster';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="bg-bg-canvas font-body leading-normal text-fg-default antialiased">
         {children}
+        <Toasts />
       </body>
     </html>
   );
