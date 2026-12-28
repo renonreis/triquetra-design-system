@@ -247,7 +247,6 @@ Tracer Bullet with design first: the artboard is the first layer, then one PR ta
 **Negative / tradeoffs**:
 
 - No close button: a dismissible alert keeps its own state and button outside the component until a follow up adds one.
-- No actions area: a caller can put a Button inside `Alert.Description`, but its spacing is theirs to set.
 - Neutral in dark: `bg.subtle` and `border.default` both resolve to neutral 700, so the border does not show (the same as Badge). It is decorative and the text pair passes.
 - The four icons are drawn by hand; when an icon set arrives they should be replaced.
 - Five parts to compose a message is more typing than a single component with `title` and `description` props.
