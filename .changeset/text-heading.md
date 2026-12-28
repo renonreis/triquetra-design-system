@@ -14,7 +14,7 @@ A size now brings the space between its letters too, from eight new tokens, `fon
 In the `aesquina` theme, the other components change too:
 
 - Titles are bolder: `font.weight.semibold` is 700, not 600.
-- Lines are closer: `font.line-height.normal` is 1.375, not 1.5. A line of small text is about 2 px shorter, and so is what holds it, such as a `Card`, a `Dialog`, a `Menu` or a `Field`. `Button`, `Input`, `Badge` and `Tooltip` keep their height.
+- Lines are closer: `font.line-height.normal` is 1.375, not 1.5. A line of small text is about 2 px shorter, and so is what holds it, such as a `Card`, a `Dialog`, a `Menu` or a `Field`. `Button`, `Input`, `Alert`, `Badge` and `Tooltip` keep their height.
 - Letters are closer in the sizes `2xl`, `3xl` and `4xl`.
 
 Check two things in your app:
