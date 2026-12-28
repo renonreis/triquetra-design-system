@@ -152,7 +152,7 @@ One PR:
 - On an `Alert` with the `strong` emphasis, no tone reaches 4.5. Its text says to use a `Button` there.
 - Around something larger than a text, such as a `Card`, it would be only as wide as the content.
 - `LinkProps` is a union, because it asks for the `href` or for `asChild`. An `interface` cannot extend it, and what `Omit` makes of it does not fit the component.
-- `styles.css` grows from 82,328 to 82,767 bytes (gzip, from 11,947 to 12,045), for everyone who loads it. The JavaScript is only for who uses the component: 1,206 bytes in two files (gzip, 599).
+- `styles.css` grows from 82,328 to 82,767 bytes (gzip, from 11,947 to 12,045), for everyone who loads it. The JavaScript is only for who uses the component: 1,196 bytes in two files (gzip, 598).
 
 **Neutral**:
 
