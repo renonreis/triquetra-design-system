@@ -32,6 +32,8 @@ for app in vite next; do
     pnpm install --ignore-workspace --reporter=append-only >/dev/null
     echo "▶ Building the $app app"
     pnpm run build
+    echo "▶ Checking that the $app app has only the components it uses"
+    node "$root/tests/package/check-js.mjs" "$work/tarball/package/dist" "$app"
   )
 done
 
