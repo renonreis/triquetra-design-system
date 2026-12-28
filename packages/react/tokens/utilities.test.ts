@@ -22,6 +22,7 @@ const UTILITIES: Record<string, [utility: string, property: string]> = {
   'border-width': ['border', 'border-width'],
   'z-index': ['z', 'z-index'],
   'component.button.radius': ['rounded-button', 'border-radius'],
+  'component.button.height': ['h-button', 'height'],
   'component.checkbox.radius': ['rounded-checkbox', 'border-radius'],
 };
 

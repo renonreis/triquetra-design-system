@@ -60,6 +60,7 @@ describe('token targets (spec 0001)', () => {
     ['motion.duration.fast', 'primitive.space.4'],
     ['component.button.radius', 'space.4'],
     ['component.button.radius', 'brand.radius.control'],
+    ['component.button.height.lg', 'size.container.sm'],
   ])('rejects %s pointing to %s', (path, target) => {
     expect(check({ [path]: alias(target) })).toEqual([
       expect.stringContaining(`"${path}" may not point to "{${target}}"`),
@@ -83,6 +84,7 @@ describe('token targets (spec 0001)', () => {
     ['font.family.body', 'Geist'],
     ['space.4', '{primitive.space.4}px'],
     ['component.button.radius', { value: 8, unit: 'px' }],
+    ['component.button.height.lg', { value: 56, unit: 'px' }],
   ])('rejects a literal value in %s', (path, value) => {
     expect(check({ [path]: value })).toEqual([
       expect.stringContaining(`"${path}" must be an alias`),
@@ -131,8 +133,13 @@ describe('token targets (spec 0001)', () => {
     expect(check({ ...link, 'color.fg.default': alias('brand.color.neutral.900') })).toEqual([]);
   });
 
-  it.each(['radius.full', 'primitive.radius.xl'])('lets the shape of a component be %s', (path) => {
-    expect(check({ 'component.button.radius': alias(path) })).toEqual([]);
+  it.each([
+    ['component.button.radius', 'radius.full'],
+    ['component.button.radius', 'primitive.radius.xl'],
+    ['component.button.height.lg', 'space.16'],
+    ['component.button.height.lg', 'primitive.space.14'],
+  ])('lets %s be %s', (path, target) => {
+    expect(check({ [path]: alias(target) })).toEqual([]);
   });
 
   it('rejects a group with no rule', () => {

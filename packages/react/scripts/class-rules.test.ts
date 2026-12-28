@@ -64,17 +64,20 @@ describe('classProblem', () => {
     expect(classProblem(name)).toMatch(/is a number no token controls/);
   });
 
-  it.each([['rounded-button'], ['!rounded-button'], ['first:rounded-t-button!']])(
-    'accepts %s only in Button',
-    (name) => {
-      expect(classProblem(name, 'button')).toBeUndefined();
-      expect(classProblem(name, 'card')).toMatch(/is the shape of "button" only/);
-      expect(classProblem(name)).toMatch(/is the shape of "button" only/);
-    },
-  );
+  it.each([
+    ['rounded-button'],
+    ['!rounded-button'],
+    ['first:rounded-t-button!'],
+    ['h-button-lg'],
+    ['first:h-button-sm!'],
+  ])('accepts %s only in Button', (name) => {
+    expect(classProblem(name, 'button')).toBeUndefined();
+    expect(classProblem(name, 'card')).toMatch(/is the shape of "button" only/);
+    expect(classProblem(name)).toMatch(/is the shape of "button" only/);
+  });
 
-  // Neither has a token yet, so they fail for that and not as the shape of Button.
-  it.each([['rounded-button-group'], ['cursor-button']])(
+  // None has a token yet, so they fail for that and not as the shape of Button.
+  it.each([['rounded-button-group'], ['h-button-group'], ['cursor-button']])(
     'does not take %s for its shape',
     (name) => {
       expect(classProblem(name, 'button-group')).toMatch(/generates no CSS/);

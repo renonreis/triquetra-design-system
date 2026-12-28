@@ -26,10 +26,13 @@ const LOOSE_NUMBER = /^[!-]*(duration|delay|z|outline)-\d/;
 
 const shaped = Object.keys(base.component).filter((name) => !name.startsWith('$'));
 /**
- * A corner with the whole name of a component, such as `rounded-button` or `rounded-t-button`. So
- * `rounded-button-group` is not the shape of `button`, nor `cursor-progress` the one of `progress`.
+ * A corner or a height with the whole name of a component, such as `rounded-button`,
+ * `rounded-t-button` or `h-button-lg`. So `rounded-button-group` is not the shape of `button`, nor
+ * `cursor-progress` the one of `progress`.
  */
-const COMPONENT_SHAPE = new RegExp(`^!?rounded-(?:[a-z]{1,2}-)?(${shaped.join('|')})!?$`);
+const COMPONENT_SHAPE = new RegExp(
+  `^!?(?:rounded-(?:[a-z]{1,2}-)?|h-)(${shaped.join('|')})(?:-(?:sm|md|lg))?!?$`,
+);
 
 /** Splits `data-[state=open]:p-1` into variants and utility, leaving `:` inside brackets alone. */
 const splitClass = (name: string) => {
@@ -70,7 +73,7 @@ export function classProblem(name: string, component?: string): string | undefin
   // In the default theme it looks right, because both tokens have the same value.
   const owner = COMPONENT_SHAPE.exec(utility)?.[1];
   if (owner && owner !== component) {
-    return `"${name}" is the shape of "${owner}" only. Use a shared one, such as "rounded-control".`;
+    return `"${name}" is the shape of "${owner}" only. Use a shared one, such as "rounded-control" or "h-10".`;
   }
   if (!generatesCss(name)) {
     return `"${name}" generates no CSS. Check its name: the tokens are in src/styles/generated/theme.css.`;

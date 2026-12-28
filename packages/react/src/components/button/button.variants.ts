@@ -35,9 +35,9 @@ export const buttonVariants = tv({
       },
     },
     size: {
-      sm: { root: 'h-8 px-3 text-sm' },
-      md: { root: 'h-10 px-4 text-sm' },
-      lg: { root: 'h-12 px-5 text-md' },
+      sm: { root: 'h-button-sm px-3 text-sm' },
+      md: { root: 'h-button-md px-4 text-sm' },
+      lg: { root: 'h-button-lg px-5 text-md' },
     },
     fullWidth: {
       true: { root: 'w-full' },

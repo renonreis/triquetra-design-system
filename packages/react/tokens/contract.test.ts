@@ -119,6 +119,21 @@ describe('token contract (spec 0001)', () => {
       { component: { button: { $type: 'color', radius: { $value: '{radius.full}' } } } },
       /button\.\$type: expected "dimension"/,
     ],
+    [
+      'one height for all the sizes',
+      { component: { button: { height: { $type: 'dimension', $value: '{space.12}' } } } },
+      /button\.height: unknown key "\$value"/,
+    ],
+    [
+      'a height for a size that no component has',
+      { component: { button: { height: { xl: { $type: 'dimension', $value: '{space.16}' } } } } },
+      /button\.height: unknown key "xl"/,
+    ],
+    [
+      'a height with the $type of a color',
+      { component: { button: { height: { lg: { $type: 'color', $value: '{space.12}' } } } } },
+      /height\.lg\.\$type: expected "dimension"/,
+    ],
   ])('rejects %s', (_, file, message) => {
     expect(checkGrammar(schema, 'theme', file).join('\n')).toMatch(message);
   });
@@ -126,10 +141,11 @@ describe('token contract (spec 0001)', () => {
   it('accepts in the groups of `component` the keys of any other group', () => {
     const keys = {
       $type: 'dimension',
-      $description: 'Corners.',
+      $description: 'Shape.',
       $extensions: { 'com.example.tool': { id: 1 } },
     };
-    const button = { ...keys, radius: { $value: '{radius.full}' } };
+    const height = { ...keys, lg: { $value: '{space.12}' } };
+    const button = { ...keys, radius: { $value: '{radius.full}' }, height };
     expect(checkGrammar(schema, 'theme', { component: { ...keys, button } })).toEqual([]);
   });
 
