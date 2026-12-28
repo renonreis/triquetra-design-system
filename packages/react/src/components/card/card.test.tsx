@@ -53,6 +53,22 @@ describe('Card', () => {
     expect(ref.current).not.toHaveClass('rounded-surface');
   });
 
+  // The size of the title comes after its line height, and used to take it away in `sm` and `lg`.
+  it.each(['sm', 'md', 'lg'] as const)(
+    'keeps the lines of the title close in %s, unless the app sets another height',
+    (size) => {
+      render(
+        <Card.Root size={size}>
+          <Card.Title>Ours</Card.Title>
+          <Card.Title className="leading-normal">Of the app</Card.Title>
+        </Card.Root>,
+      );
+      expect(screen.getByText('Ours')).toHaveClass('leading-tight');
+      expect(screen.getByText('Of the app')).toHaveClass('leading-normal');
+      expect(screen.getByText('Of the app')).not.toHaveClass('leading-tight');
+    },
+  );
+
   it('throws a helpful error when a part is used outside Card.Root', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     expect(() => render(<Card.Title>Orphan</Card.Title>)).toThrow(

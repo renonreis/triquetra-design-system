@@ -10,6 +10,8 @@ export type { VariantProps } from 'tailwind-variants/lite';
  */
 export const tv = createTV({
   twMerge: extendTailwindMerge({
+    // Our font sizes set no line height, unlike the ones of Tailwind, so they never replace one.
+    override: { conflictingClassGroups: { 'font-size': [] } },
     extend: {
       theme: {
         radius: ['control', 'surface', 'overlay', 'button', 'checkbox'],

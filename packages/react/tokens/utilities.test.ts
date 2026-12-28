@@ -62,6 +62,19 @@ describe('Merge with the classes of the app (src/tv.ts)', () => {
       .map((token) => token.utility);
     expect(tv({ base: utility })({ class: other })).toBe(other);
   });
+
+  // The font sizes of Tailwind set a line height too, so by default the merge takes them for one.
+  // Ours do not: without its own, the text would get the one of the page.
+  it.each(tokens.filter(({ path }) => path.startsWith('font.size.')))(
+    'does not take $utility for a line height',
+    ({ utility }) => {
+      const title = tv({ base: 'leading-tight', variants: { size: { any: utility } } });
+      expect(title({ size: 'any' })).toBe(`leading-tight ${utility}`);
+      expect(title({ size: 'any', class: 'leading-normal' })).toBe(`${utility} leading-normal`);
+      // This one sets both.
+      expect(title({ size: 'any', class: 'text-md/normal' })).toBe('text-md/normal');
+    },
+  );
 });
 
 // A theme that changes a token nobody reads changes nothing, and in the default theme it looks right.
