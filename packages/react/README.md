@@ -112,6 +112,31 @@ export function Intro() {
 
 A text with no component keeps the font, the color and the lines that `styles.css` gives to `body`.
 
+### Links
+
+`Link` goes in a text, with the size and the weight of what is around it, or on its own:
+
+```tsx
+import { Link, Text } from '@renonreis/triquetra';
+
+export function Help() {
+  return (
+    <>
+      <Text as="p">
+        Read <Link href="/guide">the guide</Link> first.
+      </Text>
+      <Link href="/privacy" tone="muted" underline="hover">
+        Privacy
+      </Link>
+    </>
+  );
+}
+```
+
+The line under the words is always there, because a color alone does not tell a link from a text. Only a link on its own, such as in a footer, can show it just under the pointer, with `underline="hover"`.
+
+With no `href`, such as when the data is missing, it is only text.
+
 ### Next.js (App Router) and React Server Components
 
 Each component is a client module (`'use client'`), so you can import it from a Server Component. Simple components such as `Button` render there directly. Compound components (`Card.Root`, `Dialog.Content`…) can't be accessed with a dot from a Server Component, so use them inside your own `'use client'` component:
@@ -134,6 +159,21 @@ export function ProfileCard() {
 ```
 
 `Card.Title` renders an `h3` by default. Use `asChild` to pick the heading level that fits your page outline.
+
+For the link of Next.js, put our `Link` around it, with `asChild`. This works in a Server Component too:
+
+```tsx
+import { Link } from '@renonreis/triquetra';
+import NextLink from 'next/link';
+
+export function BackLink() {
+  return (
+    <Link asChild>
+      <NextLink href="/projects">All projects</NextLink>
+    </Link>
+  );
+}
+```
 
 `createToaster` runs in the browser, so call it in a `'use client'` file. Render its `Toast` once, in the root layout, and import `toaster` in any client code that has something to say:
 

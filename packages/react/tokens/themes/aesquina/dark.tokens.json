@@ -4,7 +4,7 @@
     "$type": "color",
     "fg": {
       "link": {
-        "$value": "{brand.color.primary.400}"
+        "$value": "{brand.color.neutral.0}"
       },
       "disabled": {
         "$value": "{brand.color.neutral.500}"

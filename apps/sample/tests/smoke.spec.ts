@@ -65,6 +65,19 @@ test('a button rendered as a link reacts to the pointer', async ({ page }) => {
   await page.mouse.up();
 });
 
+test('the link of Next.js has the look of Link, in a Server Component', async ({ page }) => {
+  // The child of `asChild` comes from the server, so only a real page proves that it gets the classes.
+  const link = page.getByRole('link', { name: 'Back to the top' });
+  await expect(link).toHaveAttribute('href', '#top');
+  await expect(link).toHaveCSS('text-decoration-line', 'none');
+  expect((await link.boundingBox())?.height).toBe(24);
+  await link.hover();
+  await expect(link).toHaveCSS('text-decoration-line', 'underline');
+  await link.click();
+  await expect(page).toHaveURL(/#top$/);
+  expect(errors).toEqual([]);
+});
+
 test('loads the Geist font shipped by the package', async ({ page }) => {
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready;

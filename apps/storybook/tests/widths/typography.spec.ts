@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { Box, Flex, Heading, Text, type TextProps } from '@renonreis/triquetra';
 import { createElement } from 'react';
-import { EDGES, open, resize, tokens, WIDTHS } from './page.ts';
+import { AESQUINA, EDGES, open, resize, setTheme, SIZES, THEMES, tokens, WIDTHS } from './page.ts';
 
 // `Text` and `Heading` at each side of every width where the size may change. A size comes with the
 // height of its line and the space between its letters, so each check reads the three. In the default
@@ -10,11 +10,6 @@ import { EDGES, open, resize, tokens, WIDTHS } from './page.ts';
 
 // One worker for the file, so it loads the package once.
 test.describe.configure({ mode: 'default' });
-
-/** The names of the sizes: `xs`, `sm`… */
-const SIZES = Object.keys(tokens['triquetra/default/light'] ?? {}).flatMap(
-  (path) => /^font\.size\.(.+)$/.exec(path)?.[1] ?? [],
-);
 
 /** The size, the height of the line and the space between the letters, in px. */
 type Look = [size: number, line: number, letters: number];
@@ -46,18 +41,6 @@ const looks = async (page: Page, selector: string): Promise<Look[]> => {
   const px = (value: string) => (value === 'normal' ? 0 : round(Number.parseFloat(value)));
   return found.map(([size, line, letters]) => [px(size), px(line), px(letters)]);
 };
-
-/** Sets the brand and the theme on `<html>`, as an app does. */
-const setTheme = (page: Page, theme: string) => {
-  const [brand, name] = theme.split('/');
-  return page.evaluate((axes) => Object.assign(document.documentElement.dataset, axes), {
-    brand,
-    theme: name,
-  });
-};
-
-const AESQUINA = 'aesquina/aesquina';
-const THEMES = ['triquetra/default', AESQUINA];
 
 // No image shows this theme, and the other tests compare it with its own tokens.
 test('aesquina has bolder titles, closer lines and, in large sizes, closer letters', () => {

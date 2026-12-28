@@ -97,7 +97,7 @@ const Content = forwardRef<HTMLDivElement, TabsContentProps>(function TabsConten
  *
  * ## When not to use
  *
- * - To go to another page. Use links.
+ * - To go to another page. Use `Link`.
  * - To pick a value that is sent with a form. Use `RadioGroup`.
  * - For steps in a fixed order. Use one page per step.
  * - For content that people compare. Show it together, for example in one `Card` each.

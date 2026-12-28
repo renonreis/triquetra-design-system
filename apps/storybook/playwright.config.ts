@@ -9,7 +9,7 @@ import { defineConfig } from '@playwright/test';
  * The other three folders keep no image. tests/tokens switches brand, theme and mode in a plain page, and
  * in three stories to see which token a component reads. tests/preferences opens every story in high
  * contrast. tests/widths measures the layout components, `Text` and `Heading` at each width, because an
- * image shows only one.
+ * image shows only one, and what a `Link` does in a text and on its own.
  */
 export default defineConfig({
   testDir: 'tests',

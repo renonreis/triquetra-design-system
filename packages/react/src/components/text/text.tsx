@@ -44,6 +44,7 @@ const ELEMENTS: TextProps['as'][] = ['span', 'p', 'div', 'strong'];
  * - For the label, the help or the error of a field. Use `Field.Label`, `Field.HelperText` and
  *   `Field.ErrorText`: a screen reader reads them with the control.
  * - For a status or a count that stands out. Use `Badge`.
+ * - For a link. Use `Link`: it takes the size and the weight of the `Text` around it.
  *
  * ## Which size
  *
@@ -70,9 +71,9 @@ const ELEMENTS: TextProps['as'][] = ['span', 'p', 'div', 'strong'];
  * - `div`: a text with blocks inside, such as a list.
  * - `strong`: what matters more in a sentence. The browser writes it in bold, and `weight` changes
  *   that.
- * - For a link, a `time` or another element, use `asChild` around it. In an `.astro` file, write that
- *   element inside the `Text`: there the children arrive as HTML, not as React elements, so `asChild`
- *   loses its classes and its `id` with no warning.
+ * - For a `time` or another element, use `asChild` around it. In an `.astro` file, write that element
+ *   inside the `Text`: there the children arrive as HTML, not as React elements, so `asChild` loses its
+ *   classes and its `id` with no warning.
  *
  * ## Good to know
  *

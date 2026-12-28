@@ -1,11 +1,13 @@
-import { Button, Container, Flex, Heading, Text } from '@renonreis/triquetra';
+import { Button, Container, Flex, Heading, Link, Text } from '@renonreis/triquetra';
+import NextLink from 'next/link';
 import { DangerZoneCard } from './danger-zone-card';
 import { ModeSwitcher } from './mode-switcher';
 import { SignupCard } from './signup-card';
 
 // A Server Component. Triquetra ships as a client module ('use client'), so simple components
-// such as Button and Flex render here directly. Compound components (`Card.Root`,
-// `Dialog.Content`…) can't be dotted into from the server, so they live in client components.
+// such as Button and Flex render here directly, and Link takes the link of Next.js. Compound
+// components (`Card.Root`, `Dialog.Content`…) can't be dotted into from the server, so they live
+// in client components.
 export default function HomePage() {
   return (
     <Container size="sm" py="12">
@@ -17,10 +19,7 @@ export default function HomePage() {
             </Heading>
             <Text as="p" size="sm" tone="muted">
               Next.js App Router consuming{' '}
-              <a className="text-fg-link underline" href="https://triquetra.renon.dev">
-                @renonreis/triquetra
-              </a>
-              .
+              <Link href="https://triquetra.renon.dev">@renonreis/triquetra</Link>.
             </Text>
           </Flex>
           <ModeSwitcher />
@@ -35,6 +34,14 @@ export default function HomePage() {
           <SignupCard />
           <DangerZoneCard />
         </Flex>
+
+        <Text asChild size="sm">
+          <Flex as="footer" justify="end">
+            <Link asChild tone="muted" underline="hover">
+              <NextLink href="#top">Back to the top</NextLink>
+            </Link>
+          </Flex>
+        </Text>
       </Flex>
     </Container>
   );
