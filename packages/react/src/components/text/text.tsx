@@ -24,6 +24,9 @@ export interface TextProps extends HTMLArkProps<'span'> {
   truncate?: boolean;
 }
 
+/** What `as` takes. A template with no type checking may pass something else, or nothing. */
+const ELEMENTS: TextProps['as'][] = ['span', 'p', 'div', 'strong'];
+
 /**
  * A text of the page, in the sizes, the weights and the colors of the theme.
  *
@@ -84,7 +87,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
   { as, size, weight, tone, truncate, className, ...props },
   ref,
 ) {
-  const Tag = ark[as ?? 'span'] as typeof ark.span;
+  const Tag = ark[ELEMENTS.find((one) => one === as) ?? 'span'] as typeof ark.span;
   const sizes = classesOf(styles.size, size);
   const classes = styles.textVariants({
     weight,

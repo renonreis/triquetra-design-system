@@ -22,4 +22,4 @@ Check two things in your app:
 - A `letter-spacing` on the page, or around a component, no longer reaches a text with one of our sizes. Set it on the text.
 - `styles.css` gives `body` the lines of the theme, `font.line-height.normal`. In the `default` theme it is the 1.5 that the page already had. If your CSS sets another one on `html`, move it to `body`. If your app has its own Tailwind, add `line-height: var(--tq-font-line-height-normal)` to your `body` rule, or `leading-normal` to its classes.
 
-`styles.css` grows by 5.5 kB (0.4 kB in gzip) and the JavaScript by 1.8 kB (0.4 kB in gzip).
+`styles.css` grows by 5.5 kB (0.4 kB in gzip) and the JavaScript by 2 kB (0.5 kB in gzip).

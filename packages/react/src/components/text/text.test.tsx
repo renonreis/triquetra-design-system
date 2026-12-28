@@ -107,20 +107,15 @@ describe('Text', () => {
 
   // It is what a template with no type checking passes for data that is missing, or with a typo.
   it.each([
-    { as: null },
-    { size: null },
-    { size: 'huge' },
+    ...['as', 'size', 'weight', 'tone', 'truncate'].flatMap((prop) =>
+      [undefined, null, '', false, 'huge'].map((value) => ({ [prop]: value })),
+    ),
     { size: {} },
     { size: { initial: null, lg: 'huge' } },
-    { weight: null },
     { weight: 'semibold' },
-    { tone: null },
-    { tone: 'subtle' },
-    { truncate: null },
   ])('takes %o as nothing', (props) => {
-    const html = (given: unknown) =>
-      renderToStaticMarkup(<Text {...(given as TextProps)}>Hello</Text>);
-    expect(html(props)).toBe('<span>Hello</span>');
+    const html = renderToStaticMarkup(<Text {...(props as TextProps)}>Hello</Text>);
+    expect(html).toBe('<span>Hello</span>');
   });
 
   it('takes only the elements of a text, and the values of the theme', () => {

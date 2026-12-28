@@ -35,7 +35,7 @@ Each size also brings the space between its letters, a new token. It is zero in 
 - **AC-3**: A `Heading` has the font, the weight and the lines of the theme at every size, and the level does not change its look. Where it has no size, it has `xl`.
 - **AC-4**: In a browser, in the `default` theme and in `aesquina`, the size, the height of the lines and the space between the letters are the ones of the tokens. This holds for every size, on the last pixel before each width and on the first one from it: 639 and 640, 767 and 768, 1023 and 1024, 1279 and 1280.
 - **AC-5**: `truncate` keeps one line and cuts what does not fit. In a row, inside a `Box` with `grow`, it does not make the page wider than the screen.
-- **AC-6**: A value that is missing, `null` or unknown gives the same HTML as a component without that prop. A `Heading` with no level is an `h2`.
+- **AC-6**: In every prop, a value that is missing, `null`, empty or unknown gives the same HTML as a component without that prop. A `Heading` with no level is an `h2`.
 - **AC-7**: No value of any prop writes a `style` in the HTML of the server, and AC-4 and AC-5 hold in a page with `style-src 'self'` and no JavaScript.
 - **AC-8**: A class of the app replaces the one of the component, such as `text-lg` or `leading-tight`.
 - **AC-9**: `size` takes exactly the steps of `font.size.*`, and each class of the table is the one of its value at its width.
@@ -79,7 +79,7 @@ _Per width_ is one value, or one for some of the widths, as in [spec 0014](../00
 
 Both take a `ref`, a `className` and the attributes of HTML.
 
-A value that is not in the table gives no class and no error, because a template with no type checking may pass one. So does `null`, which such a template passes for data that is missing. A `Heading` with no level is an `h2`: without that, React writes `<undefined>` in the HTML, with no error.
+A value that is not in the table gives no class and no error, because a template with no type checking may pass one. So does `null`, which such a template passes for data that is missing. `as` follows the same rule: with nothing, or with an element that is not in the table, a `Text` is a `span` and a `Heading` is an `h2`. React alone would write `<undefined>` or `<h7>` in the HTML with no error, and stop the whole page with an empty text.
 
 The browser writes `strong` in bold, and `weight` changes that.
 
@@ -151,7 +151,7 @@ Two PRs, one on top of the other.
 - A size now sets the space between its letters. A `letter-spacing` that the app writes on the page, or around a component, no longer reaches the components. It has to be on the element itself.
 - An app that writes `line-height` on `html` has to move it to `body`, because the `body` of `styles.css` has one now.
 - A new step in `font.size.*` also goes into the table and into `font.letter-spacing.*`. A test fails without them.
-- `styles.css` grows from 74.7 to 80.1 KiB (gzip, from 11.2 to 11.6) and `index.js` from 57.4 to 59.1 KiB (gzip, from 12.2 to 12.6), for everyone who loads them.
+- `styles.css` grows from 74.7 to 80.1 KiB (gzip, from 11.2 to 11.6) and `index.js` from 57.4 to 59.3 KiB (gzip, from 12.2 to 12.7), for everyone who loads them.
 
 **Neutral**:
 

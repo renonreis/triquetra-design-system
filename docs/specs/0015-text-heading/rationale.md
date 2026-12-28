@@ -45,7 +45,7 @@ Each choice, with its runner up:
 
 - **Names and shape of the API**: `Text`, `Heading`, `as`, `size`, `weight` and `truncate` come from Radix Themes ([Text](https://www.radix-ui.com/themes/docs/components/text), [Heading](https://www.radix-ui.com/themes/docs/components/heading)), as the layout components do. They are references of API: no code and no text comes from them. Runner up: our own names.
 - **`as` is required in `Heading`.** The W3C asks for an outline that skips no level ([Headings](https://www.w3.org/WAI/tutorials/page-structure/headings/)), and only who writes the page knows it. Runner up: `h1` when it is missing, as in Radix, which gives a page with many `h1` and no warning.
-- **An `h2` when the level is missing anyway.** Only a template with no type checking gets there. An `h2` is a part of the page, which is what most titles are. Runner up: an error, which would stop the whole page for a mistake that the reader can live with.
+- **An `h2` when the level is missing or unknown anyway.** Only a template with no type checking gets there, such as one that asks for an `h7` in a deep list of data. An `h2` is a part of the page, which is what most titles are. Runner up: an error, which would stop the whole page for a mistake that the reader can live with.
 - **`Text` with no default size, weight and color.** With one, a `Text` inside a title or a button would have to undo it. Runner up: `md` in the normal color, which reads well alone and breaks inside everything else.
 - **The height of the lines only with a size.** `leading-normal` on a `Text` with no size, inside a title, makes the lines of the title taller. Runner up: always, which is simpler to say.
 - **The space between the letters as a token per size.** The letters of a title get closer as the title grows, so each size needs its own value. DTCG has no `em`, so the values are in `rem`, and one value for all the sizes would be wrong in most of them. Runner up: one space for every title, applied by `Heading`. A large price in a `Text` would not get it, and a small text inside a title would.
@@ -63,9 +63,9 @@ Ask first items: the new public API, the new tokens and the changes to the `aesq
 
 A prototype was tested before this spec. The build fixed six things in it:
 
-- A `Heading` with no `as` wrote `<undefined class="…">`, with no error.
+- A `Heading` with no `as` wrote `<undefined class="…">`, with no error. In both components, an empty text in `as` stopped the whole page.
 - `size={null}`, or a size with a typo, left a `Text` with only the height of the lines.
 - `size={{ lg: '2xl' }}` left a `Heading` with no size below 1024 px. In a `Text`, the same value also changed the lines below 1024 px, where the size was still the one around it.
-- `truncate={null}` took `text-balance` away from a title.
+- `truncate={null}`, or an empty text, took `text-balance` away from a title.
 - A comment said that `as` never changes the look of a `Text`. The browser writes `strong` in bold.
 - One story of `Tabs` stopped testing what it should. It made the tabs wider with a `letter-spacing` on the block around them, and that no longer reaches a text with a size.

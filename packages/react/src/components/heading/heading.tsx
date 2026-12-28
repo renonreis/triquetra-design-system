@@ -16,6 +16,9 @@ export interface HeadingProps extends Omit<HTMLArkProps<'h2'>, 'asChild'> {
   truncate?: boolean;
 }
 
+/** What `as` takes. A template with no type checking may pass something else, or nothing. */
+const LEVELS: HeadingProps['as'][] = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
+
 /**
  * The title of a page, or of one of its parts.
  *
@@ -62,10 +65,10 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(function Hea
   { as: level, size, truncate, className, ...props },
   ref,
 ) {
-  // The types ask for a level, but a template with no type checking may leave it out or pass `null`.
-  const Tag = ark[(level as typeof level | null | undefined) ?? 'h2'];
+  const Tag = ark[LEVELS.find((one) => one === level) ?? 'h2'];
   const classes = headingVariants({
-    truncate: truncate ?? false,
+    // Both values have a class, so anything else, such as `null`, has to be one of them.
+    truncate: truncate === true,
     className: [classesOf(text.size, size), className],
   });
   return <Tag ref={ref} className={classes} {...props} />;

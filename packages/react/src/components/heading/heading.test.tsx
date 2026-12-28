@@ -64,17 +64,16 @@ describe('Heading', () => {
     expect(ref.current).toHaveAttribute('tabindex', '-1');
   });
 
-  // It is what a template with no type checking passes for data that is missing, or with a typo.
-  // Without a level, React would write `<undefined>`, with no error.
+  // It is what a template with no type checking passes for data that is missing, or with a typo. React
+  // would write `<undefined>` or `<h7>` with no error, and stop the page with an empty text.
   it.each([
     {},
-    { as: undefined },
-    { as: null },
-    { size: null },
-    { size: 'huge' },
+    ...['as', 'size', 'truncate'].flatMap((prop) =>
+      [undefined, null, '', false, 'huge'].map((value) => ({ [prop]: value })),
+    ),
+    { as: 'h7' },
     { size: {} },
     { size: { initial: null, lg: 'huge' } },
-    { truncate: null },
   ])('takes %o as an h2 with nothing else', (props) => {
     const html = renderToStaticMarkup(
       <Heading {...(props as unknown as HeadingProps)}>Projects</Heading>,
