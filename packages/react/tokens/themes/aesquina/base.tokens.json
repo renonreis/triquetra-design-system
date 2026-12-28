@@ -60,7 +60,7 @@
     "checkbox": {
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.radius.md}"
+        "$value": "{primitive.radius.none}"
       }
     }
   }
