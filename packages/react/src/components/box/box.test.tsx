@@ -1,7 +1,11 @@
 import { render, screen, within } from '@testing-library/react';
 import { createRef } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { axe } from '../../test/axe.js';
+import { Container } from '../container/index.js';
+import { Flex } from '../flex/index.js';
+import { Grid } from '../grid/index.js';
 import { Box, type BoxProps } from './box.js';
 
 describe('Box', () => {
@@ -122,6 +126,20 @@ describe('Box', () => {
     render(<Box {...props}>Text</Box>);
     expect(screen.getByText('Text')).not.toHaveAttribute('class');
   });
+
+  // It is what a template with no type checking passes for data that is missing. React would write
+  // `<null>`, or stop the page with an empty text.
+  it.each([null, '', false])(
+    'is a div with %o in as, and so are Flex, Grid and Container',
+    (as) => {
+      const props = { as } as unknown as BoxProps;
+      for (const Part of [Box, Flex, Grid, Container]) {
+        const html = renderToStaticMarkup(<Part {...props}>Text</Part>);
+        expect(html).toBe(renderToStaticMarkup(<Part>Text</Part>));
+        expect(html).toMatch(/^<div[ >]/);
+      }
+    },
+  );
 
   it('takes only the elements that group content', () => {
     // @ts-expect-error a form goes in asChild
