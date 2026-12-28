@@ -7,6 +7,8 @@ export const buttonVariants = tv({
       'rounded-button font-body font-medium whitespace-nowrap select-none',
       'transition-colors duration-fast',
       'focus-visible:focus-ring',
+      // In high contrast the browser drops the background, the only edge a button has.
+      'forced-colors:border',
       'disabled:cursor-not-allowed disabled:bg-bg-disabled disabled:text-fg-disabled',
       'aria-busy:cursor-progress',
     ],

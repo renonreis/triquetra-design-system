@@ -35,6 +35,8 @@ Set `data-mode="light|dark"` (and optionally `data-brand` and `data-theme`) on `
 
 When the system asks for reduced motion, the duration tokens are zero in every theme, so no transition takes time. The spinner of a loading `Button` still turns.
 
+In high contrast (forced colors, such as the contrast themes of Windows), the browser replaces the colors and drops the shadows. The components keep their edges and their states with borders, and a disabled text takes the gray of the system.
+
 | Entry point                        | Contents                                                                     |
 | ---------------------------------- | ---------------------------------------------------------------------------- |
 | `@renonreis/triquetra`             | Components and their prop types                                              |

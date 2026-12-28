@@ -23,8 +23,12 @@ export const tabsVariants = tv({
       },
       // Selected tab raised as a surface inside a subtle track.
       enclosed: {
-        list: 'gap-1 rounded-control bg-bg-subtle p-1',
-        trigger: 'rounded-control data-[selected]:bg-bg-surface data-[selected]:shadow-sm',
+        list: 'gap-1 rounded-control bg-bg-subtle p-1 forced-colors:border',
+        trigger: [
+          'rounded-control data-[selected]:bg-bg-surface data-[selected]:shadow-sm',
+          // Only the selected tab has a border. The others keep its room, so no label moves.
+          'forced-colors:not-data-[selected]:mx-px forced-colors:data-[selected]:border',
+        ],
       },
     },
     size: {
@@ -50,18 +54,23 @@ export const tabsVariants = tv({
       // would sit outside the scroll area, where the selected tab cannot cover it. The focus ring is
       // inside the tab, so the scroll area never cuts it.
       class: {
-        list: 'after:h-px after:grow after:self-end after:bg-border-default',
+        list: 'after:h-px after:grow after:self-end after:bg-border-default forced-colors:after:border-t',
         trigger: [
           'relative rounded-t-control border-b-2 focus-visible:-outline-offset-2',
           'before:absolute before:inset-x-0 before:top-full before:mt-px before:h-px before:bg-border-default',
-          'data-[selected]:before:hidden',
+          'data-[selected]:before:hidden forced-colors:before:border-t',
+          // High contrast also shows the transparent border of the other tabs.
+          'forced-colors:data-[selected]:border-b-4',
         ],
       },
     },
     {
       variant: 'line',
       orientation: 'vertical',
-      class: { list: 'border-r', trigger: '-mr-px rounded-l-control border-r-2' },
+      class: {
+        list: 'border-r',
+        trigger: '-mr-px rounded-l-control border-r-2 forced-colors:data-[selected]:border-r-4',
+      },
     },
     // Keep the enclosed track as tall (or wide) as its tabs; the vertical line rule still stretches.
     {

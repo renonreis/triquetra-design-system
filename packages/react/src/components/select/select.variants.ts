@@ -42,6 +42,7 @@ export const selectVariants = tv({
     item: [
       'flex cursor-pointer items-center justify-between gap-2 rounded-control px-2 py-1 text-fg-default select-none',
       'data-highlighted:bg-bg-subtle',
+      'forced-colors:data-highlighted:focus-ring forced-colors:data-highlighted:-outline-offset-2',
       'data-[state=checked]:font-medium',
       'data-disabled:cursor-not-allowed data-disabled:text-fg-disabled',
     ],

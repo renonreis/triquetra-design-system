@@ -7,7 +7,7 @@ export const switchVariants = tv({
       'cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default',
     ],
     control: [
-      'inline-flex shrink-0 items-center rounded-full p-1',
+      'inline-flex shrink-0 items-center rounded-full p-1 forced-colors:border',
       // The time of the thumb, not of a color: they change together.
       'bg-border-strong transition-colors duration-normal',
       'data-hover:not-data-readonly:bg-fg-muted',
@@ -19,9 +19,13 @@ export const switchVariants = tv({
       'data-invalid:data-focus-visible:focus-ring data-invalid:data-focus-visible:outline-border-negative',
       // Two attributes, so they outrank the single-attribute checked fill.
       'data-disabled:bg-bg-disabled data-disabled:data-[state=checked]:bg-bg-disabled',
+      // The color of the borders in high contrast, here and in the thumb.
+      'data-disabled:text-fg-disabled',
     ],
     thumb: [
       'rounded-full bg-bg-surface shadow-sm',
+      // In high contrast, a ring while off and a disc while on (`size`), in the middle of its end.
+      'forced-colors:-ms-px forced-colors:border forced-colors:data-disabled:bg-bg-surface',
       'transition-transform duration-normal',
       'data-[state=checked]:bg-action-primary-fg',
       'data-disabled:bg-fg-disabled data-disabled:shadow-none data-disabled:data-[state=checked]:bg-fg-disabled',
@@ -33,17 +37,26 @@ export const switchVariants = tv({
     size: {
       sm: {
         control: 'h-5 w-8',
-        thumb: 'size-3 data-[state=checked]:translate-x-3 rtl:data-[state=checked]:-translate-x-3',
+        thumb: [
+          'size-3 data-[state=checked]:translate-x-3 rtl:data-[state=checked]:-translate-x-3',
+          'forced-colors:data-[state=checked]:border-6',
+        ],
         label: 'text-sm leading-5',
       },
       md: {
         control: 'h-6 w-10',
-        thumb: 'size-4 data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4',
+        thumb: [
+          'size-4 data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4',
+          'forced-colors:data-[state=checked]:border-8',
+        ],
         label: 'text-sm leading-6',
       },
       lg: {
         control: 'h-8 w-12',
-        thumb: 'size-6 data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4',
+        thumb: [
+          'size-6 data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4',
+          'forced-colors:data-[state=checked]:border-12',
+        ],
         label: 'text-md leading-8',
       },
     },

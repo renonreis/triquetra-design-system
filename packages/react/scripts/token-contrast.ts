@@ -30,16 +30,22 @@ export interface ContrastPair {
   min: number;
 }
 
+const contrastOf = (token: { $extensions?: unknown }): Contrast => {
+  const extensions = token.$extensions as Record<string, { contrast?: Contrast }> | undefined;
+  return extensions?.[NAMESPACE]?.contrast ?? {};
+};
+
 const colorsIn = (files: TokenTree[]): Map<string, Contrast> =>
   new Map(
     files
       .flatMap((file) => [...tokensIn(file)])
       .filter(([path]) => path.startsWith('color.'))
-      .map(([path, { token }]) => {
-        const extensions = token.$extensions as Record<string, { contrast?: Contrast }> | undefined;
-        return [path.slice('color.'.length), extensions?.[NAMESPACE]?.contrast ?? {}];
-      }),
+      .map(([path, { token }]) => [path.slice('color.'.length), contrastOf(token)]),
   );
+
+/** The color of a disabled text, such as `color.fg.disabled`. */
+export const isDisabledText = (token: { path: string[]; $extensions?: unknown }) =>
+  token.path[0] === 'color' && token.path[1] === 'fg' && contrastOf(token).exempt === 'disabled';
 
 /** The pairs the colors of a theme declare. Pass every file of the theme that holds colors. */
 export const contrastPairs = (...files: TokenTree[]): ContrastPair[] =>

@@ -25,11 +25,12 @@ export const menuVariants = tv({
       // An icon passed as a direct child is 16 px and keeps its size next to the label.
       '[&>svg]:size-4 [&>svg]:shrink-0',
       'data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-highlighted:bg-bg-subtle',
+      'forced-colors:data-highlighted:focus-ring forced-colors:data-highlighted:-outline-offset-2',
     ],
     itemGroup: 'flex flex-col gap-1',
     itemGroupLabel: 'px-2 py-1 text-xs leading-normal font-medium text-fg-muted',
     // `-mx-1` runs the line from border to border across the list's 4 px inset.
-    separator: '-mx-1 h-px shrink-0 border-0 bg-border-default',
+    separator: '-mx-1 h-px shrink-0 border-0 bg-border-default forced-colors:border-t',
   },
   variants: {
     // Of one item, not of the menu. An icon draws in the text color, and `data-disabled:` wins over
