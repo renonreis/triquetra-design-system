@@ -203,6 +203,19 @@
         "$type": "dimension",
         "$value": "{radius.control}",
         "$description": "Corners of Button."
+      },
+      "height": {
+        "$type": "dimension",
+        "$description": "Height of Button, by size.",
+        "sm": {
+          "$value": "{space.8}"
+        },
+        "md": {
+          "$value": "{space.10}"
+        },
+        "lg": {
+          "$value": "{space.12}"
+        }
       }
     },
     "checkbox": {

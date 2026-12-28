@@ -121,6 +121,32 @@
                   "const": "dimension"
                 }
               }
+            },
+            "height": {
+              "description": "One token per size of the component.",
+              "type": "object",
+              "properties": {
+                "$type": {
+                  "const": "dimension"
+                },
+                "$description": {
+                  "type": "string"
+                },
+                "$extensions": {
+                  "type": "object"
+                }
+              },
+              "patternProperties": {
+                "^(sm|md|lg)$": {
+                  "$ref": "#/$defs/token",
+                  "properties": {
+                    "$type": {
+                      "const": "dimension"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false
             }
           },
           "additionalProperties": false

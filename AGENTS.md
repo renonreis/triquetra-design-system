@@ -157,9 +157,11 @@ Hierarchy: **Brand → Theme → Mode (light/dark)**.
 1. **Primitive** (`tokens/primitives`, root group `primitive`): raw values, such as `primitive.color.blue.500`. Never emitted as CSS variables. Only brands reference them.
 2. **Brand** (`tokens/brands/<brand>.tokens.json`, root group `brand`): roles such as `brand.color.primary.900`, `brand.color.secondary.600`, `brand.color.neutral.*`, `brand.font.family.sans` and `brand.radius.control`. Emitted as `--tq-brand-*` and scoped by `[data-brand]`. Every brand must define exactly the same paths as the default brand.
 3. **Semantic** (`tokens/themes/<theme>/`): intent-based, such as `color.bg.surface`, `color.fg.muted`, `color.border.focus`, `color.action.primary.bg`, `radius.control` and `shadow.md`. Semantic tokens reference brand roles, so they are emitted as `var(--tq-brand-…)` and work with any brand. `base` holds mode-agnostic tokens. `light` and `dark` hold colors and shadows.
-4. **Component** (`component.<name>` in `base`, sparing): the shape of one component, by the name of its folder, such as `component.button.radius`. It holds only `radius`, an alias to `radius.*` or `primitive.radius.*`; colors stay semantic. The `default` theme points it at the shared token, so a theme that changes only `radius.control` still changes `Button`. Add one only when a theme has to change one component and not the others.
+4. **Component** (`component.<name>` in `base`, sparing): the shape of one component, by the name of its folder, such as `component.button.radius`. It holds only `radius`, an alias to `radius.*` or `primitive.radius.*`, and `height`, one alias per size (`sm`, `md`, `lg`) to `space.*` or `primitive.space.*`; colors stay semantic. The `default` theme points them at the shared tokens, so a theme that changes only `radius.control` still changes `Button`. Add one only when a theme has to change one component and not the others.
 
 For pill buttons, a theme changes `component.button.radius`. Never point `radius.control` at `full`: a Checkbox becomes a circle, like a Radio, and the border of a Textarea cuts its text. With 8 px or more there, the small Checkbox (16 px) is already a circle, so the theme also changes `component.checkbox.radius`.
+
+`Button`, `Input` and `Select` have the same height at each size, so they line up on a row. A theme that changes `component.button.height` undoes that for the size it changes. `aesquina` changes only `lg`, the size for the one goal of a view: next to an `lg` field, its button takes the height of the field with `className="h-12"`.
 
 Themes: `default` is complete and mandatory. Another theme (such as `aesquina`, for the brand of the same name) contains **only overrides** on top of `default`. If it overrides a token in one mode, it must also override it in the other.
 
@@ -179,7 +181,7 @@ Rules:
   - another theme defines a token that `default` doesn't have, or gives it another `$type`, `$description`, `$extensions` or `$deprecated` (it may leave out the last three)
   - an alias points to a token that doesn't exist, or back to itself
   - a token points outside the source of its own group (`scripts/token-rules.ts`), such as a semantic color at a `primitive.*` instead of a brand role, or a radius at a spacing primitive
-  - a `component.<name>` holds anything other than `radius`, such as a color
+  - a `component.<name>` holds anything other than `radius` and `height`, such as a color
   - a token above the primitives holds a literal value (only `color.bg.overlay` and `shadow.*` may)
   - a mode file holds anything other than colors and shadows
   - a color named after a status role (`status.negative.fg`, `border.negative`) uses another role (`neutral` is allowed)
@@ -196,26 +198,27 @@ Rules:
   - Dialog, Menu, Popover, Select and Tooltip open in `body`, so they follow `<html>`, not the part that opens them.
 - Tailwind utilities map 1:1 to semantic tokens (`packages/react/src/styles/generated/theme.css`). The default Tailwind theme is disabled (`--*: initial`), so palette classes such as `bg-blue-500` don't exist:
 
-  | Token                     | Utility                |
-  | ------------------------- | ---------------------- |
-  | `color.bg.surface`        | `bg-bg-surface`        |
-  | `color.fg.muted`          | `text-fg-muted`        |
-  | `color.border.strong`     | `border-border-strong` |
-  | `color.action.primary.bg` | `bg-action-primary-bg` |
-  | `color.border.focus`      | `ring-border-focus`    |
-  | `radius.control`          | `rounded-control`      |
-  | `shadow.md`               | `shadow-md`            |
-  | `space.4`                 | `p-4`, `gap-4`… (1rem) |
-  | `size.container.md`       | `max-w-md` (28rem)     |
-  | `font.size.sm`            | `text-sm`              |
-  | `font.weight.medium`      | `font-medium`          |
-  | `font.family.mono`        | `font-mono`            |
-  | `font.line-height.tight`  | `leading-tight`        |
-  | `motion.duration.fast`    | `duration-fast`        |
-  | `motion.easing.standard`  | `ease-standard`        |
-  | `border-width.focus`      | `border-focus`         |
-  | `z-index.overlay`         | `z-overlay`            |
-  | `component.button.radius` | `rounded-button`       |
+  | Token                        | Utility                |
+  | ---------------------------- | ---------------------- |
+  | `color.bg.surface`           | `bg-bg-surface`        |
+  | `color.fg.muted`             | `text-fg-muted`        |
+  | `color.border.strong`        | `border-border-strong` |
+  | `color.action.primary.bg`    | `bg-action-primary-bg` |
+  | `color.border.focus`         | `ring-border-focus`    |
+  | `radius.control`             | `rounded-control`      |
+  | `shadow.md`                  | `shadow-md`            |
+  | `space.4`                    | `p-4`, `gap-4`… (1rem) |
+  | `size.container.md`          | `max-w-md` (28rem)     |
+  | `font.size.sm`               | `text-sm`              |
+  | `font.weight.medium`         | `font-medium`          |
+  | `font.family.mono`           | `font-mono`            |
+  | `font.line-height.tight`     | `leading-tight`        |
+  | `motion.duration.fast`       | `duration-fast`        |
+  | `motion.easing.standard`     | `ease-standard`        |
+  | `border-width.focus`         | `border-focus`         |
+  | `z-index.overlay`            | `z-overlay`            |
+  | `component.button.radius`    | `rounded-button`       |
+  | `component.button.height.lg` | `h-button-lg`          |
 
 - After editing tokens, run `pnpm --filter @renonreis/triquetra tokens:build` (`dev`, `test`, `build` and `prepare` already run it). Commit only the source JSON. Generated files are git-ignored.
 - **Contract** ([spec 0001](docs/specs/0001-token-contract-paper-parity/index.md)): the token files are the contract a future token manager reads and writes. `tokens/contract.schema.json` holds the per file grammar, and `scripts/token-rules.ts` and `scripts/token-contrast.ts` the rules across files. `validate()` runs them all. Change the schema and the spec together.
@@ -287,7 +290,7 @@ A component is **ready** when it has that section, tests of its behavior, tests 
 
 - Wrap an **Ark UI** primitive when one exists (Field, Dialog, Menu…). Use `ark.<element>` for simple elements. Do not reimplement focus management, keyboard handling or ARIA that Ark already provides.
 - All styling goes through `tv()` in `<name>.variants.ts`. Use **semantic token utilities only**: no hex values, no arbitrary values (`bg-[#…]`, `p-[13px]`), no primitive palette classes, no number in `duration-`, `delay-`, `z-` or `outline-`. `scripts/class-rules.test.ts` fails on those and on a class that generates no CSS, such as a token name with a typo.
-- A utility with the name of a component, such as `rounded-button`, is for that component only: `scripts/class-rules.test.ts` fails when another one uses it, and `tokens/utilities.test.ts` when its own component doesn't. In the default theme a mix-up looks right, so no image shows it.
+- A utility with the name of a component, such as `rounded-button` or `h-button-lg`, is for that component only: `scripts/class-rules.test.ts` fails when another one uses it, and `tokens/utilities.test.ts` when its own component doesn't. In the default theme a mix-up looks right, so no image shows it.
 - Import `tv` from `src/tv.ts`, never from `tailwind-variants` (ESLint fails): only ours knows the names of the tokens, so a class of the app replaces the one of the component. `tokens/utilities.test.ts` fails when a new token is missing there.
 - **Motion:** a change of color is `duration-fast`, what turns or slides is `duration-normal`, a large surface is `duration-slow`. Don't write `motion-reduce:` or `motion-safe:`: with reduced motion, the tokens are already zero.
 - **High contrast** (forced colors): the browser replaces the colors and drops the shadows. A shape that only a background or a shadow draws needs `forced-colors:border`, and a state needs more than a color, such as a thicker border. A disabled text needs only `text-fg-disabled`, which takes the gray of the system. `apps/storybook/tests/preferences` opens every story that way and fails when a shape is gone. It can't guess the states: add a new one to its list.

@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-20
 **Status**: Accepted
+**Amended**: 2026-12-28, `component.<name>` also holds `height`, one token per size, with `component.button.height`. Before, `Button` took its height from the spacing scale, as `Input` does, so no theme could make its large button taller.
 **Amended**: 2026-12-27, a test keeps the rule on breaking changes, and a token leaves only after a release that says so. Before, nothing checked it: renaming `color.fg.muted` everywhere passed every test, with any changeset.
 **Amended**: 2026-12-27, the root group `component`, the shape of one component, with `component.button.radius`. It stays in code only. Before, `radius.control` was the corner of ten components at once, so a theme with pill buttons also turned Checkbox into a circle.
 **Amended**: 2026-12-27, two semantic root groups, `border-width` (the focus ring) and `z-index` (the layer of the overlays), with their primitives. Both stay in code only, like shadow and motion. Before, components wrote these numbers themselves, so no theme could change them.
@@ -46,7 +47,7 @@ The DTCG files stay the only place tokens are defined; Paper receives a generate
 **Per file grammar** (what `contract.schema.json` encodes, AC-1):
 
 - A group is an object whose keys are token or group names, plus optional `$type`, `$description`, `$extensions`. A token is an object with `$value`, plus optional `$type`, `$description`, `$extensions`, `$deprecated`. `$type` is inherited from the nearest ancestor group; every token must resolve to one.
-- `component` holds one group per component, named after its folder (`button`), with only `radius`, a `dimension`. The schema has no list of names: a test checks that each one is a component (_Reach_). Colors stay semantic, where each one declares its contrast.
+- `component` holds one group per component, named after its folder (`button`), with only `radius`, a `dimension`, and `height`, a group with one `dimension` per size (`sm`, `md`, `lg`). The schema has no list of component names: a test checks that each one is a component (_Reach_). Colors stay semantic, where each one declares its contrast.
 - Segment names: lowercase letters, digits and single inner hyphens (`0`, `2xl`, `line-height`, `bg-hover`), matching `^[a-z0-9]+(-[a-z0-9]+)*$`.
 - Alias: the whole `$value` is `{segment(.segment)*}`; no partial string aliases.
 - `$extensions`: an object, any content (reserved for tools), except `dev.renon.triquetra` on a token, which holds only `contrast` (below).
@@ -66,8 +67,8 @@ The DTCG files stay the only place tokens are defined; Paper receives a generate
 - **Grammar**: every file follows `contract.schema.json`, as in `contract.test.ts`.
 - **Files**: the default brand and theme exist; the default theme has both mode files; a theme never has only one mode file.
 - **Parity**: every brand has exactly the default brand's token paths; light and dark have the same paths; any other theme holds only paths the default theme has in the same file. The `$type` of a path never changes. `$description`, `$extensions` and `$deprecated` are equal in light and dark; another theme may leave them out, not change them.
-- **Targets**: each token points at the source of its own group (brand roles at primitives of the same kind; semantic colors at brand roles or at a `color.*` path of the same file; `component.<name>.radius` at `radius.*` or `primitive.radius.*`; the other semantics at brand roles or primitives of the same kind); only `color.bg.overlay` and `shadow.*` hold literal values; mode files hold only `color` and `shadow`; a color named after a status role (each group of `color.status` in the default theme) uses that role or `neutral`.
-- **Reach**: every semantic token has a Tailwind theme key. `tokens/utilities.test.ts` compiles `theme.css` and checks that each key gives a utility with the variable of its token. The key of a component token has the name of the component, not of a step: `component.button.radius` gives `rounded-button`. The same test checks that the component uses it, and `scripts/class-rules.test.ts` that no other one does.
+- **Targets**: each token points at the source of its own group (brand roles at primitives of the same kind; semantic colors at brand roles or at a `color.*` path of the same file; `component.<name>.radius` at `radius.*` or `primitive.radius.*`; `component.<name>.height.<size>` at `space.*` or `primitive.space.*`; the other semantics at brand roles or primitives of the same kind); only `color.bg.overlay` and `shadow.*` hold literal values; mode files hold only `color` and `shadow`; a color named after a status role (each group of `color.status` in the default theme) uses that role or `neutral`.
+- **Reach**: every semantic token has a Tailwind theme key. `tokens/utilities.test.ts` compiles `theme.css` and checks that each key gives a utility with the variable of its token. The key of a component token has the name of the component, not of a step: `component.button.radius` gives `rounded-button`, and `component.button.height.lg` gives `h-button-lg`. The same test checks that the component uses it, and `scripts/class-rules.test.ts` that no other one does.
 - **Description**: in the default theme, every `color.*` and `shadow.*` token has its own `$description`; in the other groups, the token or its group has one.
 - **Contrast**: in the default theme, every color declares a pair, is the background of one, or is exempt; every background exists.
 

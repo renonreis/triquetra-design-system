@@ -1,5 +1,5 @@
 {
-  "$description": "Theme of the aesquina brand: pill buttons, a Checkbox that stays a square, and text that starts at 14 px.",
+  "$description": "Theme of the aesquina brand: pill buttons with a taller large size, a Checkbox that stays a square, and text that starts at 14 px.",
   "font": {
     "weight": {
       "$type": "fontWeight",
@@ -28,6 +28,12 @@
       "radius": {
         "$type": "dimension",
         "$value": "{radius.full}"
+      },
+      "height": {
+        "$type": "dimension",
+        "lg": {
+          "$value": "{primitive.space.14}"
+        }
       }
     },
     "checkbox": {

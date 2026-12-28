@@ -113,14 +113,25 @@ test('in high contrast, a disabled text is gray in all of them', async ({ page }
   await expectInAll(page, { '--tq-color-fg-disabled': 'GrayText' });
 });
 
-// The tests above pass even when a component reads the wrong variable. These stories show every size
-// and, for Button, every variant, because one of them alone could keep the corners of the controls.
-for (const [story, element, token] of [
-  ['components-button--sizes', 'button', 'component.button.radius'],
-  ['components-input--sizes', 'input', 'radius.control'],
-  ['components-checkbox--sizes', '[data-part="control"]', 'component.checkbox.radius'],
+// The tests above pass even when a component reads the wrong variable. These stories show every size,
+// from small to large, and, for Button, every variant, because one of them alone could keep the shape
+// of the controls.
+for (const [story, element, corner, heights] of [
+  [
+    'components-button--sizes',
+    'button',
+    'component.button.radius',
+    ['component.button.height.sm', 'component.button.height.md', 'component.button.height.lg'],
+  ],
+  ['components-input--sizes', 'input', 'radius.control', ['space.8', 'space.10', 'space.12']],
+  [
+    'components-checkbox--sizes',
+    '[data-part="control"]',
+    'component.checkbox.radius',
+    ['space.4', 'space.5', 'space.6'],
+  ],
 ] as const) {
-  test(`${story} takes its corners from ${token}`, async ({ page }) => {
+  test(`${story} takes its shape from ${corner} and ${heights.join(', ')}`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${story}&viewMode=story`);
     const elements = page.locator(`#storybook-root ${element}`);
     await expect(elements.first()).toBeVisible();
@@ -130,11 +141,19 @@ for (const [story, element, token] of [
         brand,
         theme,
       });
-      const corners = await elements.evaluateAll((all) =>
-        all.map((one) => getComputedStyle(one).borderRadius),
+      const shapes = await elements.evaluateAll((all) =>
+        all.map((one) => {
+          const { borderRadius, height } = getComputedStyle(one);
+          return { borderRadius, height };
+        }),
       );
-      const corner = build.values[`${brand}/${theme}/light`]?.[token]?.value;
-      expect([...new Set(corners)], `${brand}/${theme}`).toEqual([corner]);
+      const value = (path: string) =>
+        String(build.values[`${brand}/${theme}/light`]?.[path]?.value).replace(
+          /^([\d.]+)rem$/,
+          (_, rem: string) => `${String(Number(rem) * 16)}px`,
+        );
+      const sizes = heights.map((path) => ({ borderRadius: value(corner), height: value(path) }));
+      expect(shapes, `${brand}/${theme}`).toEqual(shapes.map((_, i) => sizes[i % sizes.length]));
     }
   });
 }

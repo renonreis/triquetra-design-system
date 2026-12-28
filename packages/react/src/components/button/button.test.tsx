@@ -70,6 +70,17 @@ describe('Button', () => {
     expect(ref.current).toHaveClass('mt-4');
   });
 
+  it('takes the height the app gives it, such as the one of the input beside it', () => {
+    render(
+      <Button size="lg" className="h-12">
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button).toHaveClass('h-12');
+    expect(button).not.toHaveClass('h-button-lg');
+  });
+
   it('renders the child element with asChild', () => {
     render(
       <Button asChild>

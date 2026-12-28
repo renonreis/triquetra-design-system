@@ -44,6 +44,8 @@ export interface ButtonProps extends HTMLArkProps<'button'>, ButtonVariants {
  *   or an `Alert`.
  * - `lg`: a view with little on it and one goal, such as signing in.
  * - Controls on the same row share a size: a button next to an `Input` takes the size of the input.
+ *   In the `aesquina` theme the `lg` button is taller, so next to an `lg` input also give it the
+ *   height of the input, with `className="h-12"`.
  *
  * ## Which order
  *

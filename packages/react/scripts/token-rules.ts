@@ -31,6 +31,7 @@ const TARGETS: Record<string, string[]> = {
   'border-width': ['primitive.border-width.'],
   'z-index': ['primitive.z-index.'],
   'component.*.radius': ['radius.', 'primitive.radius.'],
+  'component.*.height': ['space.', 'primitive.space.'],
 };
 
 /** The Tailwind theme namespace of each semantic group. A token in no listed group fails. */
@@ -50,6 +51,7 @@ const NAMESPACES: Record<string, string> = {
   'border-width': 'border-width',
   'z-index': 'z-index',
   'component.*.radius': 'radius',
+  'component.*.height': 'height',
 };
 
 /** The only tokens above the primitives that may hold a literal value. */
@@ -164,7 +166,7 @@ export function checkTargets(tree: TokenTree, statusRoles: string[], perMode = f
 
 /**
  * The Tailwind theme key that gives a semantic token its utilities: `font.size.sm` → `--text-sm`,
- * `component.button.radius` → `--radius-button`.
+ * `component.button.radius` → `--radius-button`, `component.button.height.lg` → `--height-button-lg`.
  */
 export function themeKey(path: string): string | undefined {
   const [, namespace, name] = entryOf(NAMESPACES, path) ?? [];

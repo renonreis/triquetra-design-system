@@ -42,6 +42,18 @@ describe('one more brand and one more theme', () => {
     expect(corners('triquetra/campaign/light')).toEqual(['9999px', '2px', '4px']);
   });
 
+  it('change the height of one size of Button, and not the scale it comes from', () => {
+    const heights = (name: string) =>
+      [
+        'component.button.height.sm',
+        'component.button.height.md',
+        'component.button.height.lg',
+        'space.12',
+      ].map((path) => values[name]?.[path]?.value);
+    expect(heights('acme/default/light')).toEqual(['2rem', '2.5rem', '3rem', '3rem']);
+    expect(heights('triquetra/campaign/light')).toEqual(['2rem', '2.5rem', '4rem', '3rem']);
+  });
+
   it('change nothing in the published ones', () => {
     for (const [name, tokens] of Object.entries(published))
       expect(values[name], name).toEqual(tokens);
