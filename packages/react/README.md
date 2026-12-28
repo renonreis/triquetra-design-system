@@ -2,6 +2,8 @@
 
 Accessible React components and design tokens of the [Triquetra Design System](https://triquetra.renon.dev), built on [Ark UI](https://ark-ui.com) and Tailwind CSS v4.
 
+An engine for new products: the components, their accessibility and the advice on when to use each one are already here, so you start with what only your product has.
+
 ## Install
 
 The package is published to GitHub Packages, which requires a token with `read:packages` even for public packages:
